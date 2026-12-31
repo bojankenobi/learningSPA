@@ -11,6 +11,9 @@ const CATEGORY_DOT = {
   Java: 'bg-amber-500',
   SQL: 'bg-emerald-500',
   Frontend: 'bg-indigo-500',
+  Python: 'bg-sky-500',
+  C: 'bg-violet-500',
+  Git: 'bg-rose-500',
 };
 
 function NavCategory({ kategorija, pathname, onLinkClick, completedLessons }) {

@@ -1,0 +1,45 @@
+# 3. Strukture podataka: Liste i rečnici u Python-u
+
+Kada obrađuješ više vrednosti odjednom (npr. sve ocene jednog učenika ili ceo spisak odeljenja), potrebne su ti kolekcije.
+
+## 1. Liste (`list`)
+
+Lista je uređena, promenljiva kolekcija elemenata u uglastim zagradama `[]`:
+
+```python
+ocene = [5, 4, 5, 3, 5]
+ocene.append(4)               # dodavanje na kraj
+print("Prva ocena:", ocene[0])
+print("Poslednja:", ocene[-1])
+print("Prosek:", round(sum(ocene) / len(ocene), 2))
+```
+
+## 2. Rečnici (`dict`)
+
+Rečnik čuva parove **ključ : vrednost** (slično JSON objektu u JavaScript-u):
+
+```python
+ucenik = {
+    "ime": "Ana",
+    "odeljenje": "III-2",
+    "ocene": [5, 5, 4]
+}
+
+print(ucenik["ime"], "iz", ucenik["odeljenje"])
+ucenik["prosek"] = round(sum(ucenik["ocene"]) / len(ucenik["ocene"]), 2)
+print(ucenik)
+```
+
+## 3. List Comprehension (kratak i moćan zapis)
+
+```python
+brojevi = [1, 2, 3, 4, 5, 6]
+kvadrati_parnih = [x ** 2 for x in brojevi if x % 2 == 0]
+print(kvadrati_parnih)  # [4, 16, 36]
+```
+
+<Quiz
+  pitanje="Kako u Python-u pristupaš POSLEDNJEM elementu liste ocene?"
+  opcije="ocene[last]|ocene[-1]|ocene[len(ocene)]|ocene.end()"
+  tacanOdgovorIndex="1"
+/>

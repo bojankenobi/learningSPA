@@ -1,0 +1,45 @@
+# 4. Funkcije i mini-projekat u Python-u
+
+Funkcije nam omogućavaju da jednom napišemo čistu logiku i koristimo je koliko god puta želimo bez ponavljanja koda.
+
+## 1. Definisanje funkcije (`def`)
+
+```python
+def izracunaj_prosek(ocene):
+    if not ocene:
+        return 0
+    return round(sum(ocene) / len(ocene), 2)
+
+def uspeh(prosek):
+    if prosek >= 4.5:
+        return "Odličan"
+    if prosek >= 3.5:
+        return "Vrlo dobar"
+    if prosek >= 2.5:
+        return "Dobar"
+    if prosek >= 2.0:
+        return "Dovoljan"
+    return "Nedovoljan"
+```
+
+## 2. Mini-projekat: Školski kalkulator uspeha
+
+```python
+dnevnik = [
+    {"ime": "Petar", "ocene": [5, 4, 5, 5]},
+    {"ime": "Milica", "ocene": [4, 4, 3, 4]},
+    {"ime": "Nikola", "ocene": [5, 5, 5, 5]},
+]
+
+for u in dnevnik:
+    p = izracunaj_prosek(u["ocene"])
+    print(f"{u['ime']:8} | prosek: {p:.2f} | uspeh: {uspeh(p)}")
+```
+
+> Probaj ovaj kod odmah u **Laboratoriji koda** (`/vezbaonica`) u Python simulatoru!
+
+<Quiz
+  pitanje="Koja ključna reč se koristi za definisanje funkcije u Python-u?"
+  opcije="function|func|def|define"
+  tacanOdgovorIndex="2"
+/>

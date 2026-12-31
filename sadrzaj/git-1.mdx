@@ -1,0 +1,36 @@
+# 1. Git osnove: Verzije, commit i grane
+
+**Git** je sistem za kontrolu verzija — „vremenska mašina“ za tvoj kod. Umesto da čuvaš foldere `projekat_final`, `projekat_final_2`, `projekat_zaista_final`, Git pamti svaku promenu.
+
+## 1. Najvažnije Git komande za svaki dan
+
+```bash
+# 1. Pokretanje Git repozitorijuma u folderu
+git init
+
+# 2. Provera koje fajlove si izmenio
+git status
+
+# 3. Dodavanje izmena za snimanje (staging)
+git add .
+
+# 4. Snimanje verzije sa jasnom porukom
+git commit -m "Dodata stranica za prijavu učenika"
+
+# 5. Pregled istorije verzija
+git log --oneline
+```
+
+## 2. Grane (`branch`) — siguran rad na novim idejama
+
+```bash
+git checkout -b nova-funkcija   # kreira i prelazi na novu granu
+git checkout main               # povratak na glavnu granu
+git merge nova-funkcija         # spajanje izmena u main
+```
+
+<Quiz
+  pitanje="Koja Git komanda trajno snima pripremljene (staged) izmene u lokalnu istoriju?"
+  opcije="git save|git add|git commit|git status"
+  tacanOdgovorIndex="2"
+/>

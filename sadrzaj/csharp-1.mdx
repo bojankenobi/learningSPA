@@ -1,0 +1,39 @@
+# 2. Uvod u C#: Klase, liste i LINQ osnove
+
+**C#** je moderan objektno-orijentisan jezik iz Microsoft ekosistema — široko se koristi u srednjoškolskim programima za desktop aplikacije, web API-je i razvoj igara (Unity).
+
+## 1. Prvi C# program i klasa
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program {
+    static void Main() {
+        var ocene = new List<int> { 5, 4, 5, 5, 4 };
+        double prosek = ocene.Average();
+        Console.WriteLine($"Broj ocena: {ocene.Count}, Prosek: {prosek:F2}");
+    }
+}
+```
+
+## 2. Klasa sa svojstvima (`Properties`)
+
+```csharp
+class Ucenik {
+    public string Ime { get; set; }
+    public string Odeljenje { get; set; }
+    public int Bodovi { get; set; }
+
+    public string Status() => Bodovi >= 50 ? "Položio" : "Nije položio";
+}
+```
+
+> Probaj C i C# kod direktno u **Laboratoriji koda** (`/vezbaonica`)!
+
+<Quiz
+  pitanje="Koja metoda u C#-u ispisuje liniju teksta u konzolu?"
+  opcije="System.out.println()|Console.WriteLine()|print()|console.log()"
+  tacanOdgovorIndex="1"
+/>

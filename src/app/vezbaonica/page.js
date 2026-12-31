@@ -7,11 +7,14 @@ import { codingTasks } from '@/config/tasks';
 import CodePlayground from '@/components/CodePlayground';
 import Link from 'next/link';
 
+const CATEGORIES = ['Sve', 'Veb Razvoj', 'JavaScript', 'Python', 'Java', 'SQL', 'C / C#'];
+
 function VezbaonicaSadrzaj() {
   const searchParams = useSearchParams();
   const taskIdFromUrl = searchParams.get('task');
   const activeTask = codingTasks.find((t) => t.id === taskIdFromUrl) || codingTasks[0];
 
+  const [selectedCategory, setSelectedCategory] = useState('Sve');
   const [solutionTaskId, setSolutionTaskId] = useState(null);
   const [showTaskListMobile, setShowTaskListMobile] = useState(false);
 
@@ -19,15 +22,45 @@ function VezbaonicaSadrzaj() {
   const toggleSolution = () =>
     setSolutionTaskId((prev) => (prev === activeTask.id ? null : activeTask.id));
 
+  const visibleTasks =
+    selectedCategory === 'Sve'
+      ? codingTasks
+      : codingTasks.filter((t) => t.category === selectedCategory);
+
+  const handleSubmitHomework = async ({ taskId, taskTitle, language, code }) => {
+    try {
+      const res = await fetch('/api/homework', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ taskId, taskTitle, language, code }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        return {
+          ok: false,
+          message:
+            res.status === 401
+              ? 'Prijavi se na svoj učenički nalog (/prijava) da bi predao domaći.'
+              : data.error || 'Greška pri predaji domaćeg.',
+        };
+      }
+      return {
+        ok: true,
+        message: '✓ Domaći zadatak je uspešno predat profesoru na pregled i ocenjivanje!',
+      };
+    } catch {
+      return { ok: false, message: 'Mrežna greška pri predaji domaćeg.' };
+    }
+  };
+
   return (
     <div className="flex flex-col lg:flex-row h-[calc(100vh-64px)] w-full bg-slate-50 dark:bg-zinc-950 overflow-hidden">
-      {/* LEFT PANEL: Tasks & Instructions */}
+      {/* LEFT PANEL */}
       <div
-        className={`w-full lg:w-[380px] xl:w-[420px] border-slate-200 dark:border-zinc-800 flex flex-col bg-white dark:bg-zinc-900 shrink-0 ${
+        className={`w-full lg:w-[390px] xl:w-[430px] border-slate-200 dark:border-zinc-800 flex flex-col bg-white dark:bg-zinc-900 shrink-0 ${
           showTaskListMobile ? 'h-full fixed inset-0 z-50' : 'h-auto lg:h-full border-b lg:border-b-0 lg:border-r'
         }`}
       >
-        {/* Panel Header */}
         <div className="px-4 py-3 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-white dark:bg-zinc-900 shrink-0">
           <div>
             <Link
@@ -46,21 +79,35 @@ function VezbaonicaSadrzaj() {
             onClick={() => setShowTaskListMobile(!showTaskListMobile)}
             className="lg:hidden px-3 py-1.5 bg-slate-100 dark:bg-zinc-800 rounded-lg text-slate-700 dark:text-zinc-200 text-xs font-bold cursor-pointer"
           >
-            {showTaskListMobile ? 'Zatvori ✕' : `Zadaci (${codingTasks.length})`}
+            {showTaskListMobile ? 'Zatvori ✕' : `Zadaci (${visibleTasks.length})`}
           </button>
         </div>
 
-        {/* Task Selector List */}
+        {/* Category Filter + Task List */}
         <div
           className={`${
-            showTaskListMobile ? 'flex flex-1' : 'hidden lg:flex lg:max-h-[38%]'
+            showTaskListMobile ? 'flex flex-1' : 'hidden lg:flex lg:max-h-[42%]'
           } flex-col p-3 border-b border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/40 overflow-y-auto shrink-0`}
         >
-          <div className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest px-2 mb-2">
-            Dostupni zadaci ({codingTasks.length})
+          <div className="flex flex-wrap gap-1 mb-3">
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-2 py-1 rounded-md text-[10px] font-bold transition-colors cursor-pointer ${
+                  selectedCategory === cat
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-white dark:bg-zinc-900 text-slate-500 dark:text-zinc-400 border border-slate-200 dark:border-zinc-800 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
           </div>
+
           <div className="space-y-1">
-            {codingTasks.map((task, idx) => {
+            {visibleTasks.map((task) => {
               const isSelected = activeTask.id === task.id;
               return (
                 <Link
@@ -74,11 +121,13 @@ function VezbaonicaSadrzaj() {
                   }`}
                 >
                   <div className="min-w-0">
-                    <div className="truncate font-semibold text-xs sm:text-sm">
-                      {idx + 1}. {task.title}
-                    </div>
-                    <div className={`text-[10px] uppercase tracking-wide ${isSelected ? 'text-indigo-200' : 'text-slate-400 dark:text-zinc-500'}`}>
-                      {task.category}
+                    <div className="truncate font-semibold text-xs sm:text-sm">{task.title}</div>
+                    <div
+                      className={`text-[10px] uppercase tracking-wide ${
+                        isSelected ? 'text-indigo-200' : 'text-slate-400 dark:text-zinc-500'
+                      }`}
+                    >
+                      {task.category} • {task.difficulty}
                     </div>
                   </div>
                 </Link>
@@ -119,6 +168,11 @@ function VezbaonicaSadrzaj() {
 
               {showSolution && (
                 <div className="mt-4 space-y-3 animate-fadeIn">
+                  {activeTask.solution.code && (
+                    <pre className="bg-zinc-950 text-emerald-200 p-3 rounded-lg text-xs font-mono overflow-x-auto border border-zinc-800">
+                      {activeTask.solution.code}
+                    </pre>
+                  )}
                   {activeTask.solution.html && (
                     <div>
                       <div className="text-[10px] font-mono font-bold text-orange-500 uppercase mb-1">HTML</div>
@@ -156,7 +210,7 @@ function VezbaonicaSadrzaj() {
         </div>
       </div>
 
-      {/* RIGHT PANEL: Full-bleed Code Playground */}
+      {/* RIGHT PANEL */}
       <div className={`flex-1 flex flex-col min-w-0 h-full ${showTaskListMobile ? 'hidden lg:flex' : 'flex'}`}>
         <div className="flex-1 overflow-hidden" key={activeTask.id}>
           <CodePlayground
@@ -164,6 +218,10 @@ function VezbaonicaSadrzaj() {
             initialHtml={activeTask.initialHtml}
             initialCss={activeTask.initialCss}
             initialJs={activeTask.initialJs}
+            initialCode={activeTask.initialCode}
+            taskId={activeTask.id}
+            taskTitle={activeTask.title}
+            onSubmitHomework={handleSubmitHomework}
           />
         </div>
       </div>

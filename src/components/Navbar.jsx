@@ -2,7 +2,7 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useSyncExternalStore } from 'react';
+import { useSyncExternalStore, useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { getAllLessons } from '@/config/navigation';
@@ -15,6 +15,26 @@ export default function Navbar() {
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const pathname = usePathname();
   const { completedLessons } = useProgress();
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const fetchMe = async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (active) setUser(data.user || null);
+      } catch {
+        // ignore
+      }
+    };
+    fetchMe();
+    window.addEventListener('auth-changed', fetchMe);
+    return () => {
+      active = false;
+      window.removeEventListener('auth-changed', fetchMe);
+    };
+  }, []);
 
   const totalLessons = getAllLessons().length;
   const completedCount = completedLessons.length;
@@ -31,6 +51,10 @@ export default function Navbar() {
   const getPageLabel = () => {
     if (pathname === '/') return 'Početna';
     if (pathname === '/vezbaonica') return 'Laboratorija koda';
+    if (pathname === '/podsetnik') return 'Brzi podsetnik';
+    if (pathname === '/moj-profil') return 'Moj profil';
+    if (pathname === '/profesor') return 'Profesorski panel';
+    if (pathname === '/prijava') return 'Prijava';
     const lesson = getAllLessons().find((l) => l.path === pathname);
     return lesson ? lesson.title : 'Lekcija';
   };
@@ -88,6 +112,34 @@ export default function Navbar() {
           <span>{completedCount}/{totalLessons}</span>
           <span className="text-indigo-400 dark:text-indigo-500">({progressPct}%)</span>
         </Link>
+
+        {/* Auth / Profile / Teacher Links */}
+        {user ? (
+          <div className="flex items-center gap-2">
+            {user.role === 'teacher' && (
+              <Link
+                href="/profesor"
+                className="px-3 py-1.5 rounded-lg bg-amber-100 dark:bg-amber-500/15 border border-amber-300 dark:border-amber-500/40 text-xs font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-200/70 transition-colors"
+              >
+                Profesor
+              </Link>
+            )}
+            <Link
+              href="/moj-profil"
+              className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-zinc-800 hover:bg-indigo-600 hover:text-white text-xs font-bold text-slate-700 dark:text-zinc-200 transition-colors max-w-[130px] truncate"
+              title={user.full_name}
+            >
+              {user.full_name.split(' ')[0]}
+            </Link>
+          </div>
+        ) : (
+          <Link
+            href="/prijava"
+            className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
+          >
+            Prijava
+          </Link>
+        )}
 
         {/* Theme Toggle */}
         {mounted && (

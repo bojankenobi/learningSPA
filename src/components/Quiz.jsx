@@ -19,7 +19,20 @@ export default function Quiz({ pitanje = 'Pitanje nije definisano', opcije = '',
   }
 
   const proveriOdgovor = () => {
-    if (izabrano !== null) setPotvrdjeno(true);
+    if (izabrano !== null) {
+      setPotvrdjeno(true);
+      const isCorrect = izabrano === tacanIndex;
+      fetch('/api/quiz', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lessonSlug: typeof window !== 'undefined' ? window.location.pathname.split('/').pop() : '',
+          quizTitle: pitanje,
+          score: isCorrect ? 1 : 0,
+          maxScore: 1,
+        }),
+      }).catch(() => {});
+    }
   };
 
   const resetQuiz = () => {

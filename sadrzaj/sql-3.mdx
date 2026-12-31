@@ -1,0 +1,56 @@
+# 3. Agregatne funkcije i grupisanje (COUNT, AVG, GROUP BY)
+
+Kada profesor želi da zna **prosečnu ocenu odeljenja**, **ukupan broj učenika** ili **najviši rezultat na testu**, koristi se SQL agregacija.
+
+## 1. Najvažnije agregatne funkcije
+
+| Funkcija | Značenje |
+| :--- | :--- |
+| `COUNT(*)` | Broj redova |
+| `SUM(kolona)` | Zbir vrednosti |
+| `AVG(kolona)` | Aritmetička sredina (prosek) |
+| `MIN(kolona)` | Najmanja vrednost |
+| `MAX(kolona)` | Najveća vrednost |
+
+```sql
+SELECT COUNT(*) AS broj_ucenika, AVG(prosek) AS prosecna_ocena
+FROM ucenici;
+```
+
+## 2. Grupisanje pomoću `GROUP BY`
+
+`GROUP BY` deli tabelu u grupe po nekoj koloni (npr. po odeljenju) i za svaku grupu računa agregatnu vrednost.
+
+```sql
+SELECT odeljenje, COUNT(*) AS broj, ROUND(AVG(prosek), 2) AS prosek_odeljenja
+FROM ucenici
+GROUP BY odeljenje
+ORDER BY prosek_odeljenja DESC;
+```
+
+## 3. Filtriranje grupa pomoću `HAVING`
+
+- `WHERE` filtrira **pojedinačne redove pre grupisanja**.
+- `HAVING` filtrira **već formirane grupe posle `GROUP BY`**.
+
+```sql
+SELECT odeljenje, AVG(prosek) AS prosek_odeljenja
+FROM ucenici
+GROUP BY odeljenje
+HAVING AVG(prosek) >= 4.20;
+```
+
+## Vežba u SQL Simulatoru
+
+Napiši upit koji broji sve redove u tabeli `ucenici` koristeći `COUNT(*)`:
+
+<SqlEditor
+  ocekivaniUpit="SELECT COUNT(*) FROM ucenici"
+  porukaUspesno="Bravo! Dobio si ukupan broj učenika u bazi."
+/>
+
+<Quiz
+  pitanje="Koja klauzula se koristi za filtriranje rezultata NAKON GROUP BY grupisanja?"
+  opcije="WHERE|FILTER|HAVING|ORDER BY"
+  tacanOdgovorIndex="2"
+/>

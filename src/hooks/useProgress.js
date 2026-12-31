@@ -38,9 +38,10 @@ export function useProgress() {
 
   const toggleLesson = useCallback((slug) => {
     const current = getSnapshot();
-    const next = current.includes(slug)
-      ? current.filter((s) => s !== slug)
-      : [...current, slug];
+    const isNowCompleted = !current.includes(slug);
+    const next = isNowCompleted
+      ? [...current, slug]
+      : current.filter((s) => s !== slug);
 
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -48,6 +49,13 @@ export function useProgress() {
       // ignore storage errors
     }
     window.dispatchEvent(new Event(PROGRESS_EVENT));
+
+    // Sync to NeonDB if logged in (silent fallback if guest/offline)
+    fetch('/api/progress', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ slug, completed: isNowCompleted }),
+    }).catch(() => {});
   }, []);
 
   return { completedLessons, toggleLesson };

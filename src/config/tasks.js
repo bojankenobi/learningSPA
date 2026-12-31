@@ -301,5 +301,91 @@ export const codingTasks = [
     solution: {
       js: `async function preuzmi() {\n  let r = await fetch("https://jsonplaceholder.typicode.com/users/1");\n  let d = await r.json();\n  console.log(d.email);\n}`
     }
+  },
+
+  // --- MODUL 7: PYTHON ---
+  {
+    id: 'py-prosek-1',
+    title: '20. Python: Kalkulator proseka ocena',
+    category: 'Python',
+    difficulty: 'Lako',
+    mode: 'python',
+    description: `Data je lista ocena jednog učenika. Izračunaj i ispiši prosek zaokružen na 2 decimale i poruku "Odličan" ako je prosek >= 4.5.`,
+    initialCode: `ocene = [5, 4, 5, 5, 4]\n\n# Izračunaj prosek i ispiši rezultat:\nprosek = sum(ocene) / len(ocene)\nprint(f"Prosek: {prosek:.2f}")`,
+    solution: {
+      code: `ocene = [5, 4, 5, 5, 4]\nprosek = sum(ocene) / len(ocene)\nprint(f"Prosek: {prosek:.2f}")\nif prosek >= 4.5:\n    print("Uspeh: Odličan")`,
+      explanation: `sum() sabira sve elemente liste, len() daje broj elemenata, a :.2f formatira broj na 2 decimale.`
+    }
+  },
+  {
+    id: 'py-parni-2',
+    title: '21. Python: Zbir parnih brojeva',
+    category: 'Python',
+    difficulty: 'Srednje',
+    mode: 'python',
+    description: `Napiši funkciju zbir_parnih(n) koja vraća zbir svih parnih brojeva od 1 do n (uključujući n), pa je pozovi za n = 20.`,
+    initialCode: `def zbir_parnih(n):\n    # tvoj kod ovde\n    pass\n\nprint(zbir_parnih(20))`,
+    solution: {
+      code: `def zbir_parnih(n):\n    return sum(x for x in range(1, n + 1) if x % 2 == 0)\n\nprint("Zbir parnih do 20:", zbir_parnih(20))`,
+      explanation: `Prolazimo kroz range(1, n + 1) i sabiramo samo brojeve deljive sa 2 (x % 2 == 0).`
+    }
+  },
+
+  // --- MODUL 8: JAVA OOP ---
+  {
+    id: 'java-oop-1',
+    title: '22. Java: Klasa Ucenik i metoda',
+    category: 'Java',
+    difficulty: 'Srednje',
+    mode: 'java',
+    description: `Dopuni klasu Ucenik metodom jeOdlican() koja vraća true ako je prosek >= 4.5, i ispiši rezultat u Main metodi.`,
+    initialCode: `public class Main {\n    static class Ucenik {\n        String ime;\n        double prosek;\n        Ucenik(String ime, double prosek) {\n            this.ime = ime;\n            this.prosek = prosek;\n        }\n        boolean jeOdlican() {\n            return prosek >= 4.5;\n        }\n    }\n\n    public static void main(String[] args) {\n        Ucenik u = new Ucenik("Ana", 4.85);\n        System.out.println(u.ime + " -> odličan: " + u.jeOdlican());\n    }\n}`,
+    solution: {
+      code: `public class Main {\n    static class Ucenik {\n        String ime;\n        double prosek;\n        Ucenik(String ime, double prosek) {\n            this.ime = ime;\n            this.prosek = prosek;\n        }\n        boolean jeOdlican() {\n            return prosek >= 4.5;\n        }\n    }\n    public static void main(String[] args) {\n        Ucenik u = new Ucenik("Ana", 4.85);\n        System.out.println(u.ime + " -> odličan: " + u.jeOdlican());\n    }\n}`,
+      explanation: `Klasa enkapsulira podatke (ime, prosek) i ponašanje (jeOdlican).`
+    }
+  },
+
+  // --- MODUL 9: SQL ---
+  {
+    id: 'sql-upit-1',
+    title: '23. SQL: Odlični učenici po proseku',
+    category: 'SQL',
+    difficulty: 'Lako',
+    mode: 'sql',
+    description: `Tabela 'ucenici' ima kolone: id, ime, odeljenje, prosek. Prikaži sve učenike čiji je prosek >= 4.5, sortirane opadajuće po proseku.`,
+    initialCode: `SELECT ime, odeljenje, prosek\nFROM ucenici\nWHERE prosek >= 4.5\nORDER BY prosek DESC;`,
+    solution: {
+      code: `SELECT ime, odeljenje, prosek FROM ucenici WHERE prosek >= 4.5 ORDER BY prosek DESC;`,
+      explanation: `WHERE filtrira samo učenike sa prosekom >= 4.5, a ORDER BY prosek DESC ih ređa od najboljeg.`
+    }
+  },
+
+  // --- MODUL 10: C i C# ---
+  {
+    id: 'c-niz-1',
+    title: '24. C: Zbir i prosek niza',
+    category: 'C / C#',
+    difficulty: 'Srednje',
+    mode: 'c',
+    description: `Izračunaj zbir i prosečnu ocenu elemenata niza u jeziku C i ispiši rezultat na dve decimale.`,
+    initialCode: `#include <stdio.h>\n\nint main() {\n    int ocene[] = {5, 4, 5, 3, 5};\n    int n = 5, zbir = 0;\n    for (int i = 0; i < n; i++) {\n        zbir += ocene[i];\n    }\n    printf("Zbir: %d, Prosek: %.2f\\n", zbir, (double)zbir / n);\n    return 0;\n}`,
+    solution: {
+      code: `#include <stdio.h>\nint main() {\n    int ocene[] = {5, 4, 5, 3, 5};\n    int n = 5, zbir = 0;\n    for (int i = 0; i < n; i++) zbir += ocene[i];\n    printf("Zbir: %d, Prosek: %.2f\\n", zbir, (double)zbir / n);\n    return 0;\n}`,
+      explanation: `Pretvaranje (double)zbir je obavezno da bi deljenje bilo realno umesto celobrojnog.`
+    }
+  },
+  {
+    id: 'csharp-linq-1',
+    title: '25. C#: Filtriranje ocena (LINQ)',
+    category: 'C / C#',
+    difficulty: 'Srednje',
+    mode: 'csharp',
+    description: `Koristeći C# List i LINQ, izračunaj prosek ocena i broj petica.`,
+    initialCode: `using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Program {\n    static void Main() {\n        var ocene = new List<int> { 5, 4, 5, 5, 3, 5 };\n        Console.WriteLine($"Prosek: {ocene.Average():F2}");\n        Console.WriteLine($"Broj petica: {ocene.Count(x => x == 5)}");\n    }\n}`,
+    solution: {
+      code: `using System;\nusing System.Collections.Generic;\nusing System.Linq;\nclass Program {\n    static void Main() {\n        var ocene = new List<int> { 5, 4, 5, 5, 3, 5 };\n        Console.WriteLine($"Prosek: {ocene.Average():F2}");\n        Console.WriteLine($"Broj petica: {ocene.Count(x => x == 5)}");\n    }\n}`,
+      explanation: `LINQ metode Average() i Count() omogućavaju čist i čitljiv rad sa kolekcijama u C#-u.`
+    }
   }
 ];
