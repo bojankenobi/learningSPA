@@ -3,37 +3,24 @@
 
 import { useState, useEffect, useRef } from 'react';
 
-export default function CodePlayground({ 
-  mode = 'web', // 'web' za HTML/CSS/JS, ili 'console' za samo JS
-  initialHtml = '<h1>Pozdrav svete!</h1>\n<p>Ovo je moj prvi kod.</p>', 
-  initialCss = 'h1 { color: #795548; }', 
-  initialJs = 'console.log("Sistem spreman!");' 
+export default function CodePlayground({
+  mode = 'web',
+  initialHtml = '<h1>Pozdrav svete!</h1>\n<p>Ovo je moj prvi kod.</p>',
+  initialCss = 'h1 { color: #4f46e5; font-family: sans-serif; }',
+  initialJs = 'console.log("Sistem spreman!");',
 }) {
   const [html, setHtml] = useState(initialHtml);
   const [css, setCss] = useState(initialCss);
   const [js, setJs] = useState(initialJs);
+  const [activeTab, setActiveTab] = useState(mode === 'console' ? 'js' : 'html');
   const [srcDoc, setSrcDoc] = useState('');
   const [logs, setLogs] = useState([]);
-  
+
   const iframeRef = useRef(null);
 
-  // KLJUČNA IZMENA: Kada stigne novi zadatak (promene se props-i), resetuj editor!
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setHtml(initialHtml);
-      setCss(initialCss);
-      setJs(initialJs);
-    }, 0);
-    
-    return () => clearTimeout(timer);
-  }, [initialHtml, initialCss, initialJs]);
-
-  // Generisanje koda koji se ubacuje u Iframe
-  useEffect(() => {
-    // Odlaganje izvršavanja (Debounce) da ne bi kočilo dok korisnik kuca
     const timeout = setTimeout(() => {
       if (mode === 'web') {
-        // WEB MOD: Spaja HTML, CSS i JS i renderuje pravu stranicu
         setSrcDoc(`
           <html>
             <head>
@@ -46,30 +33,24 @@ export default function CodePlayground({
           </html>
         `);
       } else if (mode === 'console') {
-        // CONSOLE MOD: Presreće console.log i šalje ga nazad u našu React komponentu
-        setLogs([]); // Čisti stare logove pri svakoj promeni
+        setLogs([]);
         setSrcDoc(`
           <html>
             <body>
               <script>
-                // Presretanje console.log
                 const originalLog = console.log;
                 const originalError = console.error;
-                
                 console.log = function(...args) {
-                  window.parent.postMessage({ source: 'playground', type: 'log', message: args.join(' ') }, '*');
+                  window.parent.postMessage({ source: 'playground', type: 'log', message: args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ') }, '*');
                   originalLog.apply(console, args);
                 };
-                
                 console.error = function(...args) {
                   window.parent.postMessage({ source: 'playground', type: 'error', message: args.join(' ') }, '*');
                   originalError.apply(console, args);
                 };
-                
                 window.onerror = function(msg) {
-                  window.parent.postMessage({ source: 'playground', type: 'error', message: msg }, '*');
+                  window.parent.postMessage({ source: 'playground', type: 'error', message: String(msg) }, '*');
                 };
-
                 try {
                   ${js}
                 } catch (err) {
@@ -80,12 +61,11 @@ export default function CodePlayground({
           </html>
         `);
       }
-    }, 500); // Čeka pola sekunde nakon što korisnik prestane da kuca
+    }, 450);
 
     return () => clearTimeout(timeout);
   }, [html, css, js, mode]);
 
-  // Slušač poruka iz Iframe-a (za Console mod)
   useEffect(() => {
     const handleMessage = (event) => {
       if (event.data && event.data.source === 'playground') {
@@ -96,79 +76,131 @@ export default function CodePlayground({
     return () => window.removeEventListener('message', handleMessage);
   }, []);
 
+  const handleReset = () => {
+    setHtml(initialHtml);
+    setCss(initialCss);
+    setJs(initialJs);
+    setLogs([]);
+  };
+
+  const tabs =
+    mode === 'web'
+      ? [
+          { id: 'html', label: 'HTML', dot: 'bg-orange-400' },
+          { id: 'css', label: 'CSS', dot: 'bg-sky-400' },
+          { id: 'js', label: 'JS', dot: 'bg-amber-400' },
+        ]
+      : [{ id: 'js', label: 'JavaScript', dot: 'bg-amber-400' }];
+
   return (
-    // Uklonjen my-8 da bi u vežbaonici komponenta zauzela celu raspoloživu visinu
-    <div className="flex flex-col border border-gray-300 dark:border-gray-700 rounded-xl overflow-hidden shadow-sm h-full">
-      
-      {/* GORNJI DEO: Editori (sada zauzimaju više prostora po vertikali) */}
-      <div className={`grid ${mode === 'web' ? 'grid-cols-1 md:grid-cols-3' : 'grid-cols-1'} bg-[#1E1E1E] border-b border-gray-700 h-1/2`}>
-        
-        {/* HTML Editor */}
-        {mode === 'web' && (
-          <div className="flex flex-col border-b md:border-b-0 md:border-r border-gray-700 h-full">
-            <div className="bg-[#2D2D2D] text-gray-300 text-xs font-bold px-3 py-1.5 uppercase tracking-wider shrink-0">HTML</div>
-            <textarea
-              className="w-full h-full p-3 bg-[#1E1E1E] text-[#D4D4D4] font-mono text-sm resize-none focus:outline-none focus:ring-1 focus:ring-[#9F8170]"
-              value={html}
-              onChange={(e) => setHtml(e.target.value)}
-              spellCheck="false"
-            />
-          </div>
-        )}
+    <div className="not-prose flex flex-col border border-slate-200 dark:border-zinc-800 rounded-none lg:rounded-none overflow-hidden bg-zinc-950 h-full min-h-[480px]">
+      {/* TOP TOOLBAR */}
+      <div className="flex items-center justify-between px-3 py-2 bg-zinc-900 border-b border-zinc-800 shrink-0">
+        <div className="flex items-center gap-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
+                activeTab === tab.id
+                  ? 'bg-zinc-800 text-white shadow-xs'
+                  : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+              }`}
+            >
+              <span className={`w-2 h-2 rounded-full ${tab.dot}`} />
+              <span>{tab.label}</span>
+            </button>
+          ))}
+        </div>
 
-        {/* CSS Editor */}
-        {mode === 'web' && (
-          <div className="flex flex-col border-b md:border-b-0 md:border-r border-gray-700 h-full">
-            <div className="bg-[#2D2D2D] text-gray-300 text-xs font-bold px-3 py-1.5 uppercase tracking-wider shrink-0">CSS</div>
-            <textarea
-              className="w-full h-full p-3 bg-[#1E1E1E] text-[#D4D4D4] font-mono text-sm resize-none focus:outline-none focus:ring-1 focus:ring-[#9F8170]"
-              value={css}
-              onChange={(e) => setCss(e.target.value)}
-              spellCheck="false"
-            />
-          </div>
-        )}
+        <div className="flex items-center gap-2">
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-400/90">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            Live
+          </span>
+          <button
+            type="button"
+            onClick={handleReset}
+            className="px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-white bg-zinc-800/80 hover:bg-zinc-700 border border-zinc-700/80 transition-colors cursor-pointer"
+          >
+            Resetuj
+          </button>
+        </div>
+      </div>
 
-        {/* JS Editor */}
-        <div className="flex flex-col h-full">
-          <div className="bg-[#2D2D2D] text-gray-300 text-xs font-bold px-3 py-1.5 uppercase tracking-wider shrink-0">JavaScript</div>
+      {/* EDITOR AREA */}
+      <div className="h-1/2 bg-zinc-950 border-b border-zinc-800 flex flex-col">
+        {activeTab === 'html' && mode === 'web' && (
           <textarea
-            className={`w-full h-full p-3 bg-[#1E1E1E] text-[#DCDCAA] font-mono text-sm resize-none focus:outline-none focus:ring-1 focus:ring-[#9F8170]`}
+            aria-label="HTML kod"
+            className="w-full h-full p-4 bg-zinc-950 text-zinc-100 font-mono text-sm leading-relaxed resize-none focus:outline-none"
+            value={html}
+            onChange={(e) => setHtml(e.target.value)}
+            spellCheck="false"
+          />
+        )}
+
+        {activeTab === 'css' && mode === 'web' && (
+          <textarea
+            aria-label="CSS kod"
+            className="w-full h-full p-4 bg-zinc-950 text-sky-200 font-mono text-sm leading-relaxed resize-none focus:outline-none"
+            value={css}
+            onChange={(e) => setCss(e.target.value)}
+            spellCheck="false"
+          />
+        )}
+
+        {activeTab === 'js' && (
+          <textarea
+            aria-label="JavaScript kod"
+            className="w-full h-full p-4 bg-zinc-950 text-amber-200 font-mono text-sm leading-relaxed resize-none focus:outline-none"
             value={js}
             onChange={(e) => setJs(e.target.value)}
             spellCheck="false"
           />
-        </div>
+        )}
       </div>
 
-      {/* DONJI DEO: Rezultat ili Konzola (zauzima ostatak prostora) */}
-      <div className="bg-white dark:bg-black relative h-1/2 flex flex-col">
-        <div className="absolute top-0 right-0 bg-gray-200 dark:bg-gray-800 text-gray-500 text-[10px] font-bold px-2 py-1 uppercase rounded-bl-lg z-10 shrink-0">
-          {mode === 'web' ? 'Prikaz (Live Preview)' : 'Konzola (Console)'}
+      {/* OUTPUT / CONSOLE AREA */}
+      <div className="h-1/2 flex flex-col bg-white dark:bg-zinc-950 relative">
+        <div className="flex items-center justify-between px-3 py-1.5 bg-slate-100 dark:bg-zinc-900 border-b border-slate-200 dark:border-zinc-800 shrink-0">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            {mode === 'web' ? 'Live Preview' : 'Konzola (Output)'}
+          </span>
+          {mode === 'console' && logs.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setLogs([])}
+              className="text-[11px] font-mono text-zinc-400 hover:text-white cursor-pointer"
+            >
+              Očisti
+            </button>
+          )}
         </div>
 
         {mode === 'web' ? (
-          // WEB PREVIEW: Iframe sada zauzima celu visinu kontejnera
           <iframe
             ref={iframeRef}
             srcDoc={srcDoc}
-            title="output"
+            title="Live Preview"
             sandbox="allow-scripts"
-            className="w-full flex-1 bg-white"
-            frameBorder="0"
+            className="w-full flex-1 bg-white border-0"
           />
         ) : (
-          // CONSOLE PREVIEW: Crni prozor za logove
-          <div className="w-full flex-1 bg-[#0C0C0C] text-[#CCCCCC] font-mono text-sm p-4 overflow-y-auto">
-            {/* Skriveni iframe koji samo izvršava JS i šalje poruke */}
-            <iframe ref={iframeRef} srcDoc={srcDoc} className="hidden" sandbox="allow-scripts" />
-            
+          <div className="w-full flex-1 bg-[#09090b] text-zinc-200 font-mono text-sm p-4 overflow-y-auto">
+            <iframe ref={iframeRef} srcDoc={srcDoc} title="Console Runner" className="hidden" sandbox="allow-scripts" />
             {logs.length === 0 ? (
-              <span className="text-gray-600 italic">Nema ispisa u konzoli...</span>
+              <span className="text-zinc-600 italic">Nema ispisa u konzoli...</span>
             ) : (
               logs.map((log, index) => (
-                <div key={index} className={`border-b border-gray-800 pb-1 mb-1 ${log.type === 'error' ? 'text-red-400' : ''}`}>
-                  <span className="text-gray-500 select-none mr-2">{'>'}</span> 
+                <div
+                  key={index}
+                  className={`border-b border-zinc-800/80 py-1.5 ${
+                    log.type === 'error' ? 'text-rose-400' : 'text-emerald-300'
+                  }`}
+                >
+                  <span className="text-zinc-600 select-none mr-2">&gt;</span>
                   {log.msg}
                 </div>
               ))

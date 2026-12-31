@@ -1,43 +1,37 @@
 // src/app/layout.js
-import { Inter } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import Sidebar from '@/components/Sidebar';
 import ThemeProvider from '@/components/ThemeProvider';
 import CommandPalette from '@/components/CommandPalette';
-import Navbar from '@/components/Navbar'; // <-- 1. Uvozimo novi meni
+import AppShell from '@/components/AppShell';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-inter',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-jetbrains-mono',
+});
 
 export const metadata = {
-  title: 'Školska Platforma | Edukacija budućnosti',
-  description: 'Skalabilna platforma za učenje.',
+  title: 'IT Škola | Interaktivna platforma za učenje programiranja',
+  description: 'Moderna interaktivna platforma za učenje Java OOP-a, SQL baza podataka i modernog veb razvoja uz ugrađenu laboratoriju koda.',
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="sr" className="scroll-smooth" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body className={`${inter.className} bg-[#FDFBF8] dark:bg-[#121212] text-[#4A4A4A] dark:text-gray-300 antialiased min-h-screen flex flex-col transition-colors duration-300`}>
+    <html
+      lang="sr"
+      className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <body className="bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 antialiased min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
         <ThemeProvider>
-          
           <CommandPalette />
-          
-          <div className="flex flex-col md:flex-row min-h-screen w-full">
-            <Sidebar />
-  
-            {/* OVO JE NOVO: Kontejner za desnu stranu ekrana */}
-            <div className="flex-1 flex flex-col w-full min-w-0">
-              
-              <Navbar /> {/* <-- 2. Ubacujemo gornji meni ovde! */}
-              
-              <main className="flex-1 w-full p-4 sm:p-6 md:p-10 lg:p-12 overflow-x-hidden">
-                <div className="max-w-7xl mx-auto">
-                  {children}
-                </div>
-              </main>
-
-            </div>
-
-          </div>
+          <AppShell>{children}</AppShell>
         </ThemeProvider>
       </body>
     </html>

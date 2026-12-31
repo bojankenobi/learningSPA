@@ -1,184 +1,179 @@
 // src/app/vezbaonica/page.js
 'use client';
 
-import { useState, useEffect, Suspense } from 'react';
+import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { codingTasks } from '@/config/tasks';
-import CodePlayground from '@/components/CodePlayground'; 
+import CodePlayground from '@/components/CodePlayground';
 import Link from 'next/link';
 
 function VezbaonicaSadrzaj() {
   const searchParams = useSearchParams();
   const taskIdFromUrl = searchParams.get('task');
+  const activeTask = codingTasks.find((t) => t.id === taskIdFromUrl) || codingTasks[0];
 
-  const activeTask = codingTasks.find(t => t.id === taskIdFromUrl) || codingTasks[0];
-
-  const [showSolution, setShowSolution] = useState(false);
+  const [solutionTaskId, setSolutionTaskId] = useState(null);
   const [showTaskListMobile, setShowTaskListMobile] = useState(false);
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowSolution(false);
-    }, 0);
-    
-    return () => clearTimeout(timer);
-  }, [activeTask.id]);
+  const showSolution = solutionTaskId === activeTask.id;
+  const toggleSolution = () =>
+    setSolutionTaskId((prev) => (prev === activeTask.id ? null : activeTask.id));
 
   return (
-    <div className="flex flex-col lg:flex-row h-screen lg:h-[calc(100vh-64px)] w-full bg-[#FDFBF8] dark:bg-[#121212] overflow-hidden">
-      
-      {/* LEVA KOLONA: Lista zadataka i instrukcije */}
-      <div className={`
-        w-full lg:w-1/3 xl:w-1/4 border-[#EAE3D9] dark:border-gray-800 flex flex-col bg-white dark:bg-[#1E1E1E]
-        ${showTaskListMobile ? 'h-full fixed inset-0 z-50' : 'h-auto lg:h-full border-r'}
-      `}>
-        
-        {/* Header leve kolone */}
-        <div className="p-4 border-b border-[#EAE3D9] dark:border-gray-800 flex items-center justify-between sticky top-0 bg-white dark:bg-[#1E1E1E] z-10 shrink-0">
+    <div className="flex flex-col lg:flex-row h-[calc(100vh-64px)] w-full bg-slate-50 dark:bg-zinc-950 overflow-hidden">
+      {/* LEFT PANEL: Tasks & Instructions */}
+      <div
+        className={`w-full lg:w-[380px] xl:w-[420px] border-slate-200 dark:border-zinc-800 flex flex-col bg-white dark:bg-zinc-900 shrink-0 ${
+          showTaskListMobile ? 'h-full fixed inset-0 z-50' : 'h-auto lg:h-full border-b lg:border-b-0 lg:border-r'
+        }`}
+      >
+        {/* Panel Header */}
+        <div className="px-4 py-3 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between bg-white dark:bg-zinc-900 shrink-0">
           <div>
-            <Link href="/" className="text-[10px] uppercase font-bold text-gray-400 hover:text-[#795548] mb-1 inline-block transition-colors outline-none">
-              &larr; Nazad na lekcije
+            <Link
+              href="/"
+              className="text-[11px] font-semibold text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 inline-block transition-colors"
+            >
+              ← Nazad na lekcije
             </Link>
-            <h1 className="text-sm lg:text-xl font-black text-[#795548] dark:text-[#D2C4B3]">Laboratorija koda</h1>
+            <h1 className="text-base lg:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Laboratorija koda
+            </h1>
           </div>
 
-          <button 
+          <button
+            type="button"
             onClick={() => setShowTaskListMobile(!showTaskListMobile)}
-            className="lg:hidden p-2 bg-gray-100 dark:bg-gray-800 rounded-lg text-[#795548] dark:text-[#D2C4B3] shadow-sm"
+            className="lg:hidden px-3 py-1.5 bg-slate-100 dark:bg-zinc-800 rounded-lg text-slate-700 dark:text-zinc-200 text-xs font-bold cursor-pointer"
           >
-            {showTaskListMobile ? (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            ) : (
-              <div className="flex items-center gap-2 px-1">
-                <span className="text-xs font-bold uppercase tracking-wider">Zadaci</span>
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </div>
-            )}
+            {showTaskListMobile ? 'Zatvori ✕' : `Zadaci (${codingTasks.length})`}
           </button>
         </div>
 
-        {/* LISTA ZADATAKA - Desktop limitirana na 40% visine da ne guši uputstvo */}
-        <div className={`
-          ${showTaskListMobile ? 'flex' : 'hidden lg:flex'} 
-          flex-col p-4 border-b border-[#EAE3D9] dark:border-gray-800 bg-gray-50/50 dark:bg-black/10 overflow-y-auto 
-          lg:max-h-[40%] shrink-0
-        `}>
-          <h2 className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3">Dostupni zadaci</h2>
+        {/* Task Selector List */}
+        <div
+          className={`${
+            showTaskListMobile ? 'flex flex-1' : 'hidden lg:flex lg:max-h-[38%]'
+          } flex-col p-3 border-b border-slate-200 dark:border-zinc-800 bg-slate-50/70 dark:bg-zinc-950/40 overflow-y-auto shrink-0`}
+        >
+          <div className="text-[10px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest px-2 mb-2">
+            Dostupni zadaci ({codingTasks.length})
+          </div>
           <div className="space-y-1">
-            {codingTasks.map((task) => (
-              <Link
-                key={task.id}
-                href={`/vezbaonica?task=${task.id}`}
-                onClick={() => setShowTaskListMobile(false)}
-                className={`block w-full text-left px-3 py-2 rounded-lg text-sm transition-all duration-200 outline-none ${
-                  activeTask.id === task.id
-                    ? 'bg-[#795548] text-white font-medium shadow-sm'
-                    : 'text-gray-600 dark:text-gray-400 hover:bg-[#EAE3D9]/50 dark:hover:bg-gray-800'
-                }`}
-              >
-                <div className="font-bold">{task.title}</div>
-                <div className="text-[10px] opacity-70 uppercase tracking-tighter">{task.category}</div>
-              </Link>
-            ))}
+            {codingTasks.map((task, idx) => {
+              const isSelected = activeTask.id === task.id;
+              return (
+                <Link
+                  key={task.id}
+                  href={`/vezbaonica?task=${task.id}`}
+                  onClick={() => setShowTaskListMobile(false)}
+                  className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-sm transition-all ${
+                    isSelected
+                      ? 'bg-indigo-600 text-white font-semibold shadow-sm shadow-indigo-500/20'
+                      : 'text-slate-600 dark:text-zinc-400 hover:bg-slate-200/60 dark:hover:bg-zinc-800/70 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="truncate font-semibold text-xs sm:text-sm">
+                      {idx + 1}. {task.title}
+                    </div>
+                    <div className={`text-[10px] uppercase tracking-wide ${isSelected ? 'text-indigo-200' : 'text-slate-400 dark:text-zinc-500'}`}>
+                      {task.category}
+                    </div>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
 
-        {/* UPUTSTVO ZA RAD - Uvek vidljivo na desktopu u preostalom prostoru */}
-        <div className={`p-4 flex-1 overflow-y-auto pb-10 ${showTaskListMobile ? 'hidden' : 'block'}`}>
-          <div className="flex items-center justify-between mb-2">
-            <h2 className="text-[10px] font-black uppercase text-gray-400 tracking-widest italic">Uputstvo za rad</h2>
-            <span className="text-[10px] px-2 py-0.5 bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-300 rounded-full font-bold">
-                {activeTask.difficulty}
+        {/* Active Task Instructions & Solution */}
+        <div className={`p-4 flex-1 overflow-y-auto ${showTaskListMobile ? 'hidden' : 'block'}`}>
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500">
+              Uputstvo za rad
+            </span>
+            <span className="text-[11px] px-2.5 py-0.5 bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300 rounded-full font-semibold">
+              {activeTask.difficulty}
             </span>
           </div>
-          <div className="prose prose-sm prose-stone dark:prose-invert max-w-none text-gray-600 dark:text-gray-300">
+
+          <h2 className="text-base font-bold text-slate-900 dark:text-white mb-2">
+            {activeTask.title}
+          </h2>
+
+          <div className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed whitespace-pre-line">
             {activeTask.description}
           </div>
 
-          {/* DUGME I SEKCIJA ZA REŠENJE */}
-          {activeTask.solution ? (
-            <div className="mt-8 pt-6 border-t border-[#EAE3D9] dark:border-gray-800">
+          {activeTask.solution && (
+            <div className="mt-6 pt-5 border-t border-slate-200 dark:border-zinc-800">
               <button
-                onClick={() => setShowSolution(!showSolution)}
-                className="flex items-center gap-2 text-xs font-bold text-[#795548] dark:text-[#D2C4B3] hover:opacity-80 transition-opacity outline-none"
+                type="button"
+                onClick={toggleSolution}
+                className="inline-flex items-center gap-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
               >
-                <svg 
-                  className={`w-3 h-3 transition-transform duration-300 ${showSolution ? 'rotate-180' : ''}`} 
-                  fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-                {showSolution ? 'Sakrij rešenje' : 'Zablokirao si? Pogledaj rešenje'}
+                <span>{showSolution ? 'Sakrij rešenje' : 'Zablokirao si? Pogledaj rešenje'}</span>
+                <span>{showSolution ? '↑' : '↓'}</span>
               </button>
 
               {showSolution && (
-                <div className="mt-4 space-y-4 animate-fadeIn">
+                <div className="mt-4 space-y-3 animate-fadeIn">
                   {activeTask.solution.html && (
                     <div>
-                      <div className="text-[10px] font-bold text-gray-500 uppercase mb-1">HTML kod:</div>
-                      <pre className="bg-[#1E1E1E] text-[#D4D4D4] p-3 rounded-lg text-[10px] font-mono overflow-x-auto shadow-inner">
+                      <div className="text-[10px] font-mono font-bold text-orange-500 uppercase mb-1">HTML</div>
+                      <pre className="bg-zinc-950 text-zinc-200 p-3 rounded-lg text-xs font-mono overflow-x-auto border border-zinc-800">
                         {activeTask.solution.html}
                       </pre>
                     </div>
                   )}
                   {activeTask.solution.css && (
                     <div>
-                      <div className="text-[10px] font-bold text-gray-500 uppercase mb-1">CSS kod:</div>
-                      <pre className="bg-[#1E1E1E] text-[#D4D4D4] p-3 rounded-lg text-[10px] font-mono overflow-x-auto shadow-inner">
+                      <div className="text-[10px] font-mono font-bold text-sky-400 uppercase mb-1">CSS</div>
+                      <pre className="bg-zinc-950 text-sky-200 p-3 rounded-lg text-xs font-mono overflow-x-auto border border-zinc-800">
                         {activeTask.solution.css}
                       </pre>
                     </div>
                   )}
                   {activeTask.solution.js && (
                     <div>
-                      <div className="text-[10px] font-bold text-gray-500 uppercase mb-1">JavaScript kod:</div>
-                      <pre className="bg-[#1E1E1E] text-[#DCDCAA] p-3 rounded-lg text-[10px] font-mono overflow-x-auto shadow-inner">
+                      <div className="text-[10px] font-mono font-bold text-amber-400 uppercase mb-1">JavaScript</div>
+                      <pre className="bg-zinc-950 text-amber-200 p-3 rounded-lg text-xs font-mono overflow-x-auto border border-zinc-800">
                         {activeTask.solution.js}
                       </pre>
                     </div>
                   )}
                   {activeTask.solution.explanation && (
-                    <div className="mt-4 p-3 bg-[#EAE3D9]/30 dark:bg-gray-800/50 border-l-2 border-[#795548] rounded-r-lg text-xs text-gray-700 dark:text-gray-300">
-                      <span className="font-bold text-[#795548] dark:text-[#D2C4B3] flex items-center gap-2 mb-1">
-                        Objašnjenje
-                      </span>
+                    <div className="p-3 bg-indigo-50/70 dark:bg-indigo-950/30 border-l-2 border-indigo-500 rounded-r-lg text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
+                      <span className="font-bold text-indigo-700 dark:text-indigo-300 block mb-1">Objašnjenje</span>
                       {activeTask.solution.explanation}
                     </div>
                   )}
                 </div>
               )}
             </div>
-          ) : (
-            <div className="mt-8 pt-6 border-t border-[#EAE3D9] dark:border-gray-800 text-[10px] text-gray-400 italic">
-              Rešenje za ovaj zadatak još uvek nije uneto u bazu.
-            </div>
           )}
         </div>
       </div>
 
-      {/* DESNA KOLONA: Code Playground */}
-      <div className={`flex-1 flex flex-col bg-gray-50 dark:bg-black/20 ${showTaskListMobile ? 'hidden lg:flex' : 'flex'}`}>
+      {/* RIGHT PANEL: Full-bleed Code Playground */}
+      <div className={`flex-1 flex flex-col min-w-0 h-full ${showTaskListMobile ? 'hidden lg:flex' : 'flex'}`}>
         <div className="flex-1 overflow-hidden" key={activeTask.id}>
-          <CodePlayground 
-            mode={activeTask.mode || 'web'} 
+          <CodePlayground
+            mode={activeTask.mode || 'web'}
             initialHtml={activeTask.initialHtml}
             initialCss={activeTask.initialCss}
             initialJs={activeTask.initialJs}
           />
         </div>
       </div>
-
     </div>
   );
 }
 
 export default function VezbaonicaPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-gray-500">Učitavanje laboratorije...</div>}>
+    <Suspense fallback={<div className="p-10 text-center text-sm text-slate-400">Učitavanje laboratorije...</div>}>
       <VezbaonicaSadrzaj />
     </Suspense>
   );

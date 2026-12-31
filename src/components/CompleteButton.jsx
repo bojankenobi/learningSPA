@@ -7,19 +7,32 @@ export default function CompleteButton({ slug }) {
   const isDone = completedLessons.includes(slug);
 
   return (
-    <div className="not-prose mt-10 p-6 bg-[#F4F1ED] dark:bg-[#1E1E1E] rounded-2xl border-2 border-dashed border-[#D2C4B3] dark:border-gray-800 text-center transition-all">
-      <h3 className="text-[#795548] dark:text-[#D2C4B3] font-bold mb-4">
-        {isDone ? '🎉 Svaka čast! Završio si ovu lekciju.' : 'Da li si savladao ovo gradivo?'}
-      </h3>
+    <div
+      className={`not-prose mt-12 p-6 rounded-2xl border transition-all flex flex-col sm:flex-row items-center justify-between gap-4 ${
+        isDone
+          ? 'bg-emerald-50/70 dark:bg-emerald-950/25 border-emerald-200 dark:border-emerald-800/60'
+          : 'bg-white dark:bg-zinc-900/70 border-slate-200 dark:border-zinc-800'
+      }`}
+    >
+      <div className="text-center sm:text-left">
+        <div className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1">
+          {isDone ? 'Status lekcije: Završeno' : 'Napredak u kursu'}
+        </div>
+        <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          {isDone ? 'Svaka čast! Uspešno si savladao ovu lekciju.' : 'Da li si savladao ovo gradivo?'}
+        </h3>
+      </div>
+
       <button
+        type="button"
         onClick={() => toggleLesson(slug)}
-        className={`px-8 py-3 rounded-xl font-bold transition-all shadow-md ${
-          isDone 
-            ? 'bg-green-500 hover:bg-green-600 text-white' 
-            : 'bg-[#795548] hover:bg-[#9F8170] text-white'
+        className={`px-6 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm shrink-0 cursor-pointer ${
+          isDone
+            ? 'bg-emerald-600 hover:bg-emerald-500 text-white'
+            : 'bg-indigo-600 hover:bg-indigo-500 text-white'
         }`}
       >
-        {isDone ? '✓ Završeno' : 'Označi kao završeno'}
+        {isDone ? '✓ Završeno (poništi)' : 'Označi kao završeno'}
       </button>
     </div>
   );

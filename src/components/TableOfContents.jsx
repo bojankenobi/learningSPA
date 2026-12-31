@@ -1,4 +1,5 @@
-'use client'; // Neophodno jer pratimo skrolovanje prozora
+// src/components/TableOfContents.jsx
+'use client';
 
 import React, { useEffect, useState } from 'react';
 
@@ -7,25 +8,27 @@ export default function TableOfContents() {
   const [activeId, setActiveId] = useState('');
 
   useEffect(() => {
-    // 1. Pronalazimo sve naslove unutar glavnog 'article' taga
     const elements = Array.from(document.querySelectorAll('article h2, article h3'));
-    
-    const headingData = elements.map((elem) => {
-      // 2. Ako naslov nema ID (potreban za linkovanje), mi ga dinamički pravimo
+
+    const headingData = elements.map((elem, idx) => {
       if (!elem.id) {
-        elem.id = elem.innerText.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        elem.id =
+          elem.innerText
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/(^-|-$)/g, '') || `section-${idx}`;
       }
       return {
         id: elem.id,
         text: elem.innerText,
-        level: elem.nodeName, // Prepoznajemo da li je H2 ili H3
+        level: elem.nodeName,
       };
     });
-    
-    setHeadings(headingData);
 
-    // 3. Postavljamo Intersection Observer (moderan način praćenja skrolovanja)
-    // Ovo je drastično brže i optimizovanije od klasičnog 'window.addEventListener("scroll")'
+    const rafId = requestAnimationFrame(() => {
+      setHeadings(headingData);
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -34,37 +37,41 @@ export default function TableOfContents() {
           }
         });
       },
-      { rootMargin: '-15% 0px -80% 0px' } // Okidač se pali pri vrhu ekrana
+      { rootMargin: '-15% 0px -75% 0px' }
     );
 
     elements.forEach((elem) => observer.observe(elem));
-    
-    return () => observer.disconnect(); // Čišćenje memorije kada korisnik napusti stranicu
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+    };
   }, []);
 
-  // Ako nema naslova u lekciji, ne prikazujemo ništa
   if (headings.length === 0) return null;
 
   return (
-    <nav className="sticky top-24 hidden xl:block w-64 pl-6 border-l-2 border-[#EAE3D9] self-start max-h-[calc(100vh-8rem)] overflow-y-auto">
-      <h4 className="text-sm font-bold text-[#9F8170] uppercase tracking-wider mb-4">
+    <nav className="sticky top-24 hidden xl:block w-60 pl-5 border-l border-slate-200 dark:border-zinc-800 self-start max-h-[calc(100vh-8rem)] overflow-y-auto shrink-0">
+      <h4 className="text-[11px] font-bold text-slate-400 dark:text-zinc-500 uppercase tracking-widest mb-3">
         U ovoj lekciji
       </h4>
-      <ul className="space-y-3 text-sm">
-        {headings.map((heading) => (
-          <li key={heading.id} className={heading.level === 'H3' ? 'ml-4' : ''}>
-            <a
-              href={`#${heading.id}`}
-              className={`block transition-all duration-200 ${
-                activeId === heading.id
-                  ? 'text-[#795548] font-bold scale-105 origin-left'
-                  : 'text-gray-500 hover:text-[#795548]'
-              }`}
-            >
-              {heading.text}
-            </a>
-          </li>
-        ))}
+      <ul className="space-y-2 text-[13px]">
+        {headings.map((heading) => {
+          const isActive = activeId === heading.id;
+          return (
+            <li key={heading.id} className={heading.level === 'H3' ? 'pl-3' : ''}>
+              <a
+                href={`#${heading.id}`}
+                className={`block py-0.5 transition-colors leading-snug ${
+                  isActive
+                    ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
+                    : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-zinc-100'
+                }`}
+              >
+                {heading.text}
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

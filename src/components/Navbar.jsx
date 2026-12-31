@@ -2,65 +2,109 @@
 'use client';
 
 import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+import { getAllLessons } from '@/config/navigation';
+import { useProgress } from '@/hooks/useProgress';
+
+const emptySubscribe = () => () => {};
 
 export default function Navbar() {
   const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const pathname = usePathname();
+  const { completedLessons } = useProgress();
 
-  useEffect(() => {
-    let isMounted = true;
-    setTimeout(() => {
-      if (isMounted) setMounted(true);
-    }, 0);
-    return () => { isMounted = false; };
-  }, []);
+  const totalLessons = getAllLessons().length;
+  const completedCount = completedLessons.length;
+  const progressPct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
   const handleOpenSearch = () => {
     window.dispatchEvent(new Event('otvori-pretragu'));
   };
 
-  // NOVA FUNKCIJA: Emituje signal za otvaranje/zatvaranje menija
   const handleToggleSidebar = () => {
     window.dispatchEvent(new Event('toggle-sidebar'));
   };
 
-  return (
-    <header className="w-full h-16 border-b border-[#EAE3D9] dark:border-gray-800 flex items-center justify-between px-4 sm:px-6 sticky top-0 bg-[#FDFBF8]/80 dark:bg-[#121212]/80 backdrop-blur-md z-40">
-      
-      {/* LEVI DEO: Hamburger dugme */}
-      <button 
-        onClick={handleToggleSidebar}
-        className="p-2 text-gray-500 hover:text-[#795548] dark:text-gray-400 dark:hover:text-[#D2C4B3] rounded-lg transition-colors bg-gray-100/50 dark:bg-gray-800/50 hover:bg-gray-200 dark:hover:bg-gray-700"
-        title="Otvori/Zatvori meni"
-      >
-        <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+  const getPageLabel = () => {
+    if (pathname === '/') return 'Početna';
+    if (pathname === '/vezbaonica') return 'Laboratorija koda';
+    const lesson = getAllLessons().find((l) => l.path === pathname);
+    return lesson ? lesson.title : 'Lekcija';
+  };
 
-      {/* DESNI DEO: Lupa i Tema */}
-      <div className="flex items-center gap-2 sm:gap-4">
-        <button 
-          onClick={handleOpenSearch} 
-          className="p-2 text-gray-500 hover:text-[#795548] dark:text-gray-400 dark:hover:text-[#D2C4B3] rounded-full transition-colors"
-          title="Pretraga (Ctrl+K)"
+  return (
+    <header className="w-full h-16 border-b border-slate-200/80 dark:border-zinc-800/80 flex items-center justify-between gap-3 px-4 sm:px-6 sticky top-0 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-xl z-40">
+      {/* LEFT: Sidebar toggle + current location */}
+      <div className="flex items-center gap-3 min-w-0">
+        <button
+          onClick={handleToggleSidebar}
+          aria-label="Otvori ili zatvori meni"
+          className="p-2 text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white rounded-lg transition-colors hover:bg-slate-100 dark:hover:bg-zinc-800/80 cursor-pointer shrink-0"
+          title="Otvori/Zatvori meni"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
 
+        <div className="hidden sm:flex items-center gap-2 text-sm min-w-0">
+          <Link href="/" className="text-slate-400 dark:text-zinc-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors font-medium">
+            IT Škola
+          </Link>
+          <span className="text-slate-300 dark:text-zinc-700">/</span>
+          <span className="font-semibold text-slate-800 dark:text-zinc-100 truncate">
+            {getPageLabel()}
+          </span>
+        </div>
+      </div>
+
+      {/* CENTER/RIGHT: Visible Search Bar + Progress Pill + Theme Toggle */}
+      <div className="flex items-center gap-2 sm:gap-3">
+        {/* Search Trigger Button */}
+        <button
+          onClick={handleOpenSearch}
+          className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-900 hover:border-indigo-400 dark:hover:border-indigo-500/60 text-slate-500 dark:text-zinc-400 text-xs sm:text-sm transition-all cursor-pointer"
+          title="Pretraga (Ctrl+K)"
+        >
+          <svg className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <span className="hidden md:inline text-slate-400 dark:text-zinc-500">Pretraži lekcije...</span>
+          <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-semibold text-slate-500 dark:text-zinc-400 bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 rounded">
+            Ctrl K
+          </kbd>
+        </button>
+
+        {/* Live Progress Badge */}
+        <Link
+          href="/"
+          className="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60 text-xs font-semibold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-950 transition-colors"
+          title="Ukupan napredak"
+        >
+          <span className="w-2 h-2 rounded-full bg-indigo-500" />
+          <span>{completedCount}/{totalLessons}</span>
+          <span className="text-indigo-400 dark:text-indigo-500">({progressPct}%)</span>
+        </Link>
+
+        {/* Theme Toggle */}
         {mounted && (
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="p-2 text-gray-500 hover:text-[#795548] dark:text-gray-400 dark:hover:text-[#D2C4B3] rounded-full transition-colors"
-            title="Promeni temu"
+            aria-label="Promeni svetlu ili tamnu temu"
+            className="p-2 text-slate-500 hover:text-indigo-600 dark:text-zinc-400 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800/80 transition-colors cursor-pointer"
+            title={theme === 'dark' ? 'Svetla tema' : 'Tamna tema'}
           >
             {theme === 'dark' ? (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
             ) : (
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" /></svg>
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
             )}
           </button>
         )}

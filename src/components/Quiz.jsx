@@ -3,21 +3,17 @@
 
 import React, { useState } from 'react';
 
-export default function Quiz({ pitanje = "Pitanje nije definisano", opcije = "", tacanOdgovorIndex = "0" }) {
-  // MAGIJA: Uzimamo običan tekst i cepamo ga po znaku | da bismo dobili pravi niz!
+export default function Quiz({ pitanje = 'Pitanje nije definisano', opcije = '', tacanOdgovorIndex = '0' }) {
   const parsiraneOpcije = typeof opcije === 'string' ? opcije.split('|') : [];
-  
-  // Osiguravamo da je indeks uvek broj, a ne tekst
   const tacanIndex = parseInt(tacanOdgovorIndex, 10);
 
   const [izabrano, setIzabrano] = useState(null);
   const [potvrdjeno, setPotvrdjeno] = useState(false);
 
-  // Defanziva: Ako je tekst bio prazan, izbacujemo grešku
-  if (parsiraneOpcije.length === 0 || parsiraneOpcije[0] === "") {
+  if (parsiraneOpcije.length === 0 || parsiraneOpcije[0] === '') {
     return (
-      <div className="not-prose my-8 p-4 bg-red-50 border border-red-200 rounded-xl text-red-600 font-medium">
-        ⚠️ Greška: Opcije nisu ubačene. Koristite znak | da odvojite odgovore.
+      <div className="not-prose my-8 p-4 bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 rounded-xl text-rose-600 dark:text-rose-400 text-sm font-medium">
+        Greška: Opcije nisu ubačene. Koristite znak | da odvojite odgovore.
       </div>
     );
   }
@@ -26,34 +22,44 @@ export default function Quiz({ pitanje = "Pitanje nije definisano", opcije = "",
     if (izabrano !== null) setPotvrdjeno(true);
   };
 
+  const resetQuiz = () => {
+    setIzabrano(null);
+    setPotvrdjeno(false);
+  };
+
   return (
-    <div className="not-prose my-8 p-6 bg-white dark:bg-[#1A1A1A] rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm animate-fadeIn">
-      <h3 className="text-lg font-bold text-[#795548] dark:text-[#D2C4B3] mb-4 leading-relaxed">
-        🧠 Provera znanja: {pitanje}
+    <div className="not-prose my-8 p-6 bg-white dark:bg-zinc-900/80 rounded-2xl border border-slate-200 dark:border-zinc-800 shadow-xs animate-fadeIn">
+      <div className="text-[11px] font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-2">
+        Provera znanja
+      </div>
+      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-5 leading-snug">
+        {pitanje}
       </h3>
-      
-      <div className="space-y-3 mb-6">
+
+      <div className="space-y-2.5 mb-5">
         {parsiraneOpcije.map((opcija, index) => {
-          let stilovi = "border-gray-200 dark:border-gray-700 hover:border-[#D2C4B3] dark:hover:border-gray-500";
-          
+          let stilovi =
+            'border-slate-200 dark:border-zinc-800 hover:border-indigo-400 dark:hover:border-indigo-500/60 bg-slate-50/50 dark:bg-zinc-950/40 text-slate-700 dark:text-zinc-200';
+
           if (potvrdjeno) {
             if (index === tacanIndex) {
-              stilovi = "bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-400"; // Tačan
+              stilovi = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-500 text-emerald-800 dark:text-emerald-300';
             } else if (izabrano === index) {
-              stilovi = "bg-red-50 dark:bg-red-900/20 border-red-500 text-red-700 dark:text-red-400"; // Pogrešno
+              stilovi = 'bg-rose-50 dark:bg-rose-950/30 border-rose-500 text-rose-800 dark:text-rose-300';
             } else {
-              stilovi = "opacity-50 border-gray-200 dark:border-gray-800"; // Ostali
+              stilovi = 'opacity-45 border-slate-200 dark:border-zinc-800 text-slate-500';
             }
           } else if (izabrano === index) {
-            stilovi = "border-[#795548] bg-[#F4F1ED] dark:bg-[#2C2C2C]"; // Selektovan
+            stilovi = 'border-indigo-600 dark:border-indigo-500 bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-900 dark:text-white';
           }
 
           return (
             <button
               key={index}
+              type="button"
               onClick={() => !potvrdjeno && setIzabrano(index)}
               disabled={potvrdjeno}
-              className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 font-medium ${stilovi}`}
+              className={`w-full text-left px-4 py-3.5 rounded-xl border-2 transition-all duration-150 text-sm font-medium cursor-pointer disabled:cursor-default ${stilovi}`}
             >
               {opcija.trim()}
             </button>
@@ -63,19 +69,33 @@ export default function Quiz({ pitanje = "Pitanje nije definisano", opcije = "",
 
       {!potvrdjeno ? (
         <button
+          type="button"
           onClick={proveriOdgovor}
           disabled={izabrano === null}
-          className="w-full bg-[#795548] disabled:bg-gray-300 dark:disabled:bg-gray-700 disabled:cursor-not-allowed hover:bg-[#9F8170] text-white py-3 rounded-xl font-bold transition-colors shadow-sm"
+          className="w-full bg-indigo-600 disabled:bg-slate-200 dark:disabled:bg-zinc-800 disabled:text-slate-400 dark:disabled:text-zinc-600 disabled:cursor-not-allowed hover:bg-indigo-500 text-white py-3 rounded-xl font-semibold text-sm transition-colors cursor-pointer"
         >
           Potvrdi odgovor
         </button>
       ) : (
-        <div className={`p-4 rounded-xl font-bold text-center animate-fadeIn shadow-sm ${
-          izabrano === tacanIndex 
-            ? 'bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-400 border border-green-200 dark:border-green-800' 
-            : 'bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-400 border border-red-200 dark:border-red-800'
-        }`}>
-          {izabrano === tacanIndex ? '🎉 Briljantno! Tačan odgovor.' : '❌ Nije tačno. Pokušaj ponovo u sledećem čitanju.'}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div
+            className={`flex-1 w-full p-3.5 rounded-xl font-semibold text-sm text-center sm:text-left ${
+              izabrano === tacanIndex
+                ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
+                : 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60'
+            }`}
+          >
+            {izabrano === tacanIndex ? '✓ Tačan odgovor! Odlično.' : '✕ Nije tačno. Pokušaj ponovo.'}
+          </div>
+          {izabrano !== tacanIndex && (
+            <button
+              type="button"
+              onClick={resetQuiz}
+              className="px-4 py-3 rounded-xl text-xs font-bold bg-slate-100 dark:bg-zinc-800 hover:bg-slate-200 dark:hover:bg-zinc-700 text-slate-700 dark:text-zinc-200 transition-colors shrink-0 cursor-pointer"
+            >
+              Pokušaj opet
+            </button>
+          )}
         </div>
       )}
     </div>

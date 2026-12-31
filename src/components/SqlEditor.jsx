@@ -11,35 +11,50 @@ export default function SqlEditor({ ocekivaniUpit, porukaUspesno }) {
   const izvrsiUpit = () => {
     if (!query.trim()) return;
     const cistUpit = query.trim().toLowerCase().replace(/\s+/g, ' ');
-    const tacanUpit = ocekivaniUpit.toLowerCase().replace(/\s+/g, ' ');
+    const tacanUpit = (ocekivaniUpit || '').toLowerCase().replace(/\s+/g, ' ');
 
     if (cistUpit === tacanUpit || cistUpit === tacanUpit + ';') {
       setRezultat(porukaUspesno || 'Upit je uspešno izvršen!');
       setGreska(false);
     } else {
-      setRezultat('Greška u sintaksi ili netačan upit.');
+      setRezultat('Greška u sintaksi ili netačan upit. Proveri nazive kolona i tabele.');
       setGreska(true);
     }
   };
 
   return (
-    <div className="not-prose my-8 bg-white dark:bg-[#1E1E1E] border border-gray-200 dark:border-gray-800 rounded-xl shadow-sm overflow-hidden animate-fadeIn">
-      <div className="bg-[#F4F1ED] dark:bg-[#2D2D2D] px-4 py-2 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between">
-        <span className="text-sm font-bold text-[#795548] dark:text-[#D2C4B3] uppercase tracking-wider">SQL Simulator</span>
+    <div className="not-prose my-8 bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl shadow-xs overflow-hidden animate-fadeIn">
+      <div className="bg-slate-50 dark:bg-zinc-900 px-4 py-2.5 border-b border-slate-200 dark:border-zinc-800 flex items-center justify-between">
+        <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+          <span className="w-2 h-2 rounded-full bg-emerald-500" />
+          SQL Simulator
+        </span>
       </div>
-      <div className="p-4 bg-[#1e1e1e]">
+      <div className="p-4 bg-zinc-950">
         <textarea
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Unesite SELECT upit..."
-          className="w-full bg-transparent text-gray-100 font-mono text-sm outline-none min-h-[100px] resize-none"
+          placeholder="SELECT * FROM ..."
+          className="w-full bg-transparent text-emerald-200 font-mono text-sm outline-none min-h-[96px] resize-none placeholder:text-zinc-600"
           spellCheck="false"
         />
       </div>
-      <div className="p-4 bg-gray-50 dark:bg-[#252525] flex flex-col sm:flex-row items-center gap-4">
-        <button onClick={izvrsiUpit} className="bg-[#795548] hover:bg-[#9F8170] text-white px-6 py-2 rounded-lg font-bold transition-all">Izvrši Upit</button>
+      <div className="p-4 bg-slate-50 dark:bg-zinc-900/80 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center gap-3">
+        <button
+          type="button"
+          onClick={izvrsiUpit}
+          className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors cursor-pointer"
+        >
+          Izvrši upit
+        </button>
         {rezultat && (
-          <div className={`flex-1 p-3 rounded-lg text-sm font-medium ${greska ? 'bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-800' : 'bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'}`}>
+          <div
+            className={`flex-1 w-full p-3 rounded-xl text-sm font-medium ${
+              greska
+                ? 'bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60'
+                : 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60'
+            }`}
+          >
             {rezultat}
           </div>
         )}
