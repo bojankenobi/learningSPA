@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useProgress } from '@/hooks/useProgress';
 import { getAllLessons } from '@/config/navigation';
-import { codingTasks } from '@/config/tasks';
+import { TOTAL_TASKS_COUNT } from '@/config/tasksMeta';
 
 const COURSES = [
   {
@@ -309,7 +309,7 @@ export default function Home() {
           <div className="flex items-center justify-between">
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-extrabold text-violet-600 dark:text-violet-400 font-mono">
-                {codingTasks.length}
+                {TOTAL_TASKS_COUNT}
               </span>
               <span className="text-sm font-medium text-slate-500 dark:text-zinc-400">
                 zadataka za kodiranje

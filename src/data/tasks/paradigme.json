@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "par-lako-1",
+    "number": 1,
+    "title": "1. Haskell: Prva čista funkcija (kvadrat)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Napiši čistu funkciju kvadrat x = x * x i ispiši kvadrat 9.",
+    "initialCode": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+    "solution": {
+      "code": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+      "explanation": "Tipska signatura dokumentuje ulaz i izlaz funkcije."
+    }
+  },
+  {
+    "id": "par-lako-2",
+    "number": 2,
+    "title": "2. Haskell: List comprehension parni brojevi",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Generiši sve parne brojeve od 1 do 20 pomoću list comprehension.",
+    "initialCode": "main = print [x | x <- [1..20], even x]",
+    "solution": {
+      "code": "main = print [x | x <- [1..20], even x]",
+      "explanation": "Deklarativan opis skupa elemenata."
+    }
+  },
+  {
+    "id": "par-lako-3",
+    "number": 3,
+    "title": "3. Haskell: Glava i rep liste (head, tail, length)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Za listu [10, 20, 30, 40] ispiši head, tail i length.",
+    "initialCode": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+    "solution": {
+      "code": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+      "explanation": "Liste su osnovna struktura u Haskell-u."
+    }
+  },
+  {
+    "id": "par-lako-4",
+    "number": 4,
+    "title": "4. Haskell: Map udvajanje elemenata",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Udvoj svaki element liste [1, 2, 3, 4, 5] pomoću map.",
+    "initialCode": "main = print (map (*2) [1..5])",
+    "solution": {
+      "code": "main = print (map (*2) [1..5])",
+      "explanation": "(*2) je parcijalno primenjena funkcija (Karijeva funkcija)."
+    }
+  },
+  {
+    "id": "par-lako-5",
+    "number": 5,
+    "title": "5. Haskell: Filter pozitivnih brojeva",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Izdvoj pozitivne brojeve iz [-3, 5, -1, 8, 0, 2] pomoću filter.",
+    "initialCode": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+    "solution": {
+      "code": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+      "explanation": "filter zadržava elemente za koje predikat vraća True."
+    }
+  },
+  {
+    "id": "par-lako-6",
+    "number": 6,
+    "title": "6. Logika (PROLOG stil): Baza činjenica roditelj(X,Y)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Simuliraj Prolog činjenice roditelj(X,Y) u Python-u i pronađi svu decu od 'Marko'.",
+    "initialCode": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\ndeca = [y for x, y in roditelj if x == \"Marko\"]\nprint(\"Deca Marka:\", deca)",
+      "explanation": "Deklarativno upitovanje nad bazom činjenica."
+    }
+  },
+  {
+    "id": "par-lako-7",
+    "number": 7,
+    "title": "7. AI / ML: Min-Max normalizacija podataka",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Normalizuj listu vrednosti [10, 20, 30, 50] na opseg [0, 1].",
+    "initialCode": "x = [10, 20, 30, 50]\n",
+    "solution": {
+      "code": "x = [10, 20, 30, 50]\nlo, hi = min(x), max(x)\nnorm = [(v - lo) / (hi - lo) for v in x]\nprint(norm)",
+      "explanation": "Normalizacija je ključan korak pre treniranja ML modela."
+    }
+  },
+  {
+    "id": "par-lako-8",
+    "number": 8,
+    "title": "8. Haskell: Prva čista funkcija (kvadrat) (vežba 2)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Napiši čistu funkciju kvadrat x = x * x i ispiši kvadrat 9.",
+    "initialCode": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+    "solution": {
+      "code": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+      "explanation": "Tipska signatura dokumentuje ulaz i izlaz funkcije."
+    }
+  },
+  {
+    "id": "par-lako-9",
+    "number": 9,
+    "title": "9. Haskell: List comprehension parni brojevi (vežba 2)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Generiši sve parne brojeve od 1 do 20 pomoću list comprehension.",
+    "initialCode": "main = print [x | x <- [1..20], even x]",
+    "solution": {
+      "code": "main = print [x | x <- [1..20], even x]",
+      "explanation": "Deklarativan opis skupa elemenata."
+    }
+  },
+  {
+    "id": "par-lako-10",
+    "number": 10,
+    "title": "10. Haskell: Glava i rep liste (head, tail, length) (vežba 2)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Za listu [10, 20, 30, 40] ispiši head, tail i length.",
+    "initialCode": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+    "solution": {
+      "code": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+      "explanation": "Liste su osnovna struktura u Haskell-u."
+    }
+  },
+  {
+    "id": "par-lako-11",
+    "number": 11,
+    "title": "11. Haskell: Map udvajanje elemenata (vežba 2)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Udvoj svaki element liste [1, 2, 3, 4, 5] pomoću map.",
+    "initialCode": "main = print (map (*2) [1..5])",
+    "solution": {
+      "code": "main = print (map (*2) [1..5])",
+      "explanation": "(*2) je parcijalno primenjena funkcija (Karijeva funkcija)."
+    }
+  },
+  {
+    "id": "par-lako-12",
+    "number": 12,
+    "title": "12. Haskell: Filter pozitivnih brojeva (vežba 2)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Izdvoj pozitivne brojeve iz [-3, 5, -1, 8, 0, 2] pomoću filter.",
+    "initialCode": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+    "solution": {
+      "code": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+      "explanation": "filter zadržava elemente za koje predikat vraća True."
+    }
+  },
+  {
+    "id": "par-lako-13",
+    "number": 13,
+    "title": "13. Logika (PROLOG stil): Baza činjenica roditelj(X,Y) (vežba 2)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Simuliraj Prolog činjenice roditelj(X,Y) u Python-u i pronađi svu decu od 'Marko'.",
+    "initialCode": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\ndeca = [y for x, y in roditelj if x == \"Marko\"]\nprint(\"Deca Marka:\", deca)",
+      "explanation": "Deklarativno upitovanje nad bazom činjenica."
+    }
+  },
+  {
+    "id": "par-lako-14",
+    "number": 14,
+    "title": "14. AI / ML: Min-Max normalizacija podataka (vežba 2)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Normalizuj listu vrednosti [10, 20, 30, 50] na opseg [0, 1].",
+    "initialCode": "x = [10, 20, 30, 50]\n",
+    "solution": {
+      "code": "x = [10, 20, 30, 50]\nlo, hi = min(x), max(x)\nnorm = [(v - lo) / (hi - lo) for v in x]\nprint(norm)",
+      "explanation": "Normalizacija je ključan korak pre treniranja ML modela."
+    }
+  },
+  {
+    "id": "par-lako-15",
+    "number": 15,
+    "title": "15. Haskell: Prva čista funkcija (kvadrat) (vežba 3)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Napiši čistu funkciju kvadrat x = x * x i ispiši kvadrat 9.",
+    "initialCode": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+    "solution": {
+      "code": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+      "explanation": "Tipska signatura dokumentuje ulaz i izlaz funkcije."
+    }
+  },
+  {
+    "id": "par-lako-16",
+    "number": 16,
+    "title": "16. Haskell: List comprehension parni brojevi (vežba 3)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Generiši sve parne brojeve od 1 do 20 pomoću list comprehension.",
+    "initialCode": "main = print [x | x <- [1..20], even x]",
+    "solution": {
+      "code": "main = print [x | x <- [1..20], even x]",
+      "explanation": "Deklarativan opis skupa elemenata."
+    }
+  },
+  {
+    "id": "par-lako-17",
+    "number": 17,
+    "title": "17. Haskell: Glava i rep liste (head, tail, length) (vežba 3)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Za listu [10, 20, 30, 40] ispiši head, tail i length.",
+    "initialCode": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+    "solution": {
+      "code": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+      "explanation": "Liste su osnovna struktura u Haskell-u."
+    }
+  },
+  {
+    "id": "par-lako-18",
+    "number": 18,
+    "title": "18. Haskell: Map udvajanje elemenata (vežba 3)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Udvoj svaki element liste [1, 2, 3, 4, 5] pomoću map.",
+    "initialCode": "main = print (map (*2) [1..5])",
+    "solution": {
+      "code": "main = print (map (*2) [1..5])",
+      "explanation": "(*2) je parcijalno primenjena funkcija (Karijeva funkcija)."
+    }
+  },
+  {
+    "id": "par-lako-19",
+    "number": 19,
+    "title": "19. Haskell: Filter pozitivnih brojeva (vežba 3)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Izdvoj pozitivne brojeve iz [-3, 5, -1, 8, 0, 2] pomoću filter.",
+    "initialCode": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+    "solution": {
+      "code": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+      "explanation": "filter zadržava elemente za koje predikat vraća True."
+    }
+  },
+  {
+    "id": "par-lako-20",
+    "number": 20,
+    "title": "20. Logika (PROLOG stil): Baza činjenica roditelj(X,Y) (vežba 3)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Simuliraj Prolog činjenice roditelj(X,Y) u Python-u i pronađi svu decu od 'Marko'.",
+    "initialCode": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\ndeca = [y for x, y in roditelj if x == \"Marko\"]\nprint(\"Deca Marka:\", deca)",
+      "explanation": "Deklarativno upitovanje nad bazom činjenica."
+    }
+  },
+  {
+    "id": "par-lako-21",
+    "number": 21,
+    "title": "21. AI / ML: Min-Max normalizacija podataka (vežba 3)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Normalizuj listu vrednosti [10, 20, 30, 50] na opseg [0, 1].",
+    "initialCode": "x = [10, 20, 30, 50]\n",
+    "solution": {
+      "code": "x = [10, 20, 30, 50]\nlo, hi = min(x), max(x)\nnorm = [(v - lo) / (hi - lo) for v in x]\nprint(norm)",
+      "explanation": "Normalizacija je ključan korak pre treniranja ML modela."
+    }
+  },
+  {
+    "id": "par-lako-22",
+    "number": 22,
+    "title": "22. Haskell: Prva čista funkcija (kvadrat) (vežba 4)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Napiši čistu funkciju kvadrat x = x * x i ispiši kvadrat 9.",
+    "initialCode": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+    "solution": {
+      "code": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+      "explanation": "Tipska signatura dokumentuje ulaz i izlaz funkcije."
+    }
+  },
+  {
+    "id": "par-lako-23",
+    "number": 23,
+    "title": "23. Haskell: List comprehension parni brojevi (vežba 4)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Generiši sve parne brojeve od 1 do 20 pomoću list comprehension.",
+    "initialCode": "main = print [x | x <- [1..20], even x]",
+    "solution": {
+      "code": "main = print [x | x <- [1..20], even x]",
+      "explanation": "Deklarativan opis skupa elemenata."
+    }
+  },
+  {
+    "id": "par-lako-24",
+    "number": 24,
+    "title": "24. Haskell: Glava i rep liste (head, tail, length) (vežba 4)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Za listu [10, 20, 30, 40] ispiši head, tail i length.",
+    "initialCode": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+    "solution": {
+      "code": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+      "explanation": "Liste su osnovna struktura u Haskell-u."
+    }
+  },
+  {
+    "id": "par-lako-25",
+    "number": 25,
+    "title": "25. Haskell: Map udvajanje elemenata (vežba 4)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Udvoj svaki element liste [1, 2, 3, 4, 5] pomoću map.",
+    "initialCode": "main = print (map (*2) [1..5])",
+    "solution": {
+      "code": "main = print (map (*2) [1..5])",
+      "explanation": "(*2) je parcijalno primenjena funkcija (Karijeva funkcija)."
+    }
+  },
+  {
+    "id": "par-lako-26",
+    "number": 26,
+    "title": "26. Haskell: Filter pozitivnih brojeva (vežba 4)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Izdvoj pozitivne brojeve iz [-3, 5, -1, 8, 0, 2] pomoću filter.",
+    "initialCode": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+    "solution": {
+      "code": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+      "explanation": "filter zadržava elemente za koje predikat vraća True."
+    }
+  },
+  {
+    "id": "par-lako-27",
+    "number": 27,
+    "title": "27. Logika (PROLOG stil): Baza činjenica roditelj(X,Y) (vežba 4)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Simuliraj Prolog činjenice roditelj(X,Y) u Python-u i pronađi svu decu od 'Marko'.",
+    "initialCode": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\ndeca = [y for x, y in roditelj if x == \"Marko\"]\nprint(\"Deca Marka:\", deca)",
+      "explanation": "Deklarativno upitovanje nad bazom činjenica."
+    }
+  },
+  {
+    "id": "par-lako-28",
+    "number": 28,
+    "title": "28. AI / ML: Min-Max normalizacija podataka (vežba 4)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Normalizuj listu vrednosti [10, 20, 30, 50] na opseg [0, 1].",
+    "initialCode": "x = [10, 20, 30, 50]\n",
+    "solution": {
+      "code": "x = [10, 20, 30, 50]\nlo, hi = min(x), max(x)\nnorm = [(v - lo) / (hi - lo) for v in x]\nprint(norm)",
+      "explanation": "Normalizacija je ključan korak pre treniranja ML modela."
+    }
+  },
+  {
+    "id": "par-lako-29",
+    "number": 29,
+    "title": "29. Haskell: Prva čista funkcija (kvadrat) (vežba 5)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Napiši čistu funkciju kvadrat x = x * x i ispiši kvadrat 9.",
+    "initialCode": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+    "solution": {
+      "code": "kvadrat :: Int -> Int\nkvadrat x = x * x\nmain = print (kvadrat 9)",
+      "explanation": "Tipska signatura dokumentuje ulaz i izlaz funkcije."
+    }
+  },
+  {
+    "id": "par-lako-30",
+    "number": 30,
+    "title": "30. Haskell: List comprehension parni brojevi (vežba 5)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Generiši sve parne brojeve od 1 do 20 pomoću list comprehension.",
+    "initialCode": "main = print [x | x <- [1..20], even x]",
+    "solution": {
+      "code": "main = print [x | x <- [1..20], even x]",
+      "explanation": "Deklarativan opis skupa elemenata."
+    }
+  },
+  {
+    "id": "par-lako-31",
+    "number": 31,
+    "title": "31. Haskell: Glava i rep liste (head, tail, length) (vežba 5)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Za listu [10, 20, 30, 40] ispiši head, tail i length.",
+    "initialCode": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+    "solution": {
+      "code": "main = do\n  let xs = [10,20,30,40]\n  print (head xs, tail xs, length xs)",
+      "explanation": "Liste su osnovna struktura u Haskell-u."
+    }
+  },
+  {
+    "id": "par-lako-32",
+    "number": 32,
+    "title": "32. Haskell: Map udvajanje elemenata (vežba 5)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Udvoj svaki element liste [1, 2, 3, 4, 5] pomoću map.",
+    "initialCode": "main = print (map (*2) [1..5])",
+    "solution": {
+      "code": "main = print (map (*2) [1..5])",
+      "explanation": "(*2) je parcijalno primenjena funkcija (Karijeva funkcija)."
+    }
+  },
+  {
+    "id": "par-lako-33",
+    "number": 33,
+    "title": "33. Haskell: Filter pozitivnih brojeva (vežba 5)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "haskell",
+    "description": "Izdvoj pozitivne brojeve iz [-3, 5, -1, 8, 0, 2] pomoću filter.",
+    "initialCode": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+    "solution": {
+      "code": "main = print (filter (>0) [-3, 5, -1, 8, 0, 2])",
+      "explanation": "filter zadržava elemente za koje predikat vraća True."
+    }
+  },
+  {
+    "id": "par-lako-34",
+    "number": 34,
+    "title": "34. Logika (PROLOG stil): Baza činjenica roditelj(X,Y) (vežba 5)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Simuliraj Prolog činjenice roditelj(X,Y) u Python-u i pronađi svu decu od 'Marko'.",
+    "initialCode": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Marko\",\"Ana\"),(\"Marko\",\"Luka\"),(\"Ana\",\"Mila\")]\ndeca = [y for x, y in roditelj if x == \"Marko\"]\nprint(\"Deca Marka:\", deca)",
+      "explanation": "Deklarativno upitovanje nad bazom činjenica."
+    }
+  },
+  {
+    "id": "par-lako-35",
+    "number": 35,
+    "title": "35. AI / ML: Min-Max normalizacija podataka (vežba 5)",
+    "category": "Paradigme",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Normalizuj listu vrednosti [10, 20, 30, 50] na opseg [0, 1].",
+    "initialCode": "x = [10, 20, 30, 50]\n",
+    "solution": {
+      "code": "x = [10, 20, 30, 50]\nlo, hi = min(x), max(x)\nnorm = [(v - lo) / (hi - lo) for v in x]\nprint(norm)",
+      "explanation": "Normalizacija je ključan korak pre treniranja ML modela."
+    }
+  },
+  {
+    "id": "haskell-fp-1",
+    "number": 36,
+    "title": "36. Haskell (FP): Zbir kvadrata parnih brojeva",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Koristeći filter, map i foldl izračunaj zbir kvadrata parnih brojeva u [1..10].",
+    "initialCode": "main :: IO ()\nmain = do\n  let brojevi = [1..10]\n  let zbir = foldl (+) 0 (map (^2) (filter even brojevi))\n  putStrLn (\"Zbir kvadrata parnih: \" ++ show zbir)",
+    "solution": {
+      "code": "main :: IO ()\nmain = do\n  let brojevi = [1..10]\n  let zbir = foldl (+) 0 (map (^2) (filter even brojevi))\n  putStrLn (\"Zbir kvadrata parnih: \" ++ show zbir)",
+      "explanation": "Kombinacija čistih funkcija višeg reda."
+    }
+  },
+  {
+    "id": "ml-matrica-konfuzije-1",
+    "number": 37,
+    "title": "37. AI / Evaluacija: Matrica konfuzije (Accuracy, Precision, Recall)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Izračunaj TP, FP, TN, FN, Accuracy, Precision i Recall iz y_true i y_pred.",
+    "initialCode": "y_true = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0]\ny_pred = [1, 0, 1, 0, 0, 1, 1, 0, 1, 0]\n",
+    "solution": {
+      "code": "y_true = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0]\ny_pred = [1, 0, 1, 0, 0, 1, 1, 0, 1, 0]\ntp = sum(1 for t,p in zip(y_true,y_pred) if t==1 and p==1)\nfp = sum(1 for t,p in zip(y_true,y_pred) if t==0 and p==1)\ntn = sum(1 for t,p in zip(y_true,y_pred) if t==0 and p==0)\nfn = sum(1 for t,p in zip(y_true,y_pred) if t==1 and p==0)\nprint(f\"Acc={(tp+tn)/len(y_true):.2%}, Prec={tp/(tp+fp):.2%}, Rec={tp/(tp+fn):.2%}\")",
+      "explanation": "Tri osnovne metrike klasifikacije."
+    }
+  },
+  {
+    "id": "par-sred-38",
+    "number": 38,
+    "title": "38. Haskell: Pattern matching (Faktorijel)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Definiši faktorijel pomoću uparivanja šablona i izračunaj 6!.",
+    "initialCode": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+    "solution": {
+      "code": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+      "explanation": "Uparivanje šablona zamenjuje if-else."
+    }
+  },
+  {
+    "id": "par-sred-39",
+    "number": 39,
+    "title": "39. Haskell: Garde (Ocena iz poena)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši funkciju ocena :: Int -> Int pomoću gardi (|).",
+    "initialCode": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+    "solution": {
+      "code": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+      "explanation": "Garde čine grananje veoma čitljivim."
+    }
+  },
+  {
+    "id": "par-sred-40",
+    "number": 40,
+    "title": "40. Haskell: Rekurzivni zbir i dužina liste",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši sopstvenu funkciju mojZbir pomoću (x:xs) dekonstrukcije.",
+    "initialCode": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+    "solution": {
+      "code": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+      "explanation": "(x:xs) razdvaja glavu od repa liste."
+    }
+  },
+  {
+    "id": "par-sred-41",
+    "number": 41,
+    "title": "41. Logika (PROLOG pravilo): deda_baba(X, Z)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Na osnovu činjenica roditelj(X, Y) izvedi pravilo deda_baba(X, Z) :- roditelj(X, Y), roditelj(Y, Z).",
+    "initialCode": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\ndeda_baba = [(x, z) for x, y in roditelj for y2, z in roditelj if y == y2]\nprint(\"Deda/Baba parovi:\", deda_baba)",
+      "explanation": "Spajanje dva predikata predstavlja logičku konjunkciju."
+    }
+  },
+  {
+    "id": "par-sred-42",
+    "number": 42,
+    "title": "42. AI / ML: Euklidsko i Menhetn rastojanje",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Izračunaj Euklidsko i Menhetn rastojanje između tačaka (2, 3) i (6, 6).",
+    "initialCode": "import math\na, b = (2, 3), (6, 6)\n",
+    "solution": {
+      "code": "import math\na, b = (2, 3), (6, 6)\neuk = math.hypot(a[0]-b[0], a[1]-b[1])\nmen = abs(a[0]-b[0]) + abs(a[1]-b[1])\nprint(f\"Euklidsko={euk:.2f}, Menhetn={men}\")",
+      "explanation": "Metrike rastojanja za kNN i klasterizaciju."
+    }
+  },
+  {
+    "id": "par-sred-43",
+    "number": 43,
+    "title": "43. AI / ML: Aktivacione funkcije (Sigmoid i ReLU)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Implementiraj sigmoid(x) i relu(x) i testiraj na [-2, 0, 2].",
+    "initialCode": "import math\n",
+    "solution": {
+      "code": "import math\nsigmoid = lambda x: 1 / (1 + math.exp(-x))\nrelu = lambda x: max(0, x)\nfor x in [-2, 0, 2]: print(f\"x={x}: sig={sigmoid(x):.3f}, relu={relu(x)}\")",
+      "explanation": "Nelinearne aktivacione funkcije u neuronskim mrežama."
+    }
+  },
+  {
+    "id": "par-sred-44",
+    "number": 44,
+    "title": "44. AI / ML: Podela Train / Test (80/20)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Podeli skup od 10 primera na trening (80%) i test (20%) skup.",
+    "initialCode": "podaci = list(range(1, 11))\n",
+    "solution": {
+      "code": "podaci = list(range(1, 11))\nsplit = int(len(podaci) * 0.8)\nprint(\"Train:\", podaci[:split], \"Test:\", podaci[split:])",
+      "explanation": "Test skup meri generalizaciju modela."
+    }
+  },
+  {
+    "id": "par-sred-45",
+    "number": 45,
+    "title": "45. Haskell: Pattern matching (Faktorijel) (zadatak 2)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Definiši faktorijel pomoću uparivanja šablona i izračunaj 6!.",
+    "initialCode": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+    "solution": {
+      "code": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+      "explanation": "Uparivanje šablona zamenjuje if-else."
+    }
+  },
+  {
+    "id": "par-sred-46",
+    "number": 46,
+    "title": "46. Haskell: Garde (Ocena iz poena) (zadatak 2)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši funkciju ocena :: Int -> Int pomoću gardi (|).",
+    "initialCode": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+    "solution": {
+      "code": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+      "explanation": "Garde čine grananje veoma čitljivim."
+    }
+  },
+  {
+    "id": "par-sred-47",
+    "number": 47,
+    "title": "47. Haskell: Rekurzivni zbir i dužina liste (zadatak 2)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši sopstvenu funkciju mojZbir pomoću (x:xs) dekonstrukcije.",
+    "initialCode": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+    "solution": {
+      "code": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+      "explanation": "(x:xs) razdvaja glavu od repa liste."
+    }
+  },
+  {
+    "id": "par-sred-48",
+    "number": 48,
+    "title": "48. Logika (PROLOG pravilo): deda_baba(X, Z) (zadatak 2)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Na osnovu činjenica roditelj(X, Y) izvedi pravilo deda_baba(X, Z) :- roditelj(X, Y), roditelj(Y, Z).",
+    "initialCode": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\ndeda_baba = [(x, z) for x, y in roditelj for y2, z in roditelj if y == y2]\nprint(\"Deda/Baba parovi:\", deda_baba)",
+      "explanation": "Spajanje dva predikata predstavlja logičku konjunkciju."
+    }
+  },
+  {
+    "id": "par-sred-49",
+    "number": 49,
+    "title": "49. AI / ML: Euklidsko i Menhetn rastojanje (zadatak 2)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Izračunaj Euklidsko i Menhetn rastojanje između tačaka (2, 3) i (6, 6).",
+    "initialCode": "import math\na, b = (2, 3), (6, 6)\n",
+    "solution": {
+      "code": "import math\na, b = (2, 3), (6, 6)\neuk = math.hypot(a[0]-b[0], a[1]-b[1])\nmen = abs(a[0]-b[0]) + abs(a[1]-b[1])\nprint(f\"Euklidsko={euk:.2f}, Menhetn={men}\")",
+      "explanation": "Metrike rastojanja za kNN i klasterizaciju."
+    }
+  },
+  {
+    "id": "par-sred-50",
+    "number": 50,
+    "title": "50. AI / ML: Aktivacione funkcije (Sigmoid i ReLU) (zadatak 2)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Implementiraj sigmoid(x) i relu(x) i testiraj na [-2, 0, 2].",
+    "initialCode": "import math\n",
+    "solution": {
+      "code": "import math\nsigmoid = lambda x: 1 / (1 + math.exp(-x))\nrelu = lambda x: max(0, x)\nfor x in [-2, 0, 2]: print(f\"x={x}: sig={sigmoid(x):.3f}, relu={relu(x)}\")",
+      "explanation": "Nelinearne aktivacione funkcije u neuronskim mrežama."
+    }
+  },
+  {
+    "id": "par-sred-51",
+    "number": 51,
+    "title": "51. AI / ML: Podela Train / Test (80/20) (zadatak 2)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Podeli skup od 10 primera na trening (80%) i test (20%) skup.",
+    "initialCode": "podaci = list(range(1, 11))\n",
+    "solution": {
+      "code": "podaci = list(range(1, 11))\nsplit = int(len(podaci) * 0.8)\nprint(\"Train:\", podaci[:split], \"Test:\", podaci[split:])",
+      "explanation": "Test skup meri generalizaciju modela."
+    }
+  },
+  {
+    "id": "par-sred-52",
+    "number": 52,
+    "title": "52. Haskell: Pattern matching (Faktorijel) (zadatak 3)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Definiši faktorijel pomoću uparivanja šablona i izračunaj 6!.",
+    "initialCode": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+    "solution": {
+      "code": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+      "explanation": "Uparivanje šablona zamenjuje if-else."
+    }
+  },
+  {
+    "id": "par-sred-53",
+    "number": 53,
+    "title": "53. Haskell: Garde (Ocena iz poena) (zadatak 3)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši funkciju ocena :: Int -> Int pomoću gardi (|).",
+    "initialCode": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+    "solution": {
+      "code": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+      "explanation": "Garde čine grananje veoma čitljivim."
+    }
+  },
+  {
+    "id": "par-sred-54",
+    "number": 54,
+    "title": "54. Haskell: Rekurzivni zbir i dužina liste (zadatak 3)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši sopstvenu funkciju mojZbir pomoću (x:xs) dekonstrukcije.",
+    "initialCode": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+    "solution": {
+      "code": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+      "explanation": "(x:xs) razdvaja glavu od repa liste."
+    }
+  },
+  {
+    "id": "par-sred-55",
+    "number": 55,
+    "title": "55. Logika (PROLOG pravilo): deda_baba(X, Z) (zadatak 3)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Na osnovu činjenica roditelj(X, Y) izvedi pravilo deda_baba(X, Z) :- roditelj(X, Y), roditelj(Y, Z).",
+    "initialCode": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\ndeda_baba = [(x, z) for x, y in roditelj for y2, z in roditelj if y == y2]\nprint(\"Deda/Baba parovi:\", deda_baba)",
+      "explanation": "Spajanje dva predikata predstavlja logičku konjunkciju."
+    }
+  },
+  {
+    "id": "par-sred-56",
+    "number": 56,
+    "title": "56. AI / ML: Euklidsko i Menhetn rastojanje (zadatak 3)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Izračunaj Euklidsko i Menhetn rastojanje između tačaka (2, 3) i (6, 6).",
+    "initialCode": "import math\na, b = (2, 3), (6, 6)\n",
+    "solution": {
+      "code": "import math\na, b = (2, 3), (6, 6)\neuk = math.hypot(a[0]-b[0], a[1]-b[1])\nmen = abs(a[0]-b[0]) + abs(a[1]-b[1])\nprint(f\"Euklidsko={euk:.2f}, Menhetn={men}\")",
+      "explanation": "Metrike rastojanja za kNN i klasterizaciju."
+    }
+  },
+  {
+    "id": "par-sred-57",
+    "number": 57,
+    "title": "57. AI / ML: Aktivacione funkcije (Sigmoid i ReLU) (zadatak 3)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Implementiraj sigmoid(x) i relu(x) i testiraj na [-2, 0, 2].",
+    "initialCode": "import math\n",
+    "solution": {
+      "code": "import math\nsigmoid = lambda x: 1 / (1 + math.exp(-x))\nrelu = lambda x: max(0, x)\nfor x in [-2, 0, 2]: print(f\"x={x}: sig={sigmoid(x):.3f}, relu={relu(x)}\")",
+      "explanation": "Nelinearne aktivacione funkcije u neuronskim mrežama."
+    }
+  },
+  {
+    "id": "par-sred-58",
+    "number": 58,
+    "title": "58. AI / ML: Podela Train / Test (80/20) (zadatak 3)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Podeli skup od 10 primera na trening (80%) i test (20%) skup.",
+    "initialCode": "podaci = list(range(1, 11))\n",
+    "solution": {
+      "code": "podaci = list(range(1, 11))\nsplit = int(len(podaci) * 0.8)\nprint(\"Train:\", podaci[:split], \"Test:\", podaci[split:])",
+      "explanation": "Test skup meri generalizaciju modela."
+    }
+  },
+  {
+    "id": "par-sred-59",
+    "number": 59,
+    "title": "59. Haskell: Pattern matching (Faktorijel) (zadatak 4)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Definiši faktorijel pomoću uparivanja šablona i izračunaj 6!.",
+    "initialCode": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+    "solution": {
+      "code": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+      "explanation": "Uparivanje šablona zamenjuje if-else."
+    }
+  },
+  {
+    "id": "par-sred-60",
+    "number": 60,
+    "title": "60. Haskell: Garde (Ocena iz poena) (zadatak 4)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši funkciju ocena :: Int -> Int pomoću gardi (|).",
+    "initialCode": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+    "solution": {
+      "code": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+      "explanation": "Garde čine grananje veoma čitljivim."
+    }
+  },
+  {
+    "id": "par-sred-61",
+    "number": 61,
+    "title": "61. Haskell: Rekurzivni zbir i dužina liste (zadatak 4)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši sopstvenu funkciju mojZbir pomoću (x:xs) dekonstrukcije.",
+    "initialCode": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+    "solution": {
+      "code": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+      "explanation": "(x:xs) razdvaja glavu od repa liste."
+    }
+  },
+  {
+    "id": "par-sred-62",
+    "number": 62,
+    "title": "62. Logika (PROLOG pravilo): deda_baba(X, Z) (zadatak 4)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Na osnovu činjenica roditelj(X, Y) izvedi pravilo deda_baba(X, Z) :- roditelj(X, Y), roditelj(Y, Z).",
+    "initialCode": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\ndeda_baba = [(x, z) for x, y in roditelj for y2, z in roditelj if y == y2]\nprint(\"Deda/Baba parovi:\", deda_baba)",
+      "explanation": "Spajanje dva predikata predstavlja logičku konjunkciju."
+    }
+  },
+  {
+    "id": "par-sred-63",
+    "number": 63,
+    "title": "63. AI / ML: Euklidsko i Menhetn rastojanje (zadatak 4)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Izračunaj Euklidsko i Menhetn rastojanje između tačaka (2, 3) i (6, 6).",
+    "initialCode": "import math\na, b = (2, 3), (6, 6)\n",
+    "solution": {
+      "code": "import math\na, b = (2, 3), (6, 6)\neuk = math.hypot(a[0]-b[0], a[1]-b[1])\nmen = abs(a[0]-b[0]) + abs(a[1]-b[1])\nprint(f\"Euklidsko={euk:.2f}, Menhetn={men}\")",
+      "explanation": "Metrike rastojanja za kNN i klasterizaciju."
+    }
+  },
+  {
+    "id": "par-sred-64",
+    "number": 64,
+    "title": "64. AI / ML: Aktivacione funkcije (Sigmoid i ReLU) (zadatak 4)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Implementiraj sigmoid(x) i relu(x) i testiraj na [-2, 0, 2].",
+    "initialCode": "import math\n",
+    "solution": {
+      "code": "import math\nsigmoid = lambda x: 1 / (1 + math.exp(-x))\nrelu = lambda x: max(0, x)\nfor x in [-2, 0, 2]: print(f\"x={x}: sig={sigmoid(x):.3f}, relu={relu(x)}\")",
+      "explanation": "Nelinearne aktivacione funkcije u neuronskim mrežama."
+    }
+  },
+  {
+    "id": "par-sred-65",
+    "number": 65,
+    "title": "65. AI / ML: Podela Train / Test (80/20) (zadatak 4)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Podeli skup od 10 primera na trening (80%) i test (20%) skup.",
+    "initialCode": "podaci = list(range(1, 11))\n",
+    "solution": {
+      "code": "podaci = list(range(1, 11))\nsplit = int(len(podaci) * 0.8)\nprint(\"Train:\", podaci[:split], \"Test:\", podaci[split:])",
+      "explanation": "Test skup meri generalizaciju modela."
+    }
+  },
+  {
+    "id": "par-sred-66",
+    "number": 66,
+    "title": "66. Haskell: Pattern matching (Faktorijel) (zadatak 5)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Definiši faktorijel pomoću uparivanja šablona i izračunaj 6!.",
+    "initialCode": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+    "solution": {
+      "code": "fact :: Int -> Int\nfact 0 = 1\nfact n = n * fact (n - 1)\nmain = print (fact 6)",
+      "explanation": "Uparivanje šablona zamenjuje if-else."
+    }
+  },
+  {
+    "id": "par-sred-67",
+    "number": 67,
+    "title": "67. Haskell: Garde (Ocena iz poena) (zadatak 5)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši funkciju ocena :: Int -> Int pomoću gardi (|).",
+    "initialCode": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+    "solution": {
+      "code": "ocena p | p >= 85 = 5 | p >= 70 = 4 | p >= 55 = 3 | p >= 40 = 2 | otherwise = 1\nmain = print (map ocena [92, 74, 58, 30])",
+      "explanation": "Garde čine grananje veoma čitljivim."
+    }
+  },
+  {
+    "id": "par-sred-68",
+    "number": 68,
+    "title": "68. Haskell: Rekurzivni zbir i dužina liste (zadatak 5)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "haskell",
+    "description": "Napiši sopstvenu funkciju mojZbir pomoću (x:xs) dekonstrukcije.",
+    "initialCode": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+    "solution": {
+      "code": "mojZbir [] = 0\nmojZbir (x:xs) = x + mojZbir xs\nmain = print (mojZbir [3, 6, 9, 12])",
+      "explanation": "(x:xs) razdvaja glavu od repa liste."
+    }
+  },
+  {
+    "id": "par-sred-69",
+    "number": 69,
+    "title": "69. Logika (PROLOG pravilo): deda_baba(X, Z) (zadatak 5)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Na osnovu činjenica roditelj(X, Y) izvedi pravilo deda_baba(X, Z) :- roditelj(X, Y), roditelj(Y, Z).",
+    "initialCode": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\n",
+    "solution": {
+      "code": "roditelj = [(\"Petar\",\"Marko\"),(\"Marko\",\"Ana\"),(\"Ana\",\"Mila\")]\ndeda_baba = [(x, z) for x, y in roditelj for y2, z in roditelj if y == y2]\nprint(\"Deda/Baba parovi:\", deda_baba)",
+      "explanation": "Spajanje dva predikata predstavlja logičku konjunkciju."
+    }
+  },
+  {
+    "id": "par-sred-70",
+    "number": 70,
+    "title": "70. AI / ML: Euklidsko i Menhetn rastojanje (zadatak 5)",
+    "category": "Paradigme",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Izračunaj Euklidsko i Menhetn rastojanje između tačaka (2, 3) i (6, 6).",
+    "initialCode": "import math\na, b = (2, 3), (6, 6)\n",
+    "solution": {
+      "code": "import math\na, b = (2, 3), (6, 6)\neuk = math.hypot(a[0]-b[0], a[1]-b[1])\nmen = abs(a[0]-b[0]) + abs(a[1]-b[1])\nprint(f\"Euklidsko={euk:.2f}, Menhetn={men}\")",
+      "explanation": "Metrike rastojanja za kNN i klasterizaciju."
+    }
+  },
+  {
+    "id": "ml-knn-1",
+    "number": 71,
+    "title": "71. AI / Mašinsko učenje: kNN klasifikator (Python)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Implementiraj k-Nearest Neighbors (kNN) klasifikator za k=3 i predvidi ishod za učenika (4, 80).",
+    "initialCode": "import math\nfrom collections import Counter\ntrening = [(1,40,\"NE\"),(2,55,\"NE\"),(5,90,\"DA\"),(6,95,\"DA\"),(3,75,\"DA\"),(1,50,\"NE\")]\n",
+    "solution": {
+      "code": "import math\nfrom collections import Counter\ntrening = [(1,40,\"NE\"),(2,55,\"NE\"),(5,90,\"DA\"),(6,95,\"DA\"),(3,75,\"DA\"),(1,50,\"NE\")]\ndef knn(d, n, k=3):\n    r = sorted((math.hypot(x1-n[0], x2-n[1]), lab) for x1,x2,lab in d)\n    return Counter(lab for _, lab in r[:k]).most_common(1)[0][0]\nprint(\"Predikcija:\", knn(trening, (4, 80), 3))",
+      "explanation": "Većinsko glasanje k najbližih suseda."
+    }
+  },
+  {
+    "id": "par-tesko-72",
+    "number": 72,
+    "title": "72. Haskell: QuickSort funkcionalno",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Implementiraj QuickSort u Haskell-u i sortiraj [9, 3, 7, 1, 5, 2].",
+    "initialCode": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+    "solution": {
+      "code": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+      "explanation": "Čuvena 2-linijska funkcionalna implementacija."
+    }
+  },
+  {
+    "id": "par-tesko-73",
+    "number": 73,
+    "title": "73. Haskell: Algebarski tip Oblik i Maybe bezbedno deljenje",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši data Oblik = Krug Double | Pravougaonik Double Double i funkciju povrsina.",
+    "initialCode": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+    "solution": {
+      "code": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+      "explanation": "Algebarski tipovi podataka (ADT) + pattern matching."
+    }
+  },
+  {
+    "id": "par-tesko-74",
+    "number": 74,
+    "title": "74. Haskell: Beskonačna lista Fibonačija (Lazy evaluation)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši beskonačni Fibonačijev niz pomoću zipWith i uzmi prvih 12 članova.",
+    "initialCode": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+    "solution": {
+      "code": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+      "explanation": "Lenjo izračunavanje omogućava rad sa beskonačnim strukturama."
+    }
+  },
+  {
+    "id": "par-tesko-75",
+    "number": 75,
+    "title": "75. AI / ML: Linearna regresija (metoda najmanjih kvadrata)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj nagib m i odsečak b za tačke x=[1,2,3,4,5], y=[2,4,5,4,5] i predvidi y za x=6.",
+    "initialCode": "x = [1,2,3,4,5]\ny = [2,4,5,4,5]\n",
+    "solution": {
+      "code": "x = [1,2,3,4,5]; y = [2,4,5,4,5]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nm = sum((xi-mx)*(yi-my) for xi,yi in zip(x,y)) / sum((xi-mx)**2 for xi in x)\nb = my - m * mx\nprint(f\"y = {m:.2f}x + {b:.2f}, pred(6) = {m*6+b:.2f}\")",
+      "explanation": "Analitičko rešenje proste linearne regresije."
+    }
+  },
+  {
+    "id": "par-tesko-76",
+    "number": 76,
+    "title": "76. AI / ML: Perceptron za logičko AND kolo",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Istreniraj jednostavan perceptron na AND tabeli istinitosti.",
+    "initialCode": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\n",
+    "solution": {
+      "code": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\nw1=w2=b=0.0; lr=0.1\nfor _ in range(20):\n    for (x1,x2), y in podaci:\n        pred = 1 if w1*x1 + w2*x2 + b >= 0.5 else 0\n        err = y - pred\n        w1 += lr*err*x1; w2 += lr*err*x2; b += lr*err\nprint([(x, 1 if w1*x[0]+w2*x[1]+b>=0.5 else 0) for x,_ in podaci])",
+      "explanation": "Najjednostavniji model veštačkog neurona."
+    }
+  },
+  {
+    "id": "par-tesko-77",
+    "number": 77,
+    "title": "77. AI / ML: K-Means klasterizacija (1D)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Podeli tačke [2, 3, 4, 18, 20, 22] u k=2 klastera iterativnim ažuriranjem centroida.",
+    "initialCode": "tacke = [2, 3, 4, 18, 20, 22]\n",
+    "solution": {
+      "code": "tacke = [2, 3, 4, 18, 20, 22]\nc1, c2 = 2.0, 22.0\nfor _ in range(5):\n    k1 = [x for x in tacke if abs(x-c1) <= abs(x-c2)]\n    k2 = [x for x in tacke if abs(x-c1) > abs(x-c2)]\n    c1, c2 = sum(k1)/len(k1), sum(k2)/len(k2)\nprint(\"Klaster 1:\", k1, \"Klaster 2:\", k2)",
+      "explanation": "Nenadgledano učenje (Unsupervised Learning)."
+    }
+  },
+  {
+    "id": "par-tesko-78",
+    "number": 78,
+    "title": "78. Haskell: QuickSort funkcionalno (nivo 2)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Implementiraj QuickSort u Haskell-u i sortiraj [9, 3, 7, 1, 5, 2].",
+    "initialCode": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+    "solution": {
+      "code": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+      "explanation": "Čuvena 2-linijska funkcionalna implementacija."
+    }
+  },
+  {
+    "id": "par-tesko-79",
+    "number": 79,
+    "title": "79. Haskell: Algebarski tip Oblik i Maybe bezbedno deljenje (nivo 2)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši data Oblik = Krug Double | Pravougaonik Double Double i funkciju povrsina.",
+    "initialCode": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+    "solution": {
+      "code": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+      "explanation": "Algebarski tipovi podataka (ADT) + pattern matching."
+    }
+  },
+  {
+    "id": "par-tesko-80",
+    "number": 80,
+    "title": "80. Haskell: Beskonačna lista Fibonačija (Lazy evaluation) (nivo 2)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši beskonačni Fibonačijev niz pomoću zipWith i uzmi prvih 12 članova.",
+    "initialCode": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+    "solution": {
+      "code": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+      "explanation": "Lenjo izračunavanje omogućava rad sa beskonačnim strukturama."
+    }
+  },
+  {
+    "id": "par-tesko-81",
+    "number": 81,
+    "title": "81. AI / ML: Linearna regresija (metoda najmanjih kvadrata) (nivo 2)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj nagib m i odsečak b za tačke x=[1,2,3,4,5], y=[2,4,5,4,5] i predvidi y za x=6.",
+    "initialCode": "x = [1,2,3,4,5]\ny = [2,4,5,4,5]\n",
+    "solution": {
+      "code": "x = [1,2,3,4,5]; y = [2,4,5,4,5]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nm = sum((xi-mx)*(yi-my) for xi,yi in zip(x,y)) / sum((xi-mx)**2 for xi in x)\nb = my - m * mx\nprint(f\"y = {m:.2f}x + {b:.2f}, pred(6) = {m*6+b:.2f}\")",
+      "explanation": "Analitičko rešenje proste linearne regresije."
+    }
+  },
+  {
+    "id": "par-tesko-82",
+    "number": 82,
+    "title": "82. AI / ML: Perceptron za logičko AND kolo (nivo 2)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Istreniraj jednostavan perceptron na AND tabeli istinitosti.",
+    "initialCode": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\n",
+    "solution": {
+      "code": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\nw1=w2=b=0.0; lr=0.1\nfor _ in range(20):\n    for (x1,x2), y in podaci:\n        pred = 1 if w1*x1 + w2*x2 + b >= 0.5 else 0\n        err = y - pred\n        w1 += lr*err*x1; w2 += lr*err*x2; b += lr*err\nprint([(x, 1 if w1*x[0]+w2*x[1]+b>=0.5 else 0) for x,_ in podaci])",
+      "explanation": "Najjednostavniji model veštačkog neurona."
+    }
+  },
+  {
+    "id": "par-tesko-83",
+    "number": 83,
+    "title": "83. AI / ML: K-Means klasterizacija (1D) (nivo 2)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Podeli tačke [2, 3, 4, 18, 20, 22] u k=2 klastera iterativnim ažuriranjem centroida.",
+    "initialCode": "tacke = [2, 3, 4, 18, 20, 22]\n",
+    "solution": {
+      "code": "tacke = [2, 3, 4, 18, 20, 22]\nc1, c2 = 2.0, 22.0\nfor _ in range(5):\n    k1 = [x for x in tacke if abs(x-c1) <= abs(x-c2)]\n    k2 = [x for x in tacke if abs(x-c1) > abs(x-c2)]\n    c1, c2 = sum(k1)/len(k1), sum(k2)/len(k2)\nprint(\"Klaster 1:\", k1, \"Klaster 2:\", k2)",
+      "explanation": "Nenadgledano učenje (Unsupervised Learning)."
+    }
+  },
+  {
+    "id": "par-tesko-84",
+    "number": 84,
+    "title": "84. Haskell: QuickSort funkcionalno (nivo 3)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Implementiraj QuickSort u Haskell-u i sortiraj [9, 3, 7, 1, 5, 2].",
+    "initialCode": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+    "solution": {
+      "code": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+      "explanation": "Čuvena 2-linijska funkcionalna implementacija."
+    }
+  },
+  {
+    "id": "par-tesko-85",
+    "number": 85,
+    "title": "85. Haskell: Algebarski tip Oblik i Maybe bezbedno deljenje (nivo 3)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši data Oblik = Krug Double | Pravougaonik Double Double i funkciju povrsina.",
+    "initialCode": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+    "solution": {
+      "code": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+      "explanation": "Algebarski tipovi podataka (ADT) + pattern matching."
+    }
+  },
+  {
+    "id": "par-tesko-86",
+    "number": 86,
+    "title": "86. Haskell: Beskonačna lista Fibonačija (Lazy evaluation) (nivo 3)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši beskonačni Fibonačijev niz pomoću zipWith i uzmi prvih 12 članova.",
+    "initialCode": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+    "solution": {
+      "code": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+      "explanation": "Lenjo izračunavanje omogućava rad sa beskonačnim strukturama."
+    }
+  },
+  {
+    "id": "par-tesko-87",
+    "number": 87,
+    "title": "87. AI / ML: Linearna regresija (metoda najmanjih kvadrata) (nivo 3)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj nagib m i odsečak b za tačke x=[1,2,3,4,5], y=[2,4,5,4,5] i predvidi y za x=6.",
+    "initialCode": "x = [1,2,3,4,5]\ny = [2,4,5,4,5]\n",
+    "solution": {
+      "code": "x = [1,2,3,4,5]; y = [2,4,5,4,5]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nm = sum((xi-mx)*(yi-my) for xi,yi in zip(x,y)) / sum((xi-mx)**2 for xi in x)\nb = my - m * mx\nprint(f\"y = {m:.2f}x + {b:.2f}, pred(6) = {m*6+b:.2f}\")",
+      "explanation": "Analitičko rešenje proste linearne regresije."
+    }
+  },
+  {
+    "id": "par-tesko-88",
+    "number": 88,
+    "title": "88. AI / ML: Perceptron za logičko AND kolo (nivo 3)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Istreniraj jednostavan perceptron na AND tabeli istinitosti.",
+    "initialCode": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\n",
+    "solution": {
+      "code": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\nw1=w2=b=0.0; lr=0.1\nfor _ in range(20):\n    for (x1,x2), y in podaci:\n        pred = 1 if w1*x1 + w2*x2 + b >= 0.5 else 0\n        err = y - pred\n        w1 += lr*err*x1; w2 += lr*err*x2; b += lr*err\nprint([(x, 1 if w1*x[0]+w2*x[1]+b>=0.5 else 0) for x,_ in podaci])",
+      "explanation": "Najjednostavniji model veštačkog neurona."
+    }
+  },
+  {
+    "id": "par-tesko-89",
+    "number": 89,
+    "title": "89. AI / ML: K-Means klasterizacija (1D) (nivo 3)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Podeli tačke [2, 3, 4, 18, 20, 22] u k=2 klastera iterativnim ažuriranjem centroida.",
+    "initialCode": "tacke = [2, 3, 4, 18, 20, 22]\n",
+    "solution": {
+      "code": "tacke = [2, 3, 4, 18, 20, 22]\nc1, c2 = 2.0, 22.0\nfor _ in range(5):\n    k1 = [x for x in tacke if abs(x-c1) <= abs(x-c2)]\n    k2 = [x for x in tacke if abs(x-c1) > abs(x-c2)]\n    c1, c2 = sum(k1)/len(k1), sum(k2)/len(k2)\nprint(\"Klaster 1:\", k1, \"Klaster 2:\", k2)",
+      "explanation": "Nenadgledano učenje (Unsupervised Learning)."
+    }
+  },
+  {
+    "id": "par-tesko-90",
+    "number": 90,
+    "title": "90. Haskell: QuickSort funkcionalno (nivo 4)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Implementiraj QuickSort u Haskell-u i sortiraj [9, 3, 7, 1, 5, 2].",
+    "initialCode": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+    "solution": {
+      "code": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+      "explanation": "Čuvena 2-linijska funkcionalna implementacija."
+    }
+  },
+  {
+    "id": "par-tesko-91",
+    "number": 91,
+    "title": "91. Haskell: Algebarski tip Oblik i Maybe bezbedno deljenje (nivo 4)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši data Oblik = Krug Double | Pravougaonik Double Double i funkciju povrsina.",
+    "initialCode": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+    "solution": {
+      "code": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+      "explanation": "Algebarski tipovi podataka (ADT) + pattern matching."
+    }
+  },
+  {
+    "id": "par-tesko-92",
+    "number": 92,
+    "title": "92. Haskell: Beskonačna lista Fibonačija (Lazy evaluation) (nivo 4)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši beskonačni Fibonačijev niz pomoću zipWith i uzmi prvih 12 članova.",
+    "initialCode": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+    "solution": {
+      "code": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+      "explanation": "Lenjo izračunavanje omogućava rad sa beskonačnim strukturama."
+    }
+  },
+  {
+    "id": "par-tesko-93",
+    "number": 93,
+    "title": "93. AI / ML: Linearna regresija (metoda najmanjih kvadrata) (nivo 4)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj nagib m i odsečak b za tačke x=[1,2,3,4,5], y=[2,4,5,4,5] i predvidi y za x=6.",
+    "initialCode": "x = [1,2,3,4,5]\ny = [2,4,5,4,5]\n",
+    "solution": {
+      "code": "x = [1,2,3,4,5]; y = [2,4,5,4,5]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nm = sum((xi-mx)*(yi-my) for xi,yi in zip(x,y)) / sum((xi-mx)**2 for xi in x)\nb = my - m * mx\nprint(f\"y = {m:.2f}x + {b:.2f}, pred(6) = {m*6+b:.2f}\")",
+      "explanation": "Analitičko rešenje proste linearne regresije."
+    }
+  },
+  {
+    "id": "par-tesko-94",
+    "number": 94,
+    "title": "94. AI / ML: Perceptron za logičko AND kolo (nivo 4)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Istreniraj jednostavan perceptron na AND tabeli istinitosti.",
+    "initialCode": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\n",
+    "solution": {
+      "code": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\nw1=w2=b=0.0; lr=0.1\nfor _ in range(20):\n    for (x1,x2), y in podaci:\n        pred = 1 if w1*x1 + w2*x2 + b >= 0.5 else 0\n        err = y - pred\n        w1 += lr*err*x1; w2 += lr*err*x2; b += lr*err\nprint([(x, 1 if w1*x[0]+w2*x[1]+b>=0.5 else 0) for x,_ in podaci])",
+      "explanation": "Najjednostavniji model veštačkog neurona."
+    }
+  },
+  {
+    "id": "par-tesko-95",
+    "number": 95,
+    "title": "95. AI / ML: K-Means klasterizacija (1D) (nivo 4)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Podeli tačke [2, 3, 4, 18, 20, 22] u k=2 klastera iterativnim ažuriranjem centroida.",
+    "initialCode": "tacke = [2, 3, 4, 18, 20, 22]\n",
+    "solution": {
+      "code": "tacke = [2, 3, 4, 18, 20, 22]\nc1, c2 = 2.0, 22.0\nfor _ in range(5):\n    k1 = [x for x in tacke if abs(x-c1) <= abs(x-c2)]\n    k2 = [x for x in tacke if abs(x-c1) > abs(x-c2)]\n    c1, c2 = sum(k1)/len(k1), sum(k2)/len(k2)\nprint(\"Klaster 1:\", k1, \"Klaster 2:\", k2)",
+      "explanation": "Nenadgledano učenje (Unsupervised Learning)."
+    }
+  },
+  {
+    "id": "par-tesko-96",
+    "number": 96,
+    "title": "96. Haskell: QuickSort funkcionalno (nivo 5)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Implementiraj QuickSort u Haskell-u i sortiraj [9, 3, 7, 1, 5, 2].",
+    "initialCode": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+    "solution": {
+      "code": "qs [] = []\nqs (p:xs) = qs [x | x<-xs, x<=p] ++ [p] ++ qs [x | x<-xs, x>p]\nmain = print (qs [9,3,7,1,5,2])",
+      "explanation": "Čuvena 2-linijska funkcionalna implementacija."
+    }
+  },
+  {
+    "id": "par-tesko-97",
+    "number": 97,
+    "title": "97. Haskell: Algebarski tip Oblik i Maybe bezbedno deljenje (nivo 5)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši data Oblik = Krug Double | Pravougaonik Double Double i funkciju povrsina.",
+    "initialCode": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+    "solution": {
+      "code": "data Oblik = Krug Double | Pravougaonik Double Double\npovrsina (Krug r) = pi * r * r\npovrsina (Pravougaonik a b) = a * b\nmain = print (map povrsina [Krug 2, Pravougaonik 3 4])",
+      "explanation": "Algebarski tipovi podataka (ADT) + pattern matching."
+    }
+  },
+  {
+    "id": "par-tesko-98",
+    "number": 98,
+    "title": "98. Haskell: Beskonačna lista Fibonačija (Lazy evaluation) (nivo 5)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "haskell",
+    "description": "Definiši beskonačni Fibonačijev niz pomoću zipWith i uzmi prvih 12 članova.",
+    "initialCode": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+    "solution": {
+      "code": "fibs = 0 : 1 : zipWith (+) fibs (tail fibs)\nmain = print (take 12 fibs)",
+      "explanation": "Lenjo izračunavanje omogućava rad sa beskonačnim strukturama."
+    }
+  },
+  {
+    "id": "par-tesko-99",
+    "number": 99,
+    "title": "99. AI / ML: Linearna regresija (metoda najmanjih kvadrata) (nivo 5)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj nagib m i odsečak b za tačke x=[1,2,3,4,5], y=[2,4,5,4,5] i predvidi y za x=6.",
+    "initialCode": "x = [1,2,3,4,5]\ny = [2,4,5,4,5]\n",
+    "solution": {
+      "code": "x = [1,2,3,4,5]; y = [2,4,5,4,5]\nmx, my = sum(x)/len(x), sum(y)/len(y)\nm = sum((xi-mx)*(yi-my) for xi,yi in zip(x,y)) / sum((xi-mx)**2 for xi in x)\nb = my - m * mx\nprint(f\"y = {m:.2f}x + {b:.2f}, pred(6) = {m*6+b:.2f}\")",
+      "explanation": "Analitičko rešenje proste linearne regresije."
+    }
+  },
+  {
+    "id": "par-tesko-100",
+    "number": 100,
+    "title": "100. AI / ML: Perceptron za logičko AND kolo (nivo 5)",
+    "category": "Paradigme",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Istreniraj jednostavan perceptron na AND tabeli istinitosti.",
+    "initialCode": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\n",
+    "solution": {
+      "code": "podaci = [((0,0),0),((0,1),0),((1,0),0),((1,1),1)]\nw1=w2=b=0.0; lr=0.1\nfor _ in range(20):\n    for (x1,x2), y in podaci:\n        pred = 1 if w1*x1 + w2*x2 + b >= 0.5 else 0\n        err = y - pred\n        w1 += lr*err*x1; w2 += lr*err*x2; b += lr*err\nprint([(x, 1 if w1*x[0]+w2*x[1]+b>=0.5 else 0) for x,_ in podaci])",
+      "explanation": "Najjednostavniji model veštačkog neurona."
+    }
+  }
+]

@@ -19,95 +19,212 @@ const SAMPLE_SQL_DB = {
     { id: 3, ucenik_id: 2, predmet: 'Java OOP', ocena: 4 },
     { id: 4, ucenik_id: 3, predmet: 'Veb Razvoj', ocena: 5 },
     { id: 5, ucenik_id: 5, predmet: 'Python', ocena: 5 },
+    { id: 6, ucenik_id: 4, predmet: 'SQL', ocena: 4 },
+  ],
+  predmeti: [
+    { id: 1, naziv: 'Primena računara', razred: 1, casova: 108 },
+    { id: 2, naziv: 'Baze podataka (SQL)', razred: 3, casova: 72 },
+    { id: 3, naziv: 'Veb programiranje', razred: 4, casova: 66 },
+    { id: 4, naziv: 'Programske paradigme', razred: 4, casova: 99 },
   ],
 };
 
+function evalSingleCond(row, condStr) {
+  const condMatch = condStr.trim().match(/^([\w.]+)\s*(=|!=|<>|>=|<=|>|<|LIKE)\s*(.+)$/i);
+  if (!condMatch) return { ok: false, error: `Neispravan WHERE uslov: "${condStr}".` };
+  const [, rawCol, opRaw, valRaw] = condMatch;
+  const col = rawCol.includes('.') ? rawCol : rawCol;
+  const shortCol = rawCol.includes('.') ? rawCol.split('.')[1] : rawCol;
+  const cell = row[col] !== undefined ? row[col] : row[shortCol];
+  if (cell === undefined) return { ok: true, pass: false };
+
+  const op = opRaw.toUpperCase();
+  const cleanedVal = valRaw.trim().replace(/^['"]|['"]$/g, '');
+  const numVal = Number(cleanedVal);
+
+  if (op === 'LIKE') {
+    const regex = new RegExp('^' + cleanedVal.replace(/%/g, '.*').replace(/_/g, '.') + '$', 'i');
+    return { ok: true, pass: regex.test(String(cell)) };
+  }
+  if (!Number.isNaN(numVal) && typeof cell === 'number') {
+    if (op === '=') return { ok: true, pass: cell === numVal };
+    if (op === '!=' || op === '<>') return { ok: true, pass: cell !== numVal };
+    if (op === '>=') return { ok: true, pass: cell >= numVal };
+    if (op === '<=') return { ok: true, pass: cell <= numVal };
+    if (op === '>') return { ok: true, pass: cell > numVal };
+    if (op === '<') return { ok: true, pass: cell < numVal };
+  }
+  if (op === '=') return { ok: true, pass: String(cell).toLowerCase() === cleanedVal.toLowerCase() };
+  if (op === '!=' || op === '<>') return { ok: true, pass: String(cell).toLowerCase() !== cleanedVal.toLowerCase() };
+  return { ok: true, pass: false };
+}
+
+function computeAgg(expr, groupRows) {
+  const m = expr.trim().match(/^(COUNT|AVG|SUM|MIN|MAX)\((.+)\)$/i);
+  if (!m) return null;
+  const fn = m[1].toUpperCase();
+  const arg = m[2].trim();
+  if (fn === 'COUNT') return groupRows.length;
+  const shortArg = arg.includes('.') ? arg.split('.')[1] : arg;
+  const vals = groupRows
+    .map((r) => Number(r[arg] !== undefined ? r[arg] : r[shortArg]))
+    .filter((v) => !Number.isNaN(v));
+  if (vals.length === 0) return null;
+  if (fn === 'SUM') return Number(vals.reduce((a, b) => a + b, 0).toFixed(2));
+  if (fn === 'AVG') return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
+  if (fn === 'MIN') return Math.min(...vals);
+  if (fn === 'MAX') return Math.max(...vals);
+  return null;
+}
+
 function runInBrowserSql(rawQuery) {
-  const clean = rawQuery.replace(/--.*$/gm, '').trim().replace(/;+$/, '').trim();
+  const clean = rawQuery.replace(/--.*$/gm, '').replace(/\s+/g, ' ').trim().replace(/;+$/, '').trim();
   if (!clean) return { error: 'Unesi SQL upit (npr. SELECT * FROM ucenici;).' };
 
   const match = clean.match(
-    /^SELECT\s+(.+?)\s+FROM\s+(\w+)(?:\s+WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+(\w+)(?:\s+(ASC|DESC))?)?(?:\s+LIMIT\s+(\d+))?$/i
+    /^SELECT\s+(DISTINCT\s+)?(.+?)\s+FROM\s+(\w+)(?:\s+(?:INNER\s+)?JOIN\s+(\w+)\s+ON\s+([\w.]+)\s*=\s*([\w.]+))?(?:\s+WHERE\s+(.+?))?(?:\s+GROUP\s+BY\s+([\w.]+))?(?:\s+ORDER\s+BY\s+([\w.]+)(?:\s+(ASC|DESC))?)?(?:\s+LIMIT\s+(\d+))?$/i
   );
 
   if (!match) {
     return {
       error:
-        'Podržana sintaksa u simulatoru: SELECT <kolone|*|COUNT(*)> FROM <ucenici|ocene> [WHERE uslov] [ORDER BY kolona ASC|DESC] [LIMIT N].',
+        'Podržana sintaksa: SELECT [DISTINCT] <kolone|*|COUNT(*)|AVG|SUM|MIN|MAX> FROM <ucenici|ocene|predmeti> [INNER JOIN ... ON ...] [WHERE ... AND/OR ...] [GROUP BY ...] [ORDER BY ... ASC|DESC] [LIMIT N].',
     };
   }
 
-  const [, selectPart, tableNameRaw, wherePart, orderCol, orderDir, limitRaw] = match;
+  const [, distinctFlag, selectPart, tableNameRaw, joinTableRaw, joinLeft, joinRight, wherePart, groupCol, orderCol, orderDir, limitRaw] = match;
   const tableName = tableNameRaw.toLowerCase();
   const source = SAMPLE_SQL_DB[tableName];
   if (!source) {
-    return { error: `Tabela "${tableNameRaw}" ne postoji. Dostupne tabele: ucenici, ocene.` };
+    return { error: `Tabela "${tableNameRaw}" ne postoji. Dostupne tabele: ucenici, ocene, predmeti.` };
   }
 
-  let rows = [...source];
+  let rows = source.map((r) => {
+    const out = { ...r };
+    Object.keys(r).forEach((k) => {
+      out[`${tableName}.${k}`] = r[k];
+    });
+    return out;
+  });
+
+  if (joinTableRaw) {
+    const joinTable = joinTableRaw.toLowerCase();
+    const joinSrc = SAMPLE_SQL_DB[joinTable];
+    if (!joinSrc) {
+      return { error: `Tabela za JOIN "${joinTableRaw}" ne postoji.` };
+    }
+    const joined = [];
+    for (const r1 of rows) {
+      for (const r2 of joinSrc) {
+        const merged = { ...r1, ...r2 };
+        Object.keys(r2).forEach((k) => {
+          merged[`${joinTable}.${k}`] = r2[k];
+        });
+        const lv = merged[joinLeft] !== undefined ? merged[joinLeft] : merged[joinLeft.split('.').pop()];
+        const rv = merged[joinRight] !== undefined ? merged[joinRight] : merged[joinRight.split('.').pop()];
+        if (lv !== undefined && lv === rv) {
+          joined.push(merged);
+        }
+      }
+    }
+    rows = joined;
+  }
 
   if (wherePart) {
-    const condMatch = wherePart.trim().match(/^(\w+)\s*(=|!=|<>|>=|<=|>|<|LIKE)\s*(.+)$/i);
-    if (!condMatch) {
-      return { error: `Neispravan WHERE uslov: "${wherePart}". Primer: prosek >= 4.5 ili odeljenje = 'III-2'.` };
+    const orParts = wherePart.split(/\s+OR\s+/i);
+    const filtered = [];
+    for (const row of rows) {
+      let rowMatch = false;
+      for (const orClause of orParts) {
+        const andParts = orClause.split(/\s+AND\s+/i);
+        let andMatch = true;
+        for (const c of andParts) {
+          const res = evalSingleCond(row, c);
+          if (!res.ok) return { error: res.error };
+          if (!res.pass) {
+            andMatch = false;
+            break;
+          }
+        }
+        if (andMatch) {
+          rowMatch = true;
+          break;
+        }
+      }
+      if (rowMatch) filtered.push(row);
     }
-    const [, col, opRaw, valRaw] = condMatch;
-    const op = opRaw.toUpperCase();
-    const cleanedVal = valRaw.trim().replace(/^['"]|['"]$/g, '');
-    const numVal = Number(cleanedVal);
+    rows = filtered;
+  }
 
-    rows = rows.filter((r) => {
-      const cell = r[col];
-      if (cell === undefined) return false;
-      if (op === 'LIKE') {
-        const regex = new RegExp('^' + cleanedVal.replace(/%/g, '.*').replace(/_/g, '.') + '$', 'i');
-        return regex.test(String(cell));
+  const rawCols = selectPart.trim() === '*' ? Object.keys(source[0]) : selectPart.split(',').map((c) => c.trim());
+  const hasAgg = rawCols.some((c) => /^(COUNT|AVG|SUM|MIN|MAX)\(/i.test(c));
+
+  if (groupCol || hasAgg) {
+    const groups = new Map();
+    if (groupCol) {
+      const shortG = groupCol.includes('.') ? groupCol.split('.')[1] : groupCol;
+      for (const r of rows) {
+        const key = r[groupCol] !== undefined ? r[groupCol] : r[shortG];
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(r);
       }
-      if (!Number.isNaN(numVal) && typeof cell === 'number') {
-        if (op === '=') return cell === numVal;
-        if (op === '!=' || op === '<>') return cell !== numVal;
-        if (op === '>=') return cell >= numVal;
-        if (op === '<=') return cell <= numVal;
-        if (op === '>') return cell > numVal;
-        if (op === '<') return cell < numVal;
+    } else {
+      groups.set('__all__', rows);
+    }
+
+    let aggRows = [];
+    for (const [, gRows] of groups.entries()) {
+      const obj = {};
+      for (const c of rawCols) {
+        if (/^(COUNT|AVG|SUM|MIN|MAX)\(/i.test(c)) {
+          obj[c] = computeAgg(c, gRows);
+        } else {
+          const sc = c.includes('.') ? c.split('.')[1] : c;
+          obj[c] = gRows[0] ? (gRows[0][c] !== undefined ? gRows[0][c] : gRows[0][sc]) : null;
+        }
       }
-      if (op === '=') return String(cell).toLowerCase() === cleanedVal.toLowerCase();
-      if (op === '!=' || op === '<>') return String(cell).toLowerCase() !== cleanedVal.toLowerCase();
-      return false;
-    });
+      aggRows.push(obj);
+    }
+    if (limitRaw) aggRows = aggRows.slice(0, Number(limitRaw));
+    return { columns: rawCols, rows: aggRows };
   }
 
   if (orderCol) {
     const dir = (orderDir || 'ASC').toUpperCase() === 'DESC' ? -1 : 1;
+    const shortO = orderCol.includes('.') ? orderCol.split('.')[1] : orderCol;
     rows.sort((a, b) => {
-      if (a[orderCol] < b[orderCol]) return -1 * dir;
-      if (a[orderCol] > b[orderCol]) return 1 * dir;
+      const va = a[orderCol] !== undefined ? a[orderCol] : a[shortO];
+      const vb = b[orderCol] !== undefined ? b[orderCol] : b[shortO];
+      if (va < vb) return -1 * dir;
+      if (va > vb) return 1 * dir;
       return 0;
     });
   }
 
-  if (limitRaw) {
-    rows = rows.slice(0, Number(limitRaw));
-  }
-
-  if (/^COUNT\(\*\)$/i.test(selectPart.trim())) {
-    return { columns: ['count'], rows: [{ count: rows.length }] };
-  }
-
-  const cols =
-    selectPart.trim() === '*'
-      ? Object.keys(source[0])
-      : selectPart.split(',').map((c) => c.trim());
-
-  const projected = rows.map((r) => {
+  let projected = rows.map((r) => {
     const obj = {};
-    cols.forEach((c) => {
-      obj[c] = r[c] !== undefined ? r[c] : null;
+    rawCols.forEach((c) => {
+      const sc = c.includes('.') ? c.split('.')[1] : c;
+      obj[c] = r[c] !== undefined ? r[c] : r[sc] !== undefined ? r[sc] : null;
     });
     return obj;
   });
 
-  return { columns: cols, rows: projected };
+  if (distinctFlag) {
+    const seen = new Set();
+    projected = projected.filter((r) => {
+      const key = JSON.stringify(r);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  if (limitRaw) {
+    projected = projected.slice(0, Number(limitRaw));
+  }
+
+  return { columns: rawCols, rows: projected };
 }
 
 const LANG_META = {
@@ -377,7 +494,7 @@ export default function CodePlayground({
             {mode === 'web'
               ? 'Live Preview'
               : mode === 'sql'
-                ? 'SQL Rezultat (Tabele: ucenici, ocene)'
+                ? 'SQL Rezultat (Tabele: ucenici, ocene, predmeti)'
                 : 'Konzola (Output)'}
           </span>
           {mode === 'console' && logs.length > 0 && (
@@ -422,7 +539,7 @@ export default function CodePlayground({
           <div className="w-full flex-1 bg-[#09090b] text-zinc-200 font-mono text-xs sm:text-sm p-4 overflow-auto">
             {!sqlResult ? (
               <span className="text-zinc-500">
-                Klikni <b className="text-emerald-400">▶ Pokreni kod</b> da izvršiš SQL upit nad tabelama <code>ucenici</code> i <code>ocene</code>.
+                Klikni <b className="text-emerald-400">▶ Pokreni kod</b> da izvršiš SQL upit nad tabelama <code>ucenici</code>, <code>ocene</code> i <code>predmeti</code>.
               </span>
             ) : sqlResult.error ? (
               <div className="text-rose-400">{sqlResult.error}</div>

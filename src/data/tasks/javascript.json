@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "js-osnove-vars",
+    "number": 1,
+    "title": "1. Rad sa promenljivama",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Deklariši 'ime' i 'godine' i ispiši rečenicu u konzoli.",
+    "initialJs": "// Deklariši promenljive:\n",
+    "solution": {
+      "js": "let ime = \"Ana\";\nlet godine = 17;\nconsole.log(`Zovem se ${ime} i imam ${godine} godina.`);",
+      "explanation": "Template literali (`...`) olakšavaju ubacivanje promenljivih."
+    }
+  },
+  {
+    "id": "js-matematika-1",
+    "number": 2,
+    "title": "2. Kalkulator za džeparac",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izračunaj ukupnoStanje = ustedjevina + noviDzeparac - trosakZaIgru.",
+    "initialJs": "let ustedjevina = 1500;\nlet noviDzeparac = 500;\nlet trosakZaIgru = 800;\n",
+    "solution": {
+      "js": "let ustedjevina = 1500;\nlet noviDzeparac = 500;\nlet trosakZaIgru = 800;\nconsole.log(ustedjevina + noviDzeparac - trosakZaIgru);",
+      "explanation": "Osnovno sabiranje i oduzimanje."
+    }
+  },
+  {
+    "id": "js-nizovi-2",
+    "number": 3,
+    "title": "3. Manipulacija gradovima",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Dodaj 'Kragujevac' u niz gradova i ispiši dužinu i prvi element.",
+    "initialJs": "let gradovi = [\"Beograd\", \"Novi Sad\", \"Niš\"];\n",
+    "solution": {
+      "js": "let gradovi = [\"Beograd\", \"Novi Sad\", \"Niš\"];\ngradovi.push(\"Kragujevac\");\nconsole.log(gradovi.length, gradovi[0]);",
+      "explanation": "push() dodaje na kraj niza."
+    }
+  },
+  {
+    "id": "js-lako-4",
+    "number": 4,
+    "title": "4. Parnost broja",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Proveri da li je broj 18 paran ili neparan.",
+    "initialJs": "let n = 18;\n",
+    "solution": {
+      "js": "let n = 18;\nconsole.log(n % 2 === 0 ? \"Paran\" : \"Neparan\");",
+      "explanation": "Ternarni operator je kratak if/else."
+    }
+  },
+  {
+    "id": "js-lako-5",
+    "number": 5,
+    "title": "5. Konverzija km u milje",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Pretvori 10 km u milje (1 km = 0.621371 mi).",
+    "initialJs": "let km = 10;\n",
+    "solution": {
+      "js": "let km = 10;\nconsole.log((km * 0.621371).toFixed(2));",
+      "explanation": "toFixed(2) zaokružuje na 2 decimale."
+    }
+  },
+  {
+    "id": "js-lako-6",
+    "number": 6,
+    "title": "6. Površina kruga",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izračunaj površinu kruga poluprečnika r = 5 pomoću Math.PI.",
+    "initialJs": "let r = 5;\n",
+    "solution": {
+      "js": "let r = 5;\nconsole.log((Math.PI * r * r).toFixed(2));",
+      "explanation": "Math.PI daje konstantu Pi."
+    }
+  },
+  {
+    "id": "js-lako-7",
+    "number": 7,
+    "title": "7. Velika i mala slova",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Pretvori 'JavaScript' u velika i mala slova.",
+    "initialJs": "let s = \"JavaScript\";\n",
+    "solution": {
+      "js": "let s = \"JavaScript\";\nconsole.log(s.toUpperCase(), s.toLowerCase());",
+      "explanation": "String metode ne menjaju original."
+    }
+  },
+  {
+    "id": "js-lako-8",
+    "number": 8,
+    "title": "8. Provera podstringa",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Proveri da li rečenica 'Učim JS danas' sadrži reč 'JS'.",
+    "initialJs": "let s = \"Učim JS danas\";\n",
+    "solution": {
+      "js": "let s = \"Učim JS danas\";\nconsole.log(s.includes(\"JS\"));",
+      "explanation": "includes() vraća true ili false."
+    }
+  },
+  {
+    "id": "js-lako-9",
+    "number": 9,
+    "title": "9. Petlja od 1 do 10",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Ispiši brojeve od 1 do 10 pomoću for petlje.",
+    "initialJs": "// for petlja\n",
+    "solution": {
+      "js": "for (let i = 1; i <= 10; i++) console.log(i);",
+      "explanation": "Standardna for petlja."
+    }
+  },
+  {
+    "id": "js-lako-10",
+    "number": 10,
+    "title": "10. Zbir prvih 20 brojeva",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izračunaj zbir brojeva od 1 do 20.",
+    "initialJs": "let z = 0;\n",
+    "solution": {
+      "js": "let z = 0;\nfor (let i = 1; i <= 20; i++) z += i;\nconsole.log(\"Zbir:\", z);",
+      "explanation": "Akumulator z sabira brojeve."
+    }
+  },
+  {
+    "id": "js-lako-11",
+    "number": 11,
+    "title": "11. Provera punoletstva",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Za godine = 16 ispiši da li je osoba punoletna.",
+    "initialJs": "let godine = 16;\n",
+    "solution": {
+      "js": "let godine = 16;\nconsole.log(godine >= 18 ? \"Punoletan\" : \"Maloletan\");",
+      "explanation": "Operator >= poredi brojeve."
+    }
+  },
+  {
+    "id": "js-lako-12",
+    "number": 12,
+    "title": "12. Slučajan broj 1-6 (kockica)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Simuliraj bacanje kockice (ceo broj od 1 do 6).",
+    "initialJs": "// Math.random()\n",
+    "solution": {
+      "js": "console.log(Math.floor(Math.random() * 6) + 1);",
+      "explanation": "Math.floor zaokružuje naniže."
+    }
+  },
+  {
+    "id": "js-lako-13",
+    "number": 13,
+    "title": "13. Dužina niza i poslednji element",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Ispiši dužinu i poslednji element niza [5, 10, 15, 20].",
+    "initialJs": "const a = [5, 10, 15, 20];\n",
+    "solution": {
+      "js": "const a = [5, 10, 15, 20];\nconsole.log(a.length, a[a.length - 1]);",
+      "explanation": "Poslednji indeks je length - 1."
+    }
+  },
+  {
+    "id": "js-lako-14",
+    "number": 14,
+    "title": "14. Uklanjanje poslednjeg elementa (pop)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izbaci poslednji element iz ['a','b','c'] i ispiši šta je izbačeno.",
+    "initialJs": "const a = [\"a\",\"b\",\"c\"];\n",
+    "solution": {
+      "js": "const a = [\"a\",\"b\",\"c\"];\nconsole.log(\"Izbačeno:\", a.pop(), \"Ostalo:\", a);",
+      "explanation": "pop() uklanja i vraća poslednji element."
+    }
+  },
+  {
+    "id": "js-lako-15",
+    "number": 15,
+    "title": "15. Spajanje dva niza (spread)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Spoji [1, 2] i [3, 4] u jedan niz koristeći spread (...).",
+    "initialJs": "const a = [1, 2], b = [3, 4];\n",
+    "solution": {
+      "js": "const a = [1, 2], b = [3, 4];\nconsole.log([...a, ...b]);",
+      "explanation": "Spread operator raspakuje elemente."
+    }
+  },
+  {
+    "id": "js-lako-16",
+    "number": 16,
+    "title": "16. Objekat knjiga",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Napravi objekat knjiga sa poljima naslov, autor i godina i ispiši naslov.",
+    "initialJs": "// objekat\n",
+    "solution": {
+      "js": "const knjiga = { naslov: \"Na Drini ćuprija\", autor: \"Ivo Andrić\", godina: 1945 };\nconsole.log(knjiga.naslov);",
+      "explanation": "Pristup svojstvu tačkom."
+    }
+  },
+  {
+    "id": "js-lako-17",
+    "number": 17,
+    "title": "17. Arrow funkcija za kvadrat",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Napiši arrow funkciju kvadrat(x) i pozovi za 9.",
+    "initialJs": "// arrow funkcija\n",
+    "solution": {
+      "js": "const kvadrat = x => x * x;\nconsole.log(kvadrat(9));",
+      "explanation": "Arrow funkcija bez vitičastih zagrada ima implicitan return."
+    }
+  },
+  {
+    "id": "js-lako-18",
+    "number": 18,
+    "title": "18. Podrazumevani parametar funkcije",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Napiši pozdrav(ime = 'Gost') i pozovi bez argumenata.",
+    "initialJs": "// funkcija\n",
+    "solution": {
+      "js": "const pozdrav = (ime = \"Gost\") => `Zdravo, ${ime}!`;\nconsole.log(pozdrav());",
+      "explanation": "Default parametar se koristi kad argument nije prosleđen."
+    }
+  },
+  {
+    "id": "js-lako-19",
+    "number": 19,
+    "title": "19. Brojanje karaktera bez razmaka",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izbroj koliko slova ima u 'Osma gimnazija' bez razmaka.",
+    "initialJs": "const s = \"Osma gimnazija\";\n",
+    "solution": {
+      "js": "const s = \"Osma gimnazija\";\nconsole.log(s.replaceAll(\" \", \"\").length);",
+      "explanation": "replaceAll uklanja sve razmake."
+    }
+  },
+  {
+    "id": "js-lako-20",
+    "number": 20,
+    "title": "20. Obrtanje stringa",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Obrni reč 'skola' u 'aloks'.",
+    "initialJs": "const s = \"skola\";\n",
+    "solution": {
+      "js": "const s = \"skola\";\nconsole.log(s.split(\"\").reverse().join(\"\"));",
+      "explanation": "split -> reverse -> join obrće string."
+    }
+  },
+  {
+    "id": "js-lako-21",
+    "number": 21,
+    "title": "21. Minimum i maksimum (Math.min/max)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Pronađi min i max niza [12, 4, 29, 8].",
+    "initialJs": "const a = [12, 4, 29, 8];\n",
+    "solution": {
+      "js": "const a = [12, 4, 29, 8];\nconsole.log(Math.min(...a), Math.max(...a));",
+      "explanation": "Spread prosleđuje niz kao argumente."
+    }
+  },
+  {
+    "id": "js-lako-22",
+    "number": 22,
+    "title": "22. Provera tipa (typeof)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Ispiši tipove vrednosti 42, 'tekst', true i null.",
+    "initialJs": "// typeof\n",
+    "solution": {
+      "js": "console.log(typeof 42, typeof \"tekst\", typeof true, typeof null);",
+      "explanation": "typeof null vraća 'object' (poznata JS specifičnost)."
+    }
+  },
+  {
+    "id": "js-lako-23",
+    "number": 23,
+    "title": "23. Switch za dane u nedelji",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Za dan = 3 ispiši 'Sreda' koristeći switch.",
+    "initialJs": "let dan = 3;\n",
+    "solution": {
+      "js": "let dan = 3;\nswitch(dan){ case 1: console.log(\"Ponedeljak\"); break; case 2: console.log(\"Utorak\"); break; case 3: console.log(\"Sreda\"); break; default: console.log(\"Drugi dan\"); }",
+      "explanation": "break sprečava propadanje u sledeći case."
+    }
+  },
+  {
+    "id": "js-lako-24",
+    "number": 24,
+    "title": "24. While petlja parni do 12",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Ispiši parne brojeve od 2 do 12 koristeći while.",
+    "initialJs": "let i = 2;\n",
+    "solution": {
+      "js": "let i = 2;\nwhile (i <= 12) { console.log(i); i += 2; }",
+      "explanation": "Uvećavamo za 2 u svakoj iteraciji."
+    }
+  },
+  {
+    "id": "js-lako-25",
+    "number": 25,
+    "title": "25. Provera praznog stringa",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Proveri da li je unos '   ' prazan nakon trim().",
+    "initialJs": "const unos = \"   \";\n",
+    "solution": {
+      "js": "const unos = \"   \";\nconsole.log(unos.trim().length === 0 ? \"Prazno\" : \"Ima teksta\");",
+      "explanation": "trim() uklanja beline sa krajeva."
+    }
+  },
+  {
+    "id": "js-lako-26",
+    "number": 26,
+    "title": "26. Konverzija stringa u broj",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Saberi '15' i '25' kao brojeve pomoću Number().",
+    "initialJs": "const a = \"15\", b = \"25\";\n",
+    "solution": {
+      "js": "const a = \"15\", b = \"25\";\nconsole.log(Number(a) + Number(b));",
+      "explanation": "Bez Number() operator + bi spojio stringove u '1525'."
+    }
+  },
+  {
+    "id": "js-lako-27",
+    "number": 27,
+    "title": "27. Zaokruživanje (round, ceil, floor)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Ispiši round, ceil i floor za broj 4.6.",
+    "initialJs": "const x = 4.6;\n",
+    "solution": {
+      "js": "const x = 4.6;\nconsole.log(Math.round(x), Math.ceil(x), Math.floor(x));",
+      "explanation": "Tri osnovne metode zaokruživanja."
+    }
+  },
+  {
+    "id": "js-lako-28",
+    "number": 28,
+    "title": "28. Destrukturiranje niza",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izvuci prvi i drugi element iz ['HTML', 'CSS', 'JS'] u promenljive.",
+    "initialJs": "const tech = [\"HTML\", \"CSS\", \"JS\"];\n",
+    "solution": {
+      "js": "const tech = [\"HTML\", \"CSS\", \"JS\"];\nconst [prvi, drugi] = tech;\nconsole.log(prvi, drugi);",
+      "explanation": "Destrukturiranje čini kod kraćim i čitljivijim."
+    }
+  },
+  {
+    "id": "js-lako-29",
+    "number": 29,
+    "title": "29. Destrukturiranje objekta",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izvuci ime i prosek iz { ime: 'Luka', prosek: 4.7 }.",
+    "initialJs": "const u = { ime: \"Luka\", prosek: 4.7 };\n",
+    "solution": {
+      "js": "const u = { ime: \"Luka\", prosek: 4.7 };\nconst { ime, prosek } = u;\nconsole.log(ime, prosek);",
+      "explanation": "Imena promenljivih odgovaraju ključevima objekta."
+    }
+  },
+  {
+    "id": "js-lako-30",
+    "number": 30,
+    "title": "30. IndexOf pretraga u nizu",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Pronađi indeks elementa 'CSS' u ['HTML','CSS','JS'].",
+    "initialJs": "const a = [\"HTML\",\"CSS\",\"JS\"];\n",
+    "solution": {
+      "js": "const a = [\"HTML\",\"CSS\",\"JS\"];\nconsole.log(a.indexOf(\"CSS\"));",
+      "explanation": "indexOf vraća -1 ako element ne postoji."
+    }
+  },
+  {
+    "id": "js-lako-31",
+    "number": 31,
+    "title": "31. Join metoda",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Spoji ['2026', '05', '10'] znakom '-'.",
+    "initialJs": "const d = [\"2026\", \"05\", \"10\"];\n",
+    "solution": {
+      "js": "const d = [\"2026\", \"05\", \"10\"];\nconsole.log(d.join(\"-\"));",
+      "explanation": "join() pretvara niz u string sa zadatim separatorom."
+    }
+  },
+  {
+    "id": "js-lako-32",
+    "number": 32,
+    "title": "32. Slice podniz",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Izdvoj srednja dva elementa iz [10, 20, 30, 40].",
+    "initialJs": "const a = [10, 20, 30, 40];\n",
+    "solution": {
+      "js": "const a = [10, 20, 30, 40];\nconsole.log(a.slice(1, 3));",
+      "explanation": "slice(start, end) ne uključuje end indeks."
+    }
+  },
+  {
+    "id": "js-lako-33",
+    "number": 33,
+    "title": "33. Nullish coalescing (??)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Ako je nadimak null, prikaži 'Anonimni'.",
+    "initialJs": "let nadimak = null;\n",
+    "solution": {
+      "js": "let nadimak = null;\nconsole.log(nadimak ?? \"Anonimni\");",
+      "explanation": "?? koristi desnu vrednost samo kad je leva null ili undefined."
+    }
+  },
+  {
+    "id": "js-lako-34",
+    "number": 34,
+    "title": "34. Optional chaining (?.)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Bezbedno pročitaj korisnik.adresa?.grad za objekat bez adrese.",
+    "initialJs": "const korisnik = { ime: \"Mila\" };\n",
+    "solution": {
+      "js": "const korisnik = { ime: \"Mila\" };\nconsole.log(korisnik.adresa?.grad ?? \"Nepoznato\");",
+      "explanation": "?. sprečava TypeError kad je objekat undefined."
+    }
+  },
+  {
+    "id": "js-lako-35",
+    "number": 35,
+    "title": "35. Zbir elemenata niza (for..of)",
+    "category": "JavaScript",
+    "difficulty": "Lako",
+    "mode": "console",
+    "description": "Saberi sve brojeve u [4, 8, 15, 16, 23, 42] pomoću for..of.",
+    "initialJs": "const a = [4, 8, 15, 16, 23, 42];\n",
+    "solution": {
+      "js": "const a = [4, 8, 15, 16, 23, 42];\nlet s = 0;\nfor (const x of a) s += x;\nconsole.log(s);",
+      "explanation": "for..of direktno iterira kroz vrednosti niza."
+    }
+  },
+  {
+    "id": "js-logika-1",
+    "number": 36,
+    "title": "36. Rolerkoster (If/Else)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Ako je visina >= 140 ispiši 'Možeš na rolerkoster!', inače 'Moraš još da porasteš.'.",
+    "initialJs": "let visina = 135;\n",
+    "solution": {
+      "js": "let visina = 135;\nconsole.log(visina >= 140 ? \"Možeš na rolerkoster!\" : \"Žao mi je, moraš još malo da porasteš.\");",
+      "explanation": "Uslovno grananje."
+    }
+  },
+  {
+    "id": "js-nizovi-1",
+    "number": 37,
+    "title": "37. Ranac za preživljavanje",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napravi niz ['voda','lampa','kompas'], dodaj 'mapa' i ispiši.",
+    "initialJs": "// ranac\n",
+    "solution": {
+      "js": "let ranac = [\"voda\", \"lampa\", \"kompas\"];\nranac.push(\"mapa\");\nconsole.log(ranac);",
+      "explanation": "push menja niz na mestu."
+    }
+  },
+  {
+    "id": "js-funkcije-1",
+    "number": 38,
+    "title": "38. Konverzija valuta (EUR -> RSD)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napravi funkciju konvertujUDinare(evri) sa kursom 117.2 i pozovi za 50.",
+    "initialJs": "function konvertujUDinare(evri) {\n  \n}\n",
+    "solution": {
+      "js": "function konvertujUDinare(evri) { return +(evri * 117.2).toFixed(2); }\nconsole.log(konvertujUDinare(50));",
+      "explanation": "Funkcija vraća preračunatu vrednost."
+    }
+  },
+  {
+    "id": "js-sred-39",
+    "number": 39,
+    "title": "39. Map: Udvojene cene",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Koristeći .map() povećaj sve cene u [100, 250, 400] za 20% PDV-a.",
+    "initialJs": "const cene = [100, 250, 400];\n",
+    "solution": {
+      "js": "const cene = [100, 250, 400];\nconsole.log(cene.map(c => +(c * 1.2).toFixed(2)));",
+      "explanation": "map() vraća novi niz iste dužine."
+    }
+  },
+  {
+    "id": "js-sred-40",
+    "number": 40,
+    "title": "40. Filter: Odlični učenici",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Izdvoj učenike sa prosekom >= 4.5 koristeći .filter().",
+    "initialJs": "const u = [{ime:\"Ana\",p:4.9},{ime:\"Pera\",p:3.8},{ime:\"Mila\",p:4.6}];\n",
+    "solution": {
+      "js": "const u = [{ime:\"Ana\",p:4.9},{ime:\"Pera\",p:3.8},{ime:\"Mila\",p:4.6}];\nconsole.log(u.filter(x => x.p >= 4.5).map(x => x.ime));",
+      "explanation": "Lančanje filter() i map() je temelj modernog JS-a."
+    }
+  },
+  {
+    "id": "js-sred-41",
+    "number": 41,
+    "title": "41. Reduce: Ukupna korpa",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Izračunaj ukupan račun korpe koristeći .reduce().",
+    "initialJs": "const korpa = [{cena:500,kom:2},{cena:300,kom:3}];\n",
+    "solution": {
+      "js": "const korpa = [{cena:500,kom:2},{cena:300,kom:3}];\nconsole.log(korpa.reduce((acc, i) => acc + i.cena * i.kom, 0));",
+      "explanation": "reduce() svodi niz na jednu vrednost."
+    }
+  },
+  {
+    "id": "js-sred-42",
+    "number": 42,
+    "title": "42. Find i Some",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Proveri da li postoji proizvod skuplji od 1000 (.some) i pronađi ga (.find).",
+    "initialJs": "const p = [{n:\"Olovka\",c:80},{n:\"Ranac\",c:3500}];\n",
+    "solution": {
+      "js": "const p = [{n:\"Olovka\",c:80},{n:\"Ranac\",c:3500}];\nconsole.log(p.some(x => x.c > 1000), p.find(x => x.c > 1000));",
+      "explanation": "some vraća boolean, find prvi objekat."
+    }
+  },
+  {
+    "id": "js-sred-43",
+    "number": 43,
+    "title": "43. Every: Provera svih ocena",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Proveri da li su sve ocene u [5, 4, 5, 3] pozitivne (>= 2).",
+    "initialJs": "const ocene = [5, 4, 5, 3];\n",
+    "solution": {
+      "js": "const ocene = [5, 4, 5, 3];\nconsole.log(\"Sve pozitivne:\", ocene.every(o => o >= 2));",
+      "explanation": "every() vraća true samo ako svi elementi prođu test."
+    }
+  },
+  {
+    "id": "js-sred-44",
+    "number": 44,
+    "title": "44. Uklanjanje duplikata (Set)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Ukloni duplikate iz ['JS','HTML','JS','CSS','HTML'].",
+    "initialJs": "const a = [\"JS\",\"HTML\",\"JS\",\"CSS\",\"HTML\"];\n",
+    "solution": {
+      "js": "const a = [\"JS\",\"HTML\",\"JS\",\"CSS\",\"HTML\"];\nconsole.log([...new Set(a)]);",
+      "explanation": "new Set() čuva jedinstvene vrednosti."
+    }
+  },
+  {
+    "id": "js-sred-45",
+    "number": 45,
+    "title": "45. Brojanje slova (Map/Objekat)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Prebroj frekvenciju svakog slova u reči 'banane'.",
+    "initialJs": "const s = \"banane\";\n",
+    "solution": {
+      "js": "const s = \"banane\";\nconst f = {};\nfor (const c of s) f[c] = (f[c] || 0) + 1;\nconsole.log(f);",
+      "explanation": "Objekat kao mapa frekvencija."
+    }
+  },
+  {
+    "id": "js-sred-46",
+    "number": 46,
+    "title": "46. Sortiranje brojeva (komparator)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Sortiraj [100, 20, 3, 45, 5] rastuće (pazi na podrazumevano leksikografsko sortiranje!).",
+    "initialJs": "const a = [100, 20, 3, 45, 5];\n",
+    "solution": {
+      "js": "const a = [100, 20, 3, 45, 5];\nconsole.log([...a].sort((x, y) => x - y));",
+      "explanation": "Bez (x, y) => x - y, JS sortira brojeve kao stringove!"
+    }
+  },
+  {
+    "id": "js-sred-47",
+    "number": 47,
+    "title": "47. Palindrom rečenica",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Proveri da li je 'Ana voli Milovana' palindrom (ignoriši razmake i velika slova).",
+    "initialJs": "const s = \"Ana voli Milovana\";\n",
+    "solution": {
+      "js": "const s = \"Ana voli Milovana\";\nconst c = s.toLowerCase().replaceAll(\" \", \"\");\nconsole.log(c === c.split(\"\").reverse().join(\"\"));",
+      "explanation": "Prvo normalizujemo tekst."
+    }
+  },
+  {
+    "id": "js-sred-48",
+    "number": 48,
+    "title": "48. Capitalize svake reči",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Pretvori 'osma beogradska gimnazija' u 'Osma Beogradska Gimnazija'.",
+    "initialJs": "const s = \"osma beogradska gimnazija\";\n",
+    "solution": {
+      "js": "const s = \"osma beogradska gimnazija\";\nconsole.log(s.split(\" \").map(w => w[0].toUpperCase() + w.slice(1)).join(\" \"));",
+      "explanation": "Mapiramo svaku reč pojedinačno."
+    }
+  },
+  {
+    "id": "js-sred-49",
+    "number": 49,
+    "title": "49. JSON.stringify i JSON.parse",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Serijalizuj objekat u JSON string pa ga vrati nazad u objekat.",
+    "initialJs": "const u = { ime: \"Ivana\", poeni: 95 };\n",
+    "solution": {
+      "js": "const u = { ime: \"Ivana\", poeni: 95 };\nconst j = JSON.stringify(u);\nconsole.log(j, JSON.parse(j).poeni);",
+      "explanation": "Osnova za rad sa API-jima i LocalStorage-om."
+    }
+  },
+  {
+    "id": "js-sred-50",
+    "number": 50,
+    "title": "50. Object.keys, values, entries",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Ispiši sve ključeve i zbir vrednosti objekta { mat: 5, inf: 5, fiz: 4 }.",
+    "initialJs": "const o = { mat: 5, inf: 5, fiz: 4 };\n",
+    "solution": {
+      "js": "const o = { mat: 5, inf: 5, fiz: 4 };\nconsole.log(Object.keys(o), Object.values(o).reduce((a,b)=>a+b,0));",
+      "explanation": "Object helperi pretvaraju objekat u nizove."
+    }
+  },
+  {
+    "id": "js-sred-51",
+    "number": 51,
+    "title": "51. Prosti brojevi do 40",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napiši funkciju jeProst(n) i ispiši sve proste brojeve do 40.",
+    "initialJs": "function jeProst(n){}\n",
+    "solution": {
+      "js": "const jeProst = n => { if (n < 2) return false; for (let i = 2; i*i <= n; i++) if (n % i === 0) return false; return true; };\nconsole.log(Array.from({length:40},(_,i)=>i+1).filter(jeProst));",
+      "explanation": "Array.from kreira opseg 1..40."
+    }
+  },
+  {
+    "id": "js-sred-52",
+    "number": 52,
+    "title": "52. Fibonači funkcija",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napiši funkciju fib(n) koja vraća niz prvih n Fibonačijevih brojeva za n=10.",
+    "initialJs": "function fib(n){}\n",
+    "solution": {
+      "js": "function fib(n){ const r=[0,1]; while(r.length<n) r.push(r.at(-1)+r.at(-2)); return r.slice(0,n); }\nconsole.log(fib(10));",
+      "explanation": ".at(-1) uzima poslednji element."
+    }
+  },
+  {
+    "id": "js-sred-53",
+    "number": 53,
+    "title": "53. Flat (Ravno raspakivanje)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Poravnaj [[1,2],[3,[4,5]]] pomoću .flat(Infinity).",
+    "initialJs": "const a = [[1,2],[3,[4,5]]];\n",
+    "solution": {
+      "js": "const a = [[1,2],[3,[4,5]]];\nconsole.log(a.flat(Infinity));",
+      "explanation": "flat(Infinity) ravna bilo koju dubinu."
+    }
+  },
+  {
+    "id": "js-sred-54",
+    "number": 54,
+    "title": "54. Validacija email adrese (Regex)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Proveri da li je 'ucenik@skola.edu.rs' validan email pomoću regularnog izraza.",
+    "initialJs": "const email = \"ucenik@skola.edu.rs\";\n",
+    "solution": {
+      "js": "const email = \"ucenik@skola.edu.rs\";\nconsole.log(/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email));",
+      "explanation": "Regex test() proverava obrazac."
+    }
+  },
+  {
+    "id": "js-sred-55",
+    "number": 55,
+    "title": "55. Grupisanje objekata po odeljenju",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Grupiši učenike po polju odeljenje u objekat.",
+    "initialJs": "const u = [{i:\"Ana\",o:\"IV-1\"},{i:\"Bora\",o:\"IV-2\"},{i:\"Mila\",o:\"IV-1\"}];\n",
+    "solution": {
+      "js": "const u = [{i:\"Ana\",o:\"IV-1\"},{i:\"Bora\",o:\"IV-2\"},{i:\"Mila\",o:\"IV-1\"}];\nconst g = u.reduce((a,x)=>((a[x.o]??=[]).push(x.i),a),{});\nconsole.log(g);",
+      "explanation": "Reduce sa ??= elegantno grupiše podatke."
+    }
+  },
+  {
+    "id": "js-sred-56",
+    "number": 56,
+    "title": "56. Klasa Automobil (ES6)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napravi klasu Automobil sa metodom ubrzaj(v) i testiraj.",
+    "initialJs": "class Automobil {}\n",
+    "solution": {
+      "js": "class Automobil { constructor(marka){ this.marka=marka; this.brzina=0; } ubrzaj(v){ this.brzina+=v; } }\nconst a = new Automobil(\"VW\"); a.ubrzaj(60); console.log(a);",
+      "explanation": "ES6 klase su standard za OOP u JS-u."
+    }
+  },
+  {
+    "id": "js-sred-57",
+    "number": 57,
+    "title": "57. Presek dva niza",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Pronađi zajedničke elemente u [1,2,3,4] i [3,4,5,6].",
+    "initialJs": "const a=[1,2,3,4], b=[3,4,5,6];\n",
+    "solution": {
+      "js": "const a=[1,2,3,4], b=[3,4,5,6];\nconst sb = new Set(b);\nconsole.log(a.filter(x => sb.has(x)));",
+      "explanation": "Set.has() omogućava O(1) proveru."
+    }
+  },
+  {
+    "id": "js-sred-58",
+    "number": 58,
+    "title": "58. Zatvaranje (Closure) — brojač",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napravi funkciju napraviBrojac() koja vraća funkciju koja pri svakom pozivu uvećava brojač.",
+    "initialJs": "function napraviBrojac(){}\n",
+    "solution": {
+      "js": "function napraviBrojac(){ let c = 0; return () => ++c; }\nconst b = napraviBrojac();\nconsole.log(b(), b(), b());",
+      "explanation": "Closure pamti promenljivu c između poziva."
+    }
+  },
+  {
+    "id": "js-sred-59",
+    "number": 59,
+    "title": "59. Formatiranje datuma",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Ispiši današnji datum u formatu DD.MM.GGGG.",
+    "initialJs": "const d = new Date();\n",
+    "solution": {
+      "js": "const d = new Date();\nconsole.log(`${String(d.getDate()).padStart(2,\"0\")}.${String(d.getMonth()+1).padStart(2,\"0\")}.${d.getFullYear()}`);",
+      "explanation": "getMonth() kreće od 0 (januar)."
+    }
+  },
+  {
+    "id": "js-sred-60",
+    "number": 60,
+    "title": "60. Rest parametri (...brojevi)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napiši funkciju prosek(...brojevi) koja prima proizvoljan broj argumenata.",
+    "initialJs": "function prosek(...brojevi){}\n",
+    "solution": {
+      "js": "const prosek = (...b) => b.reduce((a,x)=>a+x,0) / b.length;\nconsole.log(prosek(5, 4, 5, 5));",
+      "explanation": "Rest parametar skuplja sve argumente u niz."
+    }
+  },
+  {
+    "id": "js-sred-61",
+    "number": 61,
+    "title": "61. Zamena vrednosti bez pomoćne promenljive",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Zameni vrednosti a = 10 i b = 25 pomoću destrukturiranja.",
+    "initialJs": "let a = 10, b = 25;\n",
+    "solution": {
+      "js": "let a = 10, b = 25;\n[a, b] = [b, a];\nconsole.log(a, b);",
+      "explanation": "[a, b] = [b, a] je idiomatik JS zamena."
+    }
+  },
+  {
+    "id": "js-sred-62",
+    "number": 62,
+    "title": "62. Chunking niza",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Podeli [1,2,3,4,5,6,7] na podnizove dužine 3.",
+    "initialJs": "const a = [1,2,3,4,5,6,7];\n",
+    "solution": {
+      "js": "const a = [1,2,3,4,5,6,7], res = [];\nfor (let i=0; i<a.length; i+=3) res.push(a.slice(i, i+3));\nconsole.log(res);",
+      "explanation": "Korisno za paginaciju u aplikacijama."
+    }
+  },
+  {
+    "id": "js-sred-63",
+    "number": 63,
+    "title": "63. Provera anagrama",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Proveri da li su 'roma' i 'amor' anagrami.",
+    "initialJs": "const a=\"roma\", b=\"amor\";\n",
+    "solution": {
+      "js": "const norm = s => s.toLowerCase().split(\"\").sort().join(\"\");\nconsole.log(norm(\"roma\") === norm(\"amor\"));",
+      "explanation": "Sortiranje slova proverava anagrame."
+    }
+  },
+  {
+    "id": "js-sred-64",
+    "number": 64,
+    "title": "64. Najčešći element u nizu",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Pronađi element koji se najviše puta ponavlja u [3,1,3,2,3,1].",
+    "initialJs": "const a = [3,1,3,2,3,1];\n",
+    "solution": {
+      "js": "const a = [3,1,3,2,3,1], m = {};\nlet best = a[0];\nfor (const x of a) { m[x] = (m[x]||0)+1; if (m[x] > m[best]) best = x; }\nconsole.log(\"Najčešći:\", best);",
+      "explanation": "Jedan prolaz kroz niz u O(n)."
+    }
+  },
+  {
+    "id": "js-sred-65",
+    "number": 65,
+    "title": "65. Maskiranje broja kartice",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Prikaži samo poslednje 4 cifre od '4532015112830366' (ostalo '*').",
+    "initialJs": "const k = \"4532015112830366\";\n",
+    "solution": {
+      "js": "const k = \"4532015112830366\";\nconsole.log(k.slice(-4).padStart(k.length, \"*\"));",
+      "explanation": "padStart() dopunjava string sa leve strane."
+    }
+  },
+  {
+    "id": "js-sred-66",
+    "number": 66,
+    "title": "66. Konverzija u camelCase",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Pretvori 'moj_prvi_projekat' u 'mojPrviProjekat'.",
+    "initialJs": "const s = \"moj_prvi_projekat\";\n",
+    "solution": {
+      "js": "const s = \"moj_prvi_projekat\";\nconsole.log(s.replace(/_([a-z])/g, (_, c) => c.toUpperCase()));",
+      "explanation": "Regex sa grupom za hvatanje slova posle donje crte."
+    }
+  },
+  {
+    "id": "js-sred-67",
+    "number": 67,
+    "title": "67. Duboko kopiranje objekta (structuredClone)",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napravi duboku kopiju objekta sa ugnježdenim nizom i proveri nezavisnost.",
+    "initialJs": "const orig = { ime: \"Ana\", ocene: [5, 4] };\n",
+    "solution": {
+      "js": "const orig = { ime: \"Ana\", ocene: [5, 4] };\nconst kopija = structuredClone(orig);\nkopija.ocene.push(5);\nconsole.log(orig.ocene, kopija.ocene);",
+      "explanation": "structuredClone kopira i ugnježdene objekte/nizove."
+    }
+  },
+  {
+    "id": "js-sred-68",
+    "number": 68,
+    "title": "68. Promise simulacija učitavanja",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napravi Promise koji se rešava tekstom 'Podaci učitani' i ispiši ga.",
+    "initialJs": "// Promise\n",
+    "solution": {
+      "js": "Promise.resolve(\"Podaci učitani\").then(msg => console.log(msg));",
+      "explanation": "Promise je temelj asinhronog JS-a."
+    }
+  },
+  {
+    "id": "js-sred-69",
+    "number": 69,
+    "title": "69. Async/Await kalkulacija",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Napiši async funkciju koja čeka Promise vrednost 42 i množi je sa 2.",
+    "initialJs": "// async/await\n",
+    "solution": {
+      "js": "(async () => { const v = await Promise.resolve(42); console.log(v * 2); })();",
+      "explanation": "await čini asinhroni kod čitljivim kao sinhroni."
+    }
+  },
+  {
+    "id": "js-sred-70",
+    "number": 70,
+    "title": "70. Generisanje slug-a za URL",
+    "category": "JavaScript",
+    "difficulty": "Srednje",
+    "mode": "console",
+    "description": "Pretvori 'Uvod u JavaScript 2026!' u 'uvod-u-javascript-2026'.",
+    "initialJs": "const naslov = \"Uvod u JavaScript 2026!\";\n",
+    "solution": {
+      "js": "const naslov = \"Uvod u JavaScript 2026!\";\nconsole.log(naslov.toLowerCase().replace(/[^a-z0-9]+/g, \"-\").replace(/^-|-$/g, \"\"));",
+      "explanation": "Slug generator kakav koriste CMS sistemi."
+    }
+  },
+  {
+    "id": "js-petlje-1",
+    "number": 71,
+    "title": "71. Pretraga neaktivnih korisnika",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Ispiši imena svih korisnika koji imaju aktivan: false.",
+    "initialJs": "let korisnici = [{ime:\"Ana\",aktivan:true},{ime:\"Marko\",aktivan:false}];\n",
+    "solution": {
+      "js": "let korisnici = [{ime:\"Ana\",aktivan:true},{ime:\"Marko\",aktivan:false}];\nkorisnici.filter(k => !k.aktivan).forEach(k => console.log(k.ime));",
+      "explanation": "filter + forEach."
+    }
+  },
+  {
+    "id": "js-storage-1",
+    "number": 72,
+    "title": "72. LocalStorage simulacija pamćenja teme",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napiši funkciju sacuvajTemu(boja) koja čuva temu u memoriju.",
+    "initialJs": "function sacuvajTemu(boja) {}\n",
+    "solution": {
+      "js": "const store = {};\nfunction sacuvajTemu(boja) { store.odabranaTema = boja; console.log(\"Sačuvano:\", store); }\nsacuvajTemu(\"dark\");",
+      "explanation": "Čuvanje korisničkih podešavanja."
+    }
+  },
+  {
+    "id": "js-fetch-1",
+    "number": 73,
+    "title": "73. Fetch API (Asinhroni podaci)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napiši async funkciju preuzmi() koja čita email korisnika sa JSONPlaceholder API-ja.",
+    "initialJs": "async function preuzmi() {}\n",
+    "solution": {
+      "js": "async function preuzmi() {\n  const r = await fetch(\"https://jsonplaceholder.typicode.com/users/1\");\n  const d = await r.json();\n  console.log(d.email);\n}\npreuzmi();",
+      "explanation": "fetch() + await r.json()."
+    }
+  },
+  {
+    "id": "js-tesko-74",
+    "number": 74,
+    "title": "74. Debounce funkcija",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Implementiraj debounce(fn, ms) koja odlaže poziv dok korisnik ne prestane da kuca.",
+    "initialJs": "function debounce(fn, ms) {}\n",
+    "solution": {
+      "js": "function debounce(fn, ms){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; }\nconst log = debounce(x => console.log(\"Pretraga:\", x), 50);\nlog(\"a\"); log(\"ab\"); log(\"abc\");",
+      "explanation": "Ključna optimizacija za search inpute."
+    }
+  },
+  {
+    "id": "js-tesko-75",
+    "number": 75,
+    "title": "75. Throttle funkcija",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Implementiraj throttle(fn, ms) koja ograničava pozive na jednom u ms milisekundi.",
+    "initialJs": "function throttle(fn, ms) {}\n",
+    "solution": {
+      "js": "function throttle(fn, ms){ let last=0; return (...a)=>{ const now=Date.now(); if(now-last>=ms){ last=now; fn(...a); } }; }\nconst f = throttle(x=>console.log(x), 100); f(1); f(2);",
+      "explanation": "Korisno za scroll i resize događaje."
+    }
+  },
+  {
+    "id": "js-tesko-76",
+    "number": 76,
+    "title": "76. Memoizacija funkcije",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Implementiraj memoize(fn) koja kešira rezultate skupih poziva.",
+    "initialJs": "function memoize(fn) {}\n",
+    "solution": {
+      "js": "function memoize(fn){ const c=new Map(); return x => c.has(x) ? c.get(x) : (c.set(x, fn(x)), c.get(x)); }\nconst sq = memoize(x => x * x);\nconsole.log(sq(9), sq(9));",
+      "explanation": "Keširanje ubrzava ponovljene proračune."
+    }
+  },
+  {
+    "id": "js-tesko-77",
+    "number": 77,
+    "title": "77. Currying (Karijeve funkcije)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napiši curry funkciju saberi(a)(b)(c) koja vraća a + b + c.",
+    "initialJs": "// saberi(2)(3)(4)\n",
+    "solution": {
+      "js": "const saberi = a => b => c => a + b + c;\nconsole.log(saberi(2)(3)(4));",
+      "explanation": "Funkcionalni obrazac u JS-u."
+    }
+  },
+  {
+    "id": "js-tesko-78",
+    "number": 78,
+    "title": "78. Pipe / Compose funkcija",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napravi pipe(...fns) koja provlači vrednost 5 kroz x+2 -> x*3 -> x-1.",
+    "initialJs": "const pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);\n",
+    "solution": {
+      "js": "const pipe = (...fns) => x => fns.reduce((v, f) => f(v), x);\nconst rez = pipe(x=>x+2, x=>x*3, x=>x-1)(5);\nconsole.log(rez);",
+      "explanation": "Kompozicija čistih funkcija."
+    }
+  },
+  {
+    "id": "js-tesko-79",
+    "number": 79,
+    "title": "79. Duboko poređenje dva objekta",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napiši deepEqual(a, b) koja rekurzivno poredi dva objekta.",
+    "initialJs": "function deepEqual(a, b) {}\n",
+    "solution": {
+      "js": "function deepEqual(a, b){\n  if (a === b) return true;\n  if (!a || !b || typeof a !== \"object\" || typeof b !== \"object\") return false;\n  const ka = Object.keys(a), kb = Object.keys(b);\n  return ka.length === kb.length && ka.every(k => deepEqual(a[k], b[k]));\n}\nconsole.log(deepEqual({a:1,b:{c:2}}, {a:1,b:{c:2}}));",
+      "explanation": "Rekurzivno poređenje svih svojstava."
+    }
+  },
+  {
+    "id": "js-tesko-80",
+    "number": 80,
+    "title": "80. EventEmitter klasa",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napravi mini EventEmitter sa metodama on(ev, fn) i emit(ev, data).",
+    "initialJs": "class EventEmitter {}\n",
+    "solution": {
+      "js": "class EventEmitter {\n  constructor(){ this.e={}; }\n  on(ev, fn){ (this.e[ev]??=[]).push(fn); }\n  emit(ev, d){ (this.e[ev]||[]).forEach(fn=>fn(d)); }\n}\nconst ee = new EventEmitter();\nee.on(\"login\", u => console.log(\"Dobrodošao\", u));\nee.emit(\"login\", \"Bojan\");",
+      "explanation": "Osnova za Node.js i pub/sub arhitekturu."
+    }
+  },
+  {
+    "id": "js-tesko-81",
+    "number": 81,
+    "title": "81. Promise.all paralelno izvršavanje",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Sačekaj tri Promise-a paralelno pomoću Promise.all i saberi rezultate.",
+    "initialJs": "// Promise.all\n",
+    "solution": {
+      "js": "Promise.all([Promise.resolve(10), Promise.resolve(20), Promise.resolve(30)]).then(r => console.log(r.reduce((a,b)=>a+b,0)));",
+      "explanation": "Promise.all pokreće zahteve istovremeno."
+    }
+  },
+  {
+    "id": "js-tesko-82",
+    "number": 82,
+    "title": "82. Binarna pretraga u JS",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Implementiraj binarySearch za sortirani niz [1,3,5,7,9,11] i cilj 7.",
+    "initialJs": "function binarySearch(a, t) {}\n",
+    "solution": {
+      "js": "function binarySearch(a, t){ let l=0, r=a.length-1; while(l<=r){ const m=(l+r)>>1; if(a[m]===t) return m; a[m]<t ? l=m+1 : r=m-1; } return -1; }\nconsole.log(binarySearch([1,3,5,7,9,11], 7));",
+      "explanation": "O(log n) pretraga."
+    }
+  },
+  {
+    "id": "js-tesko-83",
+    "number": 83,
+    "title": "83. Balansirane zagrade (Stack)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Proveri da li je '{[()]}' validan izraz zagrada.",
+    "initialJs": "function valid(s) {}\n",
+    "solution": {
+      "js": "function valid(s){ const st=[], m={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}; for(const c of s){ if(\"([{\".includes(c)) st.push(c); else if(st.pop()!==m[c]) return false; } return !st.length; }\nconsole.log(valid(\"{[()]}\"), valid(\"{[(])}\"));",
+      "explanation": "Klasičan intervju zadatak."
+    }
+  },
+  {
+    "id": "js-tesko-84",
+    "number": 84,
+    "title": "84. Two Sum u JS (Map)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Pronađi par indeksa u [3, 2, 4] čiji je zbir 6.",
+    "initialJs": "function twoSum(a, t) {}\n",
+    "solution": {
+      "js": "function twoSum(a, t){ const m=new Map(); for(let i=0;i<a.length;i++){ if(m.has(t-a[i])) return [m.get(t-a[i]), i]; m.set(a[i], i); } }\nconsole.log(twoSum([3,2,4], 6));",
+      "explanation": "Map daje O(n) složenost."
+    }
+  },
+  {
+    "id": "js-tesko-85",
+    "number": 85,
+    "title": "85. QuickSort u JS",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Implementiraj quicksort za [9, 2, 7, 4, 1, 8].",
+    "initialJs": "function qs(a) {}\n",
+    "solution": {
+      "js": "const qs = a => a.length<=1 ? a : [...qs(a.slice(1).filter(x=>x<a[0])), a[0], ...qs(a.slice(1).filter(x=>x>=a[0]))];\nconsole.log(qs([9,2,7,4,1,8]));",
+      "explanation": "Kratka funkcionalna implementacija."
+    }
+  },
+  {
+    "id": "js-tesko-86",
+    "number": 86,
+    "title": "86. Merge Sort u JS",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Implementiraj mergeSort za [38, 27, 43, 3, 9].",
+    "initialJs": "function mergeSort(a) {}\n",
+    "solution": {
+      "js": "function mergeSort(a){ if(a.length<=1) return a; const m=a.length>>1, L=mergeSort(a.slice(0,m)), R=mergeSort(a.slice(m)), r=[]; while(L.length&&R.length) r.push(L[0]<=R[0]?L.shift():R.shift()); return [...r,...L,...R]; }\nconsole.log(mergeSort([38,27,43,3,9]));",
+      "explanation": "Stabilno O(n log n) sortiranje."
+    }
+  },
+  {
+    "id": "js-tesko-87",
+    "number": 87,
+    "title": "87. Flatten objekta (dot notation)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Pretvori { a: { b: { c: 1 } }, d: 2 } u { 'a.b.c': 1, d: 2 }.",
+    "initialJs": "const obj = { a: { b: { c: 1 } }, d: 2 };\n",
+    "solution": {
+      "js": "function flat(o, p=\"\", r={}){ for(const [k,v] of Object.entries(o)){ const nk=p?`${p}.${k}`:k; v&&typeof v===\"object\"?flat(v,nk,r):r[nk]=v; } return r; }\nconsole.log(flat({a:{b:{c:1}},d:2}));",
+      "explanation": "Rekurzivno poravnanje JSON objekata."
+    }
+  },
+  {
+    "id": "js-tesko-88",
+    "number": 88,
+    "title": "88. Retry wrapper za Promise",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napiši retry(fn, pokusaja) koja ponavlja neuspešnu funkciju.",
+    "initialJs": "async function retry(fn, n) {}\n",
+    "solution": {
+      "js": "async function retry(fn, n){ try { return await fn(); } catch(e){ if(n<=1) throw e; return retry(fn, n-1); } }\nlet k=0; retry(()=>++k<3?Promise.reject(\"err\"):Promise.resolve(\"OK\"), 3).then(console.log);",
+      "explanation": "Otpornost na mrežne greške."
+    }
+  },
+  {
+    "id": "js-tesko-89",
+    "number": 89,
+    "title": "89. Parsiranje URL query stringa",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Pretvori '?predmet=js&nivo=tesko&str=2' u objekat.",
+    "initialJs": "const q = \"?predmet=js&nivo=tesko&str=2\";\n",
+    "solution": {
+      "js": "const q = \"?predmet=js&nivo=tesko&str=2\";\nconsole.log(Object.fromEntries(new URLSearchParams(q)));",
+      "explanation": "URLSearchParams je ugrađeni Web API."
+    }
+  },
+  {
+    "id": "js-tesko-90",
+    "number": 90,
+    "title": "90. Kadane max podniz u JS",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Pronađi najveći zbir podniza u [-2,1,-3,4,-1,2,1,-5,4].",
+    "initialJs": "const a = [-2,1,-3,4,-1,2,1,-5,4];\n",
+    "solution": {
+      "js": "const a = [-2,1,-3,4,-1,2,1,-5,4];\nlet c=a[0], b=a[0]; for(let i=1;i<a.length;i++){ c=Math.max(a[i],c+a[i]); b=Math.max(b,c); }\nconsole.log(b);",
+      "explanation": "Linearno vreme O(n)."
+    }
+  },
+  {
+    "id": "js-tesko-91",
+    "number": 91,
+    "title": "91. LRU Cache u JS (Map)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Implementiraj LRU keš kapaciteta 2 koristeći Map.",
+    "initialJs": "class LRU {}\n",
+    "solution": {
+      "js": "class LRU{ constructor(c){this.c=c;this.m=new Map();} get(k){if(!this.m.has(k))return -1;const v=this.m.get(k);this.m.delete(k);this.m.set(k,v);return v;} put(k,v){this.m.delete(k);this.m.set(k,v);if(this.m.size>this.c)this.m.delete(this.m.keys().next().value);} }\nconst l=new LRU(2); l.put(\"a\",1); l.put(\"b\",2); l.get(\"a\"); l.put(\"c\",3); console.log([...l.m.entries()]);",
+      "explanation": "JS Map čuva redosled umetanja."
+    }
+  },
+  {
+    "id": "js-tesko-92",
+    "number": 92,
+    "title": "92. Spajanje intervala u JS",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Spoji [[1,4],[2,5],[7,9]] u [[1,5],[7,9]].",
+    "initialJs": "const iv = [[1,4],[2,5],[7,9]];\n",
+    "solution": {
+      "js": "const iv = [[1,4],[2,5],[7,9]].sort((a,b)=>a[0]-b[0]);\nconst r=[iv[0]]; for(const [s,e] of iv.slice(1)){ s<=r.at(-1)[1] ? r.at(-1)[1]=Math.max(r.at(-1)[1],e) : r.push([s,e]); }\nconsole.log(r);",
+      "explanation": "Sortiranje pa spajanje."
+    }
+  },
+  {
+    "id": "js-tesko-93",
+    "number": 93,
+    "title": "93. Najduži podstring bez ponavljanja",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Pronađi dužinu za 'pwwkew' -> 3.",
+    "initialJs": "const s = \"pwwkew\";\n",
+    "solution": {
+      "js": "const s = \"pwwkew\"; let l=0, best=0, m=new Map();\nfor(let r=0;r<s.length;r++){ if(m.has(s[r])&&m.get(s[r])>=l) l=m.get(s[r])+1; m.set(s[r],r); best=Math.max(best,r-l+1); }\nconsole.log(best);",
+      "explanation": "Klizni prozor u O(n)."
+    }
+  },
+  {
+    "id": "js-tesko-94",
+    "number": 94,
+    "title": "94. CSV parser u niz objekata",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Parsiraj CSV tekst 'ime,ocena\\nAna,5\\nMarko,4' u niz objekata.",
+    "initialJs": "const csv = \"ime,ocena\\nAna,5\\nMarko,4\";\n",
+    "solution": {
+      "js": "const csv = \"ime,ocena\\nAna,5\\nMarko,4\";\nconst [h, ...rows] = csv.split(\"\\n\").map(r=>r.split(\",\"));\nconsole.log(rows.map(r => Object.fromEntries(h.map((k,i)=>[k, r[i]]))));",
+      "explanation": "Kombinacija split i Object.fromEntries."
+    }
+  },
+  {
+    "id": "js-tesko-95",
+    "number": 95,
+    "title": "95. Proxy validacija objekta",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napravi Proxy koji baca grešku ako se za ocenu upiše broj van 1..5.",
+    "initialJs": "// Proxy\n",
+    "solution": {
+      "js": "const u = new Proxy({ocena:5}, { set(t,k,v){ if(k===\"ocena\"&&(v<1||v>5)) throw new Error(\"Ocena 1-5!\"); t[k]=v; return true; } });\nu.ocena = 4; console.log(u.ocena);",
+      "explanation": "Proxy presreće čitanje i pisanje svojstava."
+    }
+  },
+  {
+    "id": "js-tesko-96",
+    "number": 96,
+    "title": "96. BFS u grafu (JS)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Pronađi najkraći put od A do D u grafu.",
+    "initialJs": "const g = {A:[\"B\",\"C\"],B:[\"D\"],C:[\"D\"],D:[]};\n",
+    "solution": {
+      "js": "const g = {A:[\"B\",\"C\"],B:[\"D\"],C:[\"D\"],D:[]}, q=[[\"A\"]], v=new Set([\"A\"]);\nwhile(q.length){ const p=q.shift(); if(p.at(-1)===\"D\"){ console.log(p); break; } for(const n of g[p.at(-1)]) if(!v.has(n)){ v.add(n); q.push([...p,n]); } }",
+      "explanation": "BFS garantuje najkraći put."
+    }
+  },
+  {
+    "id": "js-tesko-97",
+    "number": 97,
+    "title": "97. Generator ID-eva (function*)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napiši generator function* idGen() koji daje ID-1, ID-2, ID-3...",
+    "initialJs": "function* idGen(){}\n",
+    "solution": {
+      "js": "function* idGen(){ let i=1; while(true) yield `ID-${i++}`; }\nconst g = idGen(); console.log(g.next().value, g.next().value, g.next().value);",
+      "explanation": "JS generatori koriste yield."
+    }
+  },
+  {
+    "id": "js-tesko-98",
+    "number": 98,
+    "title": "98. Matrix rotacija za 90 stepeni",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Rotiraj 3x3 matricu u smeru kazaljke na satu.",
+    "initialJs": "const m = [[1,2,3],[4,5,6],[7,8,9]];\n",
+    "solution": {
+      "js": "const m = [[1,2,3],[4,5,6],[7,8,9]];\nconst r = m[0].map((_, c) => m.map(row => row[c]).reverse());\nconsole.log(r);",
+      "explanation": "Transponovanje + obrtanje redova."
+    }
+  },
+  {
+    "id": "js-tesko-99",
+    "number": 99,
+    "title": "99. Mini State Store (Redux koncept)",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Napravi createStore(reducer, init) sa getState i dispatch.",
+    "initialJs": "function createStore(reducer, init){}\n",
+    "solution": {
+      "js": "function createStore(red, s){ return { getState:()=>s, dispatch:a=>{ s=red(s,a); } }; }\nconst st = createStore((s,a)=>a===\"INC\"?s+1:s, 0);\nst.dispatch(\"INC\"); st.dispatch(\"INC\"); console.log(st.getState());",
+      "explanation": "Suština upravljanja stanjem u React/Redux aplikacijama."
+    }
+  },
+  {
+    "id": "js-tesko-100",
+    "number": 100,
+    "title": "100. Mini Template Engine",
+    "category": "JavaScript",
+    "difficulty": "Teško",
+    "mode": "console",
+    "description": "Zameni {{ime}} i {{predmet}} u šablonu vrednostima iz objekta.",
+    "initialJs": "const tpl = \"Zdravo {{ime}}, dobrodošao na {{predmet}}!\";\n",
+    "solution": {
+      "js": "const tpl = \"Zdravo {{ime}}, dobrodošao na {{predmet}}!\";\nconst render = (t, d) => t.replace(/\\{\\{(\\w+)\\}\\}/g, (_, k) => d[k] ?? \"\");\nconsole.log(render(tpl, {ime:\"Ivana\", predmet:\"JS\"}));",
+      "explanation": "Regex zamena sa callback funkcijom."
+    }
+  }
+]

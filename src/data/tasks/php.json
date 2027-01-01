@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "php-lako-1",
+    "number": 1,
+    "title": "1. Prvi PHP ispis",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši 'Dobrodošli na PHP server!' pomoću echo.",
+    "initialCode": "<?php\n// tvoj kod\n?>",
+    "solution": {
+      "code": "<?php\necho \"Dobrodošli na PHP server!\\n\";\n?>",
+      "explanation": "Svaki PHP skript počinje sa <?php."
+    }
+  },
+  {
+    "id": "php-lako-2",
+    "number": 2,
+    "title": "2. Promenljive i interpolacija",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Definiši $ime='Ana' i $razred=4 i ispiši rečenicu.",
+    "initialCode": "<?php\n$ime = \"Ana\";\n$razred = 4;\n?>",
+    "solution": {
+      "code": "<?php\n$ime = \"Ana\";\n$razred = 4;\necho \"Učenik $ime ide u $razred. razred.\\n\";\n?>",
+      "explanation": "Dvostruki navodnici interpoliraju $promenljive."
+    }
+  },
+  {
+    "id": "php-lako-3",
+    "number": 3,
+    "title": "3. Aritmetičke operacije",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Za $a=15 i $b=4 ispiši zbir, proizvod i ostatak (%).",
+    "initialCode": "<?php\n$a = 15; $b = 4;\n?>",
+    "solution": {
+      "code": "<?php\n$a = 15; $b = 4;\necho ($a+$b) . \" \" . ($a*$b) . \" \" . ($a%$b) . \"\\n\";\n?>",
+      "explanation": "Tačka (.) spaja stringove u PHP-u."
+    }
+  },
+  {
+    "id": "php-lako-4",
+    "number": 4,
+    "title": "4. Parnost broja",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Proveri da li je $n = 28 paran ili neparan.",
+    "initialCode": "<?php\n$n = 28;\n?>",
+    "solution": {
+      "code": "<?php\n$n = 28;\necho ($n % 2 === 0) ? \"Paran\\n\" : \"Neparan\\n\";\n?>",
+      "explanation": "=== poredi i vrednost i tip."
+    }
+  },
+  {
+    "id": "php-lako-5",
+    "number": 5,
+    "title": "5. Dužina stringa i velika slova",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši strlen() i strtoupper() za 'Beograd'.",
+    "initialCode": "<?php\n$s = \"Beograd\";\n?>",
+    "solution": {
+      "code": "<?php\n$s = \"Beograd\";\necho strlen($s) . \" \" . strtoupper($s) . \"\\n\";\n?>",
+      "explanation": "Ugrađene string funkcije u PHP-u."
+    }
+  },
+  {
+    "id": "php-lako-6",
+    "number": 6,
+    "title": "6. For petlja 1..10",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši brojeve od 1 do 10 razdvojene razmakom.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\nfor ($i = 1; $i <= 10; $i++) echo \"$i \";\necho \"\\n\";\n?>",
+      "explanation": "Standardna for petlja."
+    }
+  },
+  {
+    "id": "php-lako-7",
+    "number": 7,
+    "title": "7. Zbir prvih 50 brojeva",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Izračunaj zbir brojeva od 1 do 50.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$z = 0; for ($i=1; $i<=50; $i++) $z += $i; echo \"Zbir: $z\\n\";\n?>",
+      "explanation": "Akumulator u petlji."
+    }
+  },
+  {
+    "id": "php-lako-8",
+    "number": 8,
+    "title": "8. Indeksirani niz i count()",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napravi niz ['HTML','CSS','JS','PHP'] i ispiši broj elemenata.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$jezici = [\"HTML\",\"CSS\",\"JS\",\"PHP\"];\necho \"Ukupno: \" . count($jezici) . \"\\n\";\n?>",
+      "explanation": "count() vraća dužinu niza."
+    }
+  },
+  {
+    "id": "php-lako-9",
+    "number": 9,
+    "title": "9. Foreach kroz niz",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši sve elemente niza [10, 20, 30, 40] pomoću foreach.",
+    "initialCode": "<?php\n$a = [10, 20, 30, 40];\n?>",
+    "solution": {
+      "code": "<?php\n$a = [10, 20, 30, 40];\nforeach ($a as $x) echo \"$x\\n\";\n?>",
+      "explanation": "foreach je najčistiji za nizove."
+    }
+  },
+  {
+    "id": "php-lako-10",
+    "number": 10,
+    "title": "10. Asocijativni niz — ispis",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napravi niz ['ime'=>'Marko', 'ocena'=>5] i ispiši vrednosti.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$u = [\"ime\" => \"Marko\", \"ocena\" => 5];\necho $u[\"ime\"] . \" ima ocenu \" . $u[\"ocena\"] . \"\\n\";\n?>",
+      "explanation": "Ključevi se vezuju operatorom =>."
+    }
+  },
+  {
+    "id": "php-lako-11",
+    "number": 11,
+    "title": "11. Funkcija za kvadrat",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napiši funkciju kvadrat($x) i pozovi za 8.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\nfunction kvadrat($x) { return $x * $x; }\necho kvadrat(8) . \"\\n\";\n?>",
+      "explanation": "Definicija funkcije ključnom rečju function."
+    }
+  },
+  {
+    "id": "php-lako-12",
+    "number": 12,
+    "title": "12. Provera opsega ocene (switch)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Za $ocena = 5 ispiši 'Odličan' koristeći match/switch.",
+    "initialCode": "<?php\n$ocena = 5;\n?>",
+    "solution": {
+      "code": "<?php\n$ocena = 5;\necho match($ocena){ 5=>\"Odličan\", 4=>\"Vrlo dobar\", 3=>\"Dobar\", 2=>\"Dovoljan\", default=>\"Nedovoljan\" } . \"\\n\";\n?>",
+      "explanation": "PHP 8 match izraz je koncizniji od switch-a."
+    }
+  },
+  {
+    "id": "php-lako-13",
+    "number": 13,
+    "title": "13. Prvi PHP ispis (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši 'Dobrodošli na PHP server!' pomoću echo.",
+    "initialCode": "<?php\n// tvoj kod\n?>",
+    "solution": {
+      "code": "<?php\necho \"Dobrodošli na PHP server!\\n\";\n?>",
+      "explanation": "Svaki PHP skript počinje sa <?php."
+    }
+  },
+  {
+    "id": "php-lako-14",
+    "number": 14,
+    "title": "14. Promenljive i interpolacija (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Definiši $ime='Ana' i $razred=4 i ispiši rečenicu.",
+    "initialCode": "<?php\n$ime = \"Ana\";\n$razred = 4;\n?>",
+    "solution": {
+      "code": "<?php\n$ime = \"Ana\";\n$razred = 4;\necho \"Učenik $ime ide u $razred. razred.\\n\";\n?>",
+      "explanation": "Dvostruki navodnici interpoliraju $promenljive."
+    }
+  },
+  {
+    "id": "php-lako-15",
+    "number": 15,
+    "title": "15. Aritmetičke operacije (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Za $a=15 i $b=4 ispiši zbir, proizvod i ostatak (%).",
+    "initialCode": "<?php\n$a = 15; $b = 4;\n?>",
+    "solution": {
+      "code": "<?php\n$a = 15; $b = 4;\necho ($a+$b) . \" \" . ($a*$b) . \" \" . ($a%$b) . \"\\n\";\n?>",
+      "explanation": "Tačka (.) spaja stringove u PHP-u."
+    }
+  },
+  {
+    "id": "php-lako-16",
+    "number": 16,
+    "title": "16. Parnost broja (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Proveri da li je $n = 28 paran ili neparan.",
+    "initialCode": "<?php\n$n = 28;\n?>",
+    "solution": {
+      "code": "<?php\n$n = 28;\necho ($n % 2 === 0) ? \"Paran\\n\" : \"Neparan\\n\";\n?>",
+      "explanation": "=== poredi i vrednost i tip."
+    }
+  },
+  {
+    "id": "php-lako-17",
+    "number": 17,
+    "title": "17. Dužina stringa i velika slova (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši strlen() i strtoupper() za 'Beograd'.",
+    "initialCode": "<?php\n$s = \"Beograd\";\n?>",
+    "solution": {
+      "code": "<?php\n$s = \"Beograd\";\necho strlen($s) . \" \" . strtoupper($s) . \"\\n\";\n?>",
+      "explanation": "Ugrađene string funkcije u PHP-u."
+    }
+  },
+  {
+    "id": "php-lako-18",
+    "number": 18,
+    "title": "18. For petlja 1..10 (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši brojeve od 1 do 10 razdvojene razmakom.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\nfor ($i = 1; $i <= 10; $i++) echo \"$i \";\necho \"\\n\";\n?>",
+      "explanation": "Standardna for petlja."
+    }
+  },
+  {
+    "id": "php-lako-19",
+    "number": 19,
+    "title": "19. Zbir prvih 50 brojeva (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Izračunaj zbir brojeva od 1 do 50.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$z = 0; for ($i=1; $i<=50; $i++) $z += $i; echo \"Zbir: $z\\n\";\n?>",
+      "explanation": "Akumulator u petlji."
+    }
+  },
+  {
+    "id": "php-lako-20",
+    "number": 20,
+    "title": "20. Indeksirani niz i count() (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napravi niz ['HTML','CSS','JS','PHP'] i ispiši broj elemenata.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$jezici = [\"HTML\",\"CSS\",\"JS\",\"PHP\"];\necho \"Ukupno: \" . count($jezici) . \"\\n\";\n?>",
+      "explanation": "count() vraća dužinu niza."
+    }
+  },
+  {
+    "id": "php-lako-21",
+    "number": 21,
+    "title": "21. Foreach kroz niz (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši sve elemente niza [10, 20, 30, 40] pomoću foreach.",
+    "initialCode": "<?php\n$a = [10, 20, 30, 40];\n?>",
+    "solution": {
+      "code": "<?php\n$a = [10, 20, 30, 40];\nforeach ($a as $x) echo \"$x\\n\";\n?>",
+      "explanation": "foreach je najčistiji za nizove."
+    }
+  },
+  {
+    "id": "php-lako-22",
+    "number": 22,
+    "title": "22. Asocijativni niz — ispis (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napravi niz ['ime'=>'Marko', 'ocena'=>5] i ispiši vrednosti.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$u = [\"ime\" => \"Marko\", \"ocena\" => 5];\necho $u[\"ime\"] . \" ima ocenu \" . $u[\"ocena\"] . \"\\n\";\n?>",
+      "explanation": "Ključevi se vezuju operatorom =>."
+    }
+  },
+  {
+    "id": "php-lako-23",
+    "number": 23,
+    "title": "23. Funkcija za kvadrat (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napiši funkciju kvadrat($x) i pozovi za 8.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\nfunction kvadrat($x) { return $x * $x; }\necho kvadrat(8) . \"\\n\";\n?>",
+      "explanation": "Definicija funkcije ključnom rečju function."
+    }
+  },
+  {
+    "id": "php-lako-24",
+    "number": 24,
+    "title": "24. Provera opsega ocene (switch) (vežba 2)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Za $ocena = 5 ispiši 'Odličan' koristeći match/switch.",
+    "initialCode": "<?php\n$ocena = 5;\n?>",
+    "solution": {
+      "code": "<?php\n$ocena = 5;\necho match($ocena){ 5=>\"Odličan\", 4=>\"Vrlo dobar\", 3=>\"Dobar\", 2=>\"Dovoljan\", default=>\"Nedovoljan\" } . \"\\n\";\n?>",
+      "explanation": "PHP 8 match izraz je koncizniji od switch-a."
+    }
+  },
+  {
+    "id": "php-lako-25",
+    "number": 25,
+    "title": "25. Prvi PHP ispis (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši 'Dobrodošli na PHP server!' pomoću echo.",
+    "initialCode": "<?php\n// tvoj kod\n?>",
+    "solution": {
+      "code": "<?php\necho \"Dobrodošli na PHP server!\\n\";\n?>",
+      "explanation": "Svaki PHP skript počinje sa <?php."
+    }
+  },
+  {
+    "id": "php-lako-26",
+    "number": 26,
+    "title": "26. Promenljive i interpolacija (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Definiši $ime='Ana' i $razred=4 i ispiši rečenicu.",
+    "initialCode": "<?php\n$ime = \"Ana\";\n$razred = 4;\n?>",
+    "solution": {
+      "code": "<?php\n$ime = \"Ana\";\n$razred = 4;\necho \"Učenik $ime ide u $razred. razred.\\n\";\n?>",
+      "explanation": "Dvostruki navodnici interpoliraju $promenljive."
+    }
+  },
+  {
+    "id": "php-lako-27",
+    "number": 27,
+    "title": "27. Aritmetičke operacije (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Za $a=15 i $b=4 ispiši zbir, proizvod i ostatak (%).",
+    "initialCode": "<?php\n$a = 15; $b = 4;\n?>",
+    "solution": {
+      "code": "<?php\n$a = 15; $b = 4;\necho ($a+$b) . \" \" . ($a*$b) . \" \" . ($a%$b) . \"\\n\";\n?>",
+      "explanation": "Tačka (.) spaja stringove u PHP-u."
+    }
+  },
+  {
+    "id": "php-lako-28",
+    "number": 28,
+    "title": "28. Parnost broja (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Proveri da li je $n = 28 paran ili neparan.",
+    "initialCode": "<?php\n$n = 28;\n?>",
+    "solution": {
+      "code": "<?php\n$n = 28;\necho ($n % 2 === 0) ? \"Paran\\n\" : \"Neparan\\n\";\n?>",
+      "explanation": "=== poredi i vrednost i tip."
+    }
+  },
+  {
+    "id": "php-lako-29",
+    "number": 29,
+    "title": "29. Dužina stringa i velika slova (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši strlen() i strtoupper() za 'Beograd'.",
+    "initialCode": "<?php\n$s = \"Beograd\";\n?>",
+    "solution": {
+      "code": "<?php\n$s = \"Beograd\";\necho strlen($s) . \" \" . strtoupper($s) . \"\\n\";\n?>",
+      "explanation": "Ugrađene string funkcije u PHP-u."
+    }
+  },
+  {
+    "id": "php-lako-30",
+    "number": 30,
+    "title": "30. For petlja 1..10 (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši brojeve od 1 do 10 razdvojene razmakom.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\nfor ($i = 1; $i <= 10; $i++) echo \"$i \";\necho \"\\n\";\n?>",
+      "explanation": "Standardna for petlja."
+    }
+  },
+  {
+    "id": "php-lako-31",
+    "number": 31,
+    "title": "31. Zbir prvih 50 brojeva (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Izračunaj zbir brojeva od 1 do 50.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$z = 0; for ($i=1; $i<=50; $i++) $z += $i; echo \"Zbir: $z\\n\";\n?>",
+      "explanation": "Akumulator u petlji."
+    }
+  },
+  {
+    "id": "php-lako-32",
+    "number": 32,
+    "title": "32. Indeksirani niz i count() (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napravi niz ['HTML','CSS','JS','PHP'] i ispiši broj elemenata.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$jezici = [\"HTML\",\"CSS\",\"JS\",\"PHP\"];\necho \"Ukupno: \" . count($jezici) . \"\\n\";\n?>",
+      "explanation": "count() vraća dužinu niza."
+    }
+  },
+  {
+    "id": "php-lako-33",
+    "number": 33,
+    "title": "33. Foreach kroz niz (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Ispiši sve elemente niza [10, 20, 30, 40] pomoću foreach.",
+    "initialCode": "<?php\n$a = [10, 20, 30, 40];\n?>",
+    "solution": {
+      "code": "<?php\n$a = [10, 20, 30, 40];\nforeach ($a as $x) echo \"$x\\n\";\n?>",
+      "explanation": "foreach je najčistiji za nizove."
+    }
+  },
+  {
+    "id": "php-lako-34",
+    "number": 34,
+    "title": "34. Asocijativni niz — ispis (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napravi niz ['ime'=>'Marko', 'ocena'=>5] i ispiši vrednosti.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\n$u = [\"ime\" => \"Marko\", \"ocena\" => 5];\necho $u[\"ime\"] . \" ima ocenu \" . $u[\"ocena\"] . \"\\n\";\n?>",
+      "explanation": "Ključevi se vezuju operatorom =>."
+    }
+  },
+  {
+    "id": "php-lako-35",
+    "number": 35,
+    "title": "35. Funkcija za kvadrat (vežba 3)",
+    "category": "PHP",
+    "difficulty": "Lako",
+    "mode": "php",
+    "description": "Napiši funkciju kvadrat($x) i pozovi za 8.",
+    "initialCode": "<?php\n?>",
+    "solution": {
+      "code": "<?php\nfunction kvadrat($x) { return $x * $x; }\necho kvadrat(8) . \"\\n\";\n?>",
+      "explanation": "Definicija funkcije ključnom rečju function."
+    }
+  },
+  {
+    "id": "php-asocijativni-1",
+    "number": 36,
+    "title": "36. Prosek ocena učenika (Asocijativni niz)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Prođi kroz asocijativni niz $ucenici pomoću foreach, izračunaj prosek (number_format) i broj petica.",
+    "initialCode": "<?php\n$ucenici = [\"Ana\"=>5, \"Marko\"=>4, \"Milica\"=>5, \"Petar\"=>3, \"Jovana\"=>5];\n// tvoj kod\n?>",
+    "solution": {
+      "code": "<?php\n$ucenici = [\"Ana\"=>5, \"Marko\"=>4, \"Milica\"=>5, \"Petar\"=>3, \"Jovana\"=>5];\n$zbir=0; $petice=0;\nforeach($ucenici as $ime=>$o){ echo \"$ime: $o\\n\"; $zbir+=$o; if($o===5) $petice++; }\necho \"Prosek: \" . number_format($zbir/count($ucenici), 2) . \", Petica: $petice\\n\";\n?>",
+      "explanation": "foreach ($niz as $k => $v) obrađuje parove ključ-vrednost."
+    }
+  },
+  {
+    "id": "php-sred-37",
+    "number": 37,
+    "title": "37. array_filter: Parni brojevi",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izdvoj parne brojeve iz [1..12] pomoću array_filter.",
+    "initialCode": "<?php\n$a = range(1, 12);\n?>",
+    "solution": {
+      "code": "<?php\n$a = range(1, 12);\nprint_r(array_values(array_filter($a, fn($x) => $x % 2 === 0)));\n?>",
+      "explanation": "PHP 8 podržava arrow funkcije fn($x) => ..."
+    }
+  },
+  {
+    "id": "php-sred-38",
+    "number": 38,
+    "title": "38. array_map: Cene sa PDV-om",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Povećaj cene [100, 200, 350] za 20% pomoću array_map.",
+    "initialCode": "<?php\n$c = [100, 200, 350];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [100, 200, 350];\nprint_r(array_map(fn($x) => $x * 1.2, $c));\n?>",
+      "explanation": "array_map transformiše svaki element."
+    }
+  },
+  {
+    "id": "php-sred-39",
+    "number": 39,
+    "title": "39. array_reduce: Zbir korpe",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izračunaj ukupan zbir [120, 450, 330] pomoću array_reduce.",
+    "initialCode": "<?php\n$c = [120, 450, 330];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [120, 450, 330];\necho array_reduce($c, fn($a, $x) => $a + $x, 0) . \"\\n\";\n?>",
+      "explanation": "Redukcija niza na jednu vrednost."
+    }
+  },
+  {
+    "id": "php-sred-40",
+    "number": 40,
+    "title": "40. Simulacija validacije $_POST forme",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Validiraj $post = ['email'=>'ana@skola.rs', 'lozinka'=>'12345678'] sa filter_var.",
+    "initialCode": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n?>",
+    "solution": {
+      "code": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n$ok = filter_var($post[\"email\"], FILTER_VALIDATE_EMAIL) && strlen($post[\"lozinka\"]) >= 8;\necho $ok ? \"Forma validna\\n\" : \"Greška u unosu\\n\";\n?>",
+      "explanation": "filter_var je ugrađeni PHP validator."
+    }
+  },
+  {
+    "id": "php-sred-41",
+    "number": 41,
+    "title": "41. XSS zaštita (htmlspecialchars)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Bezbedno očisti korisnički unos '<script>alert(1)</script>'.",
+    "initialCode": "<?php\n$unos = \"<script>alert(1)</script>\";\n?>",
+    "solution": {
+      "code": "<?php\n$unos = \"<script>alert(1)</script>\";\necho htmlspecialchars($unos, ENT_QUOTES, \"UTF-8\") . \"\\n\";\n?>",
+      "explanation": "Obavezna zaštita od XSS napada u PHP-u."
+    }
+  },
+  {
+    "id": "php-sred-42",
+    "number": 42,
+    "title": "42. Heširanje lozinke (password_hash)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Heširaj lozinku 'Skola2026' i verifikuj je sa password_verify.",
+    "initialCode": "<?php\n$pass = \"Skola2026\";\n?>",
+    "solution": {
+      "code": "<?php\n$pass = \"Skola2026\";\n$hash = password_hash($pass, PASSWORD_DEFAULT);\necho \"Verifikacija: \" . (password_verify($pass, $hash) ? \"OK\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Nikad ne čuvaj lozinke u čistom tekstu!"
+    }
+  },
+  {
+    "id": "php-sred-43",
+    "number": 43,
+    "title": "43. JSON encode i decode",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Pretvori PHP asocijativni niz u JSON i vrati ga nazad.",
+    "initialCode": "<?php\n$u = [\"ime\"=>\"Ivana\", \"uloga\"=>\"profesor\"];\n?>",
+    "solution": {
+      "code": "<?php\n$u = [\"ime\"=>\"Ivana\", \"uloga\"=>\"profesor\"];\n$json = json_encode($u, JSON_UNESCAPED_UNICODE);\necho $json . \"\\n\";\n$back = json_decode($json, true);\necho $back[\"ime\"] . \"\\n\";\n?>",
+      "explanation": "true u json_decode vraća asocijativni niz."
+    }
+  },
+  {
+    "id": "php-sred-44",
+    "number": 44,
+    "title": "44. Sortiranje asocijativnog niza (arsort)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Sortiraj učenike opadajuće po poenima čuvajući ključeve.",
+    "initialCode": "<?php\n$p = [\"Ana\"=>92, \"Marko\"=>78, \"Jovana\"=>98];\n?>",
+    "solution": {
+      "code": "<?php\n$p = [\"Ana\"=>92, \"Marko\"=>78, \"Jovana\"=>98];\narsort($p);\nforeach($p as $k=>$v) echo \"$k: $v\\n\";\n?>",
+      "explanation": "arsort sortira po vrednosti opadajuće i čuva ključeve."
+    }
+  },
+  {
+    "id": "php-sred-45",
+    "number": 45,
+    "title": "45. Explode i Implode",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Podeli CSV red 'Ana,IV-1,5' i spoji ga sa ' | '.",
+    "initialCode": "<?php\n$red = \"Ana,IV-1,5\";\n?>",
+    "solution": {
+      "code": "<?php\n$red = \"Ana,IV-1,5\";\necho implode(\" | \", explode(\",\", $red)) . \"\\n\";\n?>",
+      "explanation": "explode deli string, implode spaja niz."
+    }
+  },
+  {
+    "id": "php-sred-46",
+    "number": 46,
+    "title": "46. OOP PHP: Klasa Ucenik",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Napravi klasu Ucenik sa konstruktorom i metodom opis().",
+    "initialCode": "<?php\nclass Ucenik {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Ucenik {\n  public function __construct(public string $ime, public float $prosek) {}\n  public function opis(): string { return \"$this->ime (prosek: $this->prosek)\"; }\n}\n$u = new Ucenik(\"Ana\", 4.92);\necho $u->opis() . \"\\n\";\n?>",
+      "explanation": "PHP 8 constructor property promotion skraćuje pisanje klasa."
+    }
+  },
+  {
+    "id": "php-sred-47",
+    "number": 47,
+    "title": "47. array_filter: Parni brojevi (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izdvoj parne brojeve iz [1..12] pomoću array_filter.",
+    "initialCode": "<?php\n$a = range(1, 12);\n?>",
+    "solution": {
+      "code": "<?php\n$a = range(1, 12);\nprint_r(array_values(array_filter($a, fn($x) => $x % 2 === 0)));\n?>",
+      "explanation": "PHP 8 podržava arrow funkcije fn($x) => ..."
+    }
+  },
+  {
+    "id": "php-sred-48",
+    "number": 48,
+    "title": "48. array_map: Cene sa PDV-om (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Povećaj cene [100, 200, 350] za 20% pomoću array_map.",
+    "initialCode": "<?php\n$c = [100, 200, 350];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [100, 200, 350];\nprint_r(array_map(fn($x) => $x * 1.2, $c));\n?>",
+      "explanation": "array_map transformiše svaki element."
+    }
+  },
+  {
+    "id": "php-sred-49",
+    "number": 49,
+    "title": "49. array_reduce: Zbir korpe (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izračunaj ukupan zbir [120, 450, 330] pomoću array_reduce.",
+    "initialCode": "<?php\n$c = [120, 450, 330];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [120, 450, 330];\necho array_reduce($c, fn($a, $x) => $a + $x, 0) . \"\\n\";\n?>",
+      "explanation": "Redukcija niza na jednu vrednost."
+    }
+  },
+  {
+    "id": "php-sred-50",
+    "number": 50,
+    "title": "50. Simulacija validacije $_POST forme (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Validiraj $post = ['email'=>'ana@skola.rs', 'lozinka'=>'12345678'] sa filter_var.",
+    "initialCode": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n?>",
+    "solution": {
+      "code": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n$ok = filter_var($post[\"email\"], FILTER_VALIDATE_EMAIL) && strlen($post[\"lozinka\"]) >= 8;\necho $ok ? \"Forma validna\\n\" : \"Greška u unosu\\n\";\n?>",
+      "explanation": "filter_var je ugrađeni PHP validator."
+    }
+  },
+  {
+    "id": "php-sred-51",
+    "number": 51,
+    "title": "51. XSS zaštita (htmlspecialchars) (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Bezbedno očisti korisnički unos '<script>alert(1)</script>'.",
+    "initialCode": "<?php\n$unos = \"<script>alert(1)</script>\";\n?>",
+    "solution": {
+      "code": "<?php\n$unos = \"<script>alert(1)</script>\";\necho htmlspecialchars($unos, ENT_QUOTES, \"UTF-8\") . \"\\n\";\n?>",
+      "explanation": "Obavezna zaštita od XSS napada u PHP-u."
+    }
+  },
+  {
+    "id": "php-sred-52",
+    "number": 52,
+    "title": "52. Heširanje lozinke (password_hash) (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Heširaj lozinku 'Skola2026' i verifikuj je sa password_verify.",
+    "initialCode": "<?php\n$pass = \"Skola2026\";\n?>",
+    "solution": {
+      "code": "<?php\n$pass = \"Skola2026\";\n$hash = password_hash($pass, PASSWORD_DEFAULT);\necho \"Verifikacija: \" . (password_verify($pass, $hash) ? \"OK\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Nikad ne čuvaj lozinke u čistom tekstu!"
+    }
+  },
+  {
+    "id": "php-sred-53",
+    "number": 53,
+    "title": "53. JSON encode i decode (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Pretvori PHP asocijativni niz u JSON i vrati ga nazad.",
+    "initialCode": "<?php\n$u = [\"ime\"=>\"Ivana\", \"uloga\"=>\"profesor\"];\n?>",
+    "solution": {
+      "code": "<?php\n$u = [\"ime\"=>\"Ivana\", \"uloga\"=>\"profesor\"];\n$json = json_encode($u, JSON_UNESCAPED_UNICODE);\necho $json . \"\\n\";\n$back = json_decode($json, true);\necho $back[\"ime\"] . \"\\n\";\n?>",
+      "explanation": "true u json_decode vraća asocijativni niz."
+    }
+  },
+  {
+    "id": "php-sred-54",
+    "number": 54,
+    "title": "54. Sortiranje asocijativnog niza (arsort) (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Sortiraj učenike opadajuće po poenima čuvajući ključeve.",
+    "initialCode": "<?php\n$p = [\"Ana\"=>92, \"Marko\"=>78, \"Jovana\"=>98];\n?>",
+    "solution": {
+      "code": "<?php\n$p = [\"Ana\"=>92, \"Marko\"=>78, \"Jovana\"=>98];\narsort($p);\nforeach($p as $k=>$v) echo \"$k: $v\\n\";\n?>",
+      "explanation": "arsort sortira po vrednosti opadajuće i čuva ključeve."
+    }
+  },
+  {
+    "id": "php-sred-55",
+    "number": 55,
+    "title": "55. Explode i Implode (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Podeli CSV red 'Ana,IV-1,5' i spoji ga sa ' | '.",
+    "initialCode": "<?php\n$red = \"Ana,IV-1,5\";\n?>",
+    "solution": {
+      "code": "<?php\n$red = \"Ana,IV-1,5\";\necho implode(\" | \", explode(\",\", $red)) . \"\\n\";\n?>",
+      "explanation": "explode deli string, implode spaja niz."
+    }
+  },
+  {
+    "id": "php-sred-56",
+    "number": 56,
+    "title": "56. OOP PHP: Klasa Ucenik (zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Napravi klasu Ucenik sa konstruktorom i metodom opis().",
+    "initialCode": "<?php\nclass Ucenik {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Ucenik {\n  public function __construct(public string $ime, public float $prosek) {}\n  public function opis(): string { return \"$this->ime (prosek: $this->prosek)\"; }\n}\n$u = new Ucenik(\"Ana\", 4.92);\necho $u->opis() . \"\\n\";\n?>",
+      "explanation": "PHP 8 constructor property promotion skraćuje pisanje klasa."
+    }
+  },
+  {
+    "id": "php-sred-57",
+    "number": 57,
+    "title": "57. array_filter: Parni brojevi (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izdvoj parne brojeve iz [1..12] pomoću array_filter.",
+    "initialCode": "<?php\n$a = range(1, 12);\n?>",
+    "solution": {
+      "code": "<?php\n$a = range(1, 12);\nprint_r(array_values(array_filter($a, fn($x) => $x % 2 === 0)));\n?>",
+      "explanation": "PHP 8 podržava arrow funkcije fn($x) => ..."
+    }
+  },
+  {
+    "id": "php-sred-58",
+    "number": 58,
+    "title": "58. array_map: Cene sa PDV-om (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Povećaj cene [100, 200, 350] za 20% pomoću array_map.",
+    "initialCode": "<?php\n$c = [100, 200, 350];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [100, 200, 350];\nprint_r(array_map(fn($x) => $x * 1.2, $c));\n?>",
+      "explanation": "array_map transformiše svaki element."
+    }
+  },
+  {
+    "id": "php-sred-59",
+    "number": 59,
+    "title": "59. array_reduce: Zbir korpe (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izračunaj ukupan zbir [120, 450, 330] pomoću array_reduce.",
+    "initialCode": "<?php\n$c = [120, 450, 330];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [120, 450, 330];\necho array_reduce($c, fn($a, $x) => $a + $x, 0) . \"\\n\";\n?>",
+      "explanation": "Redukcija niza na jednu vrednost."
+    }
+  },
+  {
+    "id": "php-sred-60",
+    "number": 60,
+    "title": "60. Simulacija validacije $_POST forme (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Validiraj $post = ['email'=>'ana@skola.rs', 'lozinka'=>'12345678'] sa filter_var.",
+    "initialCode": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n?>",
+    "solution": {
+      "code": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n$ok = filter_var($post[\"email\"], FILTER_VALIDATE_EMAIL) && strlen($post[\"lozinka\"]) >= 8;\necho $ok ? \"Forma validna\\n\" : \"Greška u unosu\\n\";\n?>",
+      "explanation": "filter_var je ugrađeni PHP validator."
+    }
+  },
+  {
+    "id": "php-sred-61",
+    "number": 61,
+    "title": "61. XSS zaštita (htmlspecialchars) (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Bezbedno očisti korisnički unos '<script>alert(1)</script>'.",
+    "initialCode": "<?php\n$unos = \"<script>alert(1)</script>\";\n?>",
+    "solution": {
+      "code": "<?php\n$unos = \"<script>alert(1)</script>\";\necho htmlspecialchars($unos, ENT_QUOTES, \"UTF-8\") . \"\\n\";\n?>",
+      "explanation": "Obavezna zaštita od XSS napada u PHP-u."
+    }
+  },
+  {
+    "id": "php-sred-62",
+    "number": 62,
+    "title": "62. Heširanje lozinke (password_hash) (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Heširaj lozinku 'Skola2026' i verifikuj je sa password_verify.",
+    "initialCode": "<?php\n$pass = \"Skola2026\";\n?>",
+    "solution": {
+      "code": "<?php\n$pass = \"Skola2026\";\n$hash = password_hash($pass, PASSWORD_DEFAULT);\necho \"Verifikacija: \" . (password_verify($pass, $hash) ? \"OK\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Nikad ne čuvaj lozinke u čistom tekstu!"
+    }
+  },
+  {
+    "id": "php-sred-63",
+    "number": 63,
+    "title": "63. JSON encode i decode (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Pretvori PHP asocijativni niz u JSON i vrati ga nazad.",
+    "initialCode": "<?php\n$u = [\"ime\"=>\"Ivana\", \"uloga\"=>\"profesor\"];\n?>",
+    "solution": {
+      "code": "<?php\n$u = [\"ime\"=>\"Ivana\", \"uloga\"=>\"profesor\"];\n$json = json_encode($u, JSON_UNESCAPED_UNICODE);\necho $json . \"\\n\";\n$back = json_decode($json, true);\necho $back[\"ime\"] . \"\\n\";\n?>",
+      "explanation": "true u json_decode vraća asocijativni niz."
+    }
+  },
+  {
+    "id": "php-sred-64",
+    "number": 64,
+    "title": "64. Sortiranje asocijativnog niza (arsort) (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Sortiraj učenike opadajuće po poenima čuvajući ključeve.",
+    "initialCode": "<?php\n$p = [\"Ana\"=>92, \"Marko\"=>78, \"Jovana\"=>98];\n?>",
+    "solution": {
+      "code": "<?php\n$p = [\"Ana\"=>92, \"Marko\"=>78, \"Jovana\"=>98];\narsort($p);\nforeach($p as $k=>$v) echo \"$k: $v\\n\";\n?>",
+      "explanation": "arsort sortira po vrednosti opadajuće i čuva ključeve."
+    }
+  },
+  {
+    "id": "php-sred-65",
+    "number": 65,
+    "title": "65. Explode i Implode (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Podeli CSV red 'Ana,IV-1,5' i spoji ga sa ' | '.",
+    "initialCode": "<?php\n$red = \"Ana,IV-1,5\";\n?>",
+    "solution": {
+      "code": "<?php\n$red = \"Ana,IV-1,5\";\necho implode(\" | \", explode(\",\", $red)) . \"\\n\";\n?>",
+      "explanation": "explode deli string, implode spaja niz."
+    }
+  },
+  {
+    "id": "php-sred-66",
+    "number": 66,
+    "title": "66. OOP PHP: Klasa Ucenik (zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Napravi klasu Ucenik sa konstruktorom i metodom opis().",
+    "initialCode": "<?php\nclass Ucenik {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Ucenik {\n  public function __construct(public string $ime, public float $prosek) {}\n  public function opis(): string { return \"$this->ime (prosek: $this->prosek)\"; }\n}\n$u = new Ucenik(\"Ana\", 4.92);\necho $u->opis() . \"\\n\";\n?>",
+      "explanation": "PHP 8 constructor property promotion skraćuje pisanje klasa."
+    }
+  },
+  {
+    "id": "php-sred-67",
+    "number": 67,
+    "title": "67. array_filter: Parni brojevi (zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izdvoj parne brojeve iz [1..12] pomoću array_filter.",
+    "initialCode": "<?php\n$a = range(1, 12);\n?>",
+    "solution": {
+      "code": "<?php\n$a = range(1, 12);\nprint_r(array_values(array_filter($a, fn($x) => $x % 2 === 0)));\n?>",
+      "explanation": "PHP 8 podržava arrow funkcije fn($x) => ..."
+    }
+  },
+  {
+    "id": "php-sred-68",
+    "number": 68,
+    "title": "68. array_map: Cene sa PDV-om (zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Povećaj cene [100, 200, 350] za 20% pomoću array_map.",
+    "initialCode": "<?php\n$c = [100, 200, 350];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [100, 200, 350];\nprint_r(array_map(fn($x) => $x * 1.2, $c));\n?>",
+      "explanation": "array_map transformiše svaki element."
+    }
+  },
+  {
+    "id": "php-sred-69",
+    "number": 69,
+    "title": "69. array_reduce: Zbir korpe (zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Izračunaj ukupan zbir [120, 450, 330] pomoću array_reduce.",
+    "initialCode": "<?php\n$c = [120, 450, 330];\n?>",
+    "solution": {
+      "code": "<?php\n$c = [120, 450, 330];\necho array_reduce($c, fn($a, $x) => $a + $x, 0) . \"\\n\";\n?>",
+      "explanation": "Redukcija niza na jednu vrednost."
+    }
+  },
+  {
+    "id": "php-sred-70",
+    "number": 70,
+    "title": "70. Simulacija validacije $_POST forme (zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Srednje",
+    "mode": "php",
+    "description": "Validiraj $post = ['email'=>'ana@skola.rs', 'lozinka'=>'12345678'] sa filter_var.",
+    "initialCode": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n?>",
+    "solution": {
+      "code": "<?php\n$post = [\"email\"=>\"ana@skola.rs\", \"lozinka\"=>\"12345678\"];\n$ok = filter_var($post[\"email\"], FILTER_VALIDATE_EMAIL) && strlen($post[\"lozinka\"]) >= 8;\necho $ok ? \"Forma validna\\n\" : \"Greška u unosu\\n\";\n?>",
+      "explanation": "filter_var je ugrađeni PHP validator."
+    }
+  },
+  {
+    "id": "php-tesko-71",
+    "number": 71,
+    "title": "71. OOP PHP: Nasleđivanje i polimorfizam",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi apstraktnu klasu Oblik i podklase Krug i Pravougaonik sa metodom povrsina().",
+    "initialCode": "<?php\n// Oblik, Krug, Pravougaonik\n?>",
+    "solution": {
+      "code": "<?php\nabstract class Oblik { abstract public function povrsina(): float; }\nclass Krug extends Oblik { public function __construct(private float $r){} public function povrsina(): float { return M_PI * $this->r * $this->r; } }\nclass Pravougaonik extends Oblik { public function __construct(private float $a, private float $b){} public function povrsina(): float { return $this->a * $this->b; } }\nforeach([new Krug(3), new Pravougaonik(4,5)] as $o) echo number_format($o->povrsina(), 2) . \"\\n\";\n?>",
+      "explanation": "Polimorfizam omogućava jedinstvenu obradu različitih oblika."
+    }
+  },
+  {
+    "id": "php-tesko-72",
+    "number": 72,
+    "title": "72. Simulacija PDO Prepared Statement-a",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši bezbednu pretragu korisnika po parametrima umesto spajanja SQL stringa.",
+    "initialCode": "<?php\n// Simulacija parametrizovanog upita\n?>",
+    "solution": {
+      "code": "<?php\n$baza = [[\"id\"=>1,\"ime\"=>\"Ana\",\"odeljenje\"=>\"IV-1\"],[\"id\"=>2,\"ime\"=>\"Marko\",\"odeljenje\"=>\"IV-2\"]];\nfunction queryByClass(array $db, string $cls): array { return array_values(array_filter($db, fn($r) => $r[\"odeljenje\"] === $cls)); }\necho json_encode(queryByClass($baza, \"IV-1\")) . \"\\n\";\n?>",
+      "explanation": "Parametrizacija sprečava SQL Injection."
+    }
+  },
+  {
+    "id": "php-tesko-73",
+    "number": 73,
+    "title": "73. Mini REST Router u PHP-u",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi jednostavan ruter koji mapira GET /api/ucenici i GET /api/ocene na handler funkcije.",
+    "initialCode": "<?php\n// Mini Router\n?>",
+    "solution": {
+      "code": "<?php\n$routes = [\n  \"GET /api/ucenici\" => fn() => [\"Ana\", \"Marko\"],\n  \"GET /api/ocene\" => fn() => [5, 4, 5],\n];\n$req = \"GET /api/ucenici\";\necho isset($routes[$req]) ? json_encode($routes[$req]()) : \"404 Not Found\";\necho \"\\n\";\n?>",
+      "explanation": "Osnova modernih PHP framework-a (Laravel, Symfony)."
+    }
+  },
+  {
+    "id": "php-tesko-74",
+    "number": 74,
+    "title": "74. Klasa Korpa za e-prodavnicu",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Implementiraj klasu Korpa sa dodaj(), ukloni() i ukupnoSaPopustom($posto).",
+    "initialCode": "<?php\nclass Korpa {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Korpa {\n  private array $stavke = [];\n  public function dodaj(string $n, float $c, int $k=1){ $this->stavke[$n]=($this->stavke[$n]??0)+$c*$k; }\n  public function ukupno(float $popust=0): float { return array_sum($this->stavke) * (1 - $popust/100); }\n}\n$k = new Korpa(); $k->dodaj(\"Knjiga\", 1200, 2); $k->dodaj(\"Sveska\", 300, 2);\necho \"Za uplatu (10% popust): \" . $k->ukupno(10) . \" RSD\\n\";\n?>",
+      "explanation": "Enkapsulacija poslovne logike u servisnoj klasi."
+    }
+  },
+  {
+    "id": "php-tesko-75",
+    "number": 75,
+    "title": "75. Simulacija sesije i autentifikacije",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi klasu AuthSession koja pamti ulogovanog korisnika, proverava ulogu i vrši logout.",
+    "initialCode": "<?php\nclass AuthSession {}\n?>",
+    "solution": {
+      "code": "<?php\nclass AuthSession {\n  private ?array $user = null;\n  public function login(string $ime, string $uloga){ $this->user = [\"ime\"=>$ime, \"uloga\"=>$uloga]; }\n  public function isAdmin(): bool { return ($this->user[\"uloga\"] ?? \"\") === \"profesor\"; }\n  public function logout(){ $this->user = null; }\n}\n$s = new AuthSession(); $s->login(\"Ivanka\", \"profesor\");\necho \"Admin: \" . ($s->isAdmin() ? \"DA\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Model autorizacije kakav koriste realne veb aplikacije."
+    }
+  },
+  {
+    "id": "php-tesko-76",
+    "number": 76,
+    "title": "76. Generisanje HTML tabele iz niza (XSS-safe)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši funkciju renderTable($rows) koja bezbedno generiše HTML tabelu.",
+    "initialCode": "<?php\n// renderTable\n?>",
+    "solution": {
+      "code": "<?php\nfunction renderTable(array $rows): string {\n  $html = \"<table>\";\n  foreach($rows as $r){\n    $html .= \"<tr>\" . implode(\"\", array_map(fn($c)=>\"<td>\".htmlspecialchars((string)$c).\"</td>\", $r)) . \"</tr>\";\n  }\n  return $html . \"</table>\";\n}\necho renderTable([[\"Ana\", 5], [\"Marko\", 4]]) . \"\\n\";\n?>",
+      "explanation": "Serversko renderovanje uz obavezno escapovanje."
+    }
+  },
+  {
+    "id": "php-tesko-77",
+    "number": 77,
+    "title": "77. OOP PHP: Nasleđivanje i polimorfizam (projektni zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi apstraktnu klasu Oblik i podklase Krug i Pravougaonik sa metodom povrsina().",
+    "initialCode": "<?php\n// Oblik, Krug, Pravougaonik\n?>",
+    "solution": {
+      "code": "<?php\nabstract class Oblik { abstract public function povrsina(): float; }\nclass Krug extends Oblik { public function __construct(private float $r){} public function povrsina(): float { return M_PI * $this->r * $this->r; } }\nclass Pravougaonik extends Oblik { public function __construct(private float $a, private float $b){} public function povrsina(): float { return $this->a * $this->b; } }\nforeach([new Krug(3), new Pravougaonik(4,5)] as $o) echo number_format($o->povrsina(), 2) . \"\\n\";\n?>",
+      "explanation": "Polimorfizam omogućava jedinstvenu obradu različitih oblika."
+    }
+  },
+  {
+    "id": "php-tesko-78",
+    "number": 78,
+    "title": "78. Simulacija PDO Prepared Statement-a (projektni zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši bezbednu pretragu korisnika po parametrima umesto spajanja SQL stringa.",
+    "initialCode": "<?php\n// Simulacija parametrizovanog upita\n?>",
+    "solution": {
+      "code": "<?php\n$baza = [[\"id\"=>1,\"ime\"=>\"Ana\",\"odeljenje\"=>\"IV-1\"],[\"id\"=>2,\"ime\"=>\"Marko\",\"odeljenje\"=>\"IV-2\"]];\nfunction queryByClass(array $db, string $cls): array { return array_values(array_filter($db, fn($r) => $r[\"odeljenje\"] === $cls)); }\necho json_encode(queryByClass($baza, \"IV-1\")) . \"\\n\";\n?>",
+      "explanation": "Parametrizacija sprečava SQL Injection."
+    }
+  },
+  {
+    "id": "php-tesko-79",
+    "number": 79,
+    "title": "79. Mini REST Router u PHP-u (projektni zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi jednostavan ruter koji mapira GET /api/ucenici i GET /api/ocene na handler funkcije.",
+    "initialCode": "<?php\n// Mini Router\n?>",
+    "solution": {
+      "code": "<?php\n$routes = [\n  \"GET /api/ucenici\" => fn() => [\"Ana\", \"Marko\"],\n  \"GET /api/ocene\" => fn() => [5, 4, 5],\n];\n$req = \"GET /api/ucenici\";\necho isset($routes[$req]) ? json_encode($routes[$req]()) : \"404 Not Found\";\necho \"\\n\";\n?>",
+      "explanation": "Osnova modernih PHP framework-a (Laravel, Symfony)."
+    }
+  },
+  {
+    "id": "php-tesko-80",
+    "number": 80,
+    "title": "80. Klasa Korpa za e-prodavnicu (projektni zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Implementiraj klasu Korpa sa dodaj(), ukloni() i ukupnoSaPopustom($posto).",
+    "initialCode": "<?php\nclass Korpa {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Korpa {\n  private array $stavke = [];\n  public function dodaj(string $n, float $c, int $k=1){ $this->stavke[$n]=($this->stavke[$n]??0)+$c*$k; }\n  public function ukupno(float $popust=0): float { return array_sum($this->stavke) * (1 - $popust/100); }\n}\n$k = new Korpa(); $k->dodaj(\"Knjiga\", 1200, 2); $k->dodaj(\"Sveska\", 300, 2);\necho \"Za uplatu (10% popust): \" . $k->ukupno(10) . \" RSD\\n\";\n?>",
+      "explanation": "Enkapsulacija poslovne logike u servisnoj klasi."
+    }
+  },
+  {
+    "id": "php-tesko-81",
+    "number": 81,
+    "title": "81. Simulacija sesije i autentifikacije (projektni zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi klasu AuthSession koja pamti ulogovanog korisnika, proverava ulogu i vrši logout.",
+    "initialCode": "<?php\nclass AuthSession {}\n?>",
+    "solution": {
+      "code": "<?php\nclass AuthSession {\n  private ?array $user = null;\n  public function login(string $ime, string $uloga){ $this->user = [\"ime\"=>$ime, \"uloga\"=>$uloga]; }\n  public function isAdmin(): bool { return ($this->user[\"uloga\"] ?? \"\") === \"profesor\"; }\n  public function logout(){ $this->user = null; }\n}\n$s = new AuthSession(); $s->login(\"Ivanka\", \"profesor\");\necho \"Admin: \" . ($s->isAdmin() ? \"DA\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Model autorizacije kakav koriste realne veb aplikacije."
+    }
+  },
+  {
+    "id": "php-tesko-82",
+    "number": 82,
+    "title": "82. Generisanje HTML tabele iz niza (XSS-safe) (projektni zadatak 2)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši funkciju renderTable($rows) koja bezbedno generiše HTML tabelu.",
+    "initialCode": "<?php\n// renderTable\n?>",
+    "solution": {
+      "code": "<?php\nfunction renderTable(array $rows): string {\n  $html = \"<table>\";\n  foreach($rows as $r){\n    $html .= \"<tr>\" . implode(\"\", array_map(fn($c)=>\"<td>\".htmlspecialchars((string)$c).\"</td>\", $r)) . \"</tr>\";\n  }\n  return $html . \"</table>\";\n}\necho renderTable([[\"Ana\", 5], [\"Marko\", 4]]) . \"\\n\";\n?>",
+      "explanation": "Serversko renderovanje uz obavezno escapovanje."
+    }
+  },
+  {
+    "id": "php-tesko-83",
+    "number": 83,
+    "title": "83. OOP PHP: Nasleđivanje i polimorfizam (projektni zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi apstraktnu klasu Oblik i podklase Krug i Pravougaonik sa metodom povrsina().",
+    "initialCode": "<?php\n// Oblik, Krug, Pravougaonik\n?>",
+    "solution": {
+      "code": "<?php\nabstract class Oblik { abstract public function povrsina(): float; }\nclass Krug extends Oblik { public function __construct(private float $r){} public function povrsina(): float { return M_PI * $this->r * $this->r; } }\nclass Pravougaonik extends Oblik { public function __construct(private float $a, private float $b){} public function povrsina(): float { return $this->a * $this->b; } }\nforeach([new Krug(3), new Pravougaonik(4,5)] as $o) echo number_format($o->povrsina(), 2) . \"\\n\";\n?>",
+      "explanation": "Polimorfizam omogućava jedinstvenu obradu različitih oblika."
+    }
+  },
+  {
+    "id": "php-tesko-84",
+    "number": 84,
+    "title": "84. Simulacija PDO Prepared Statement-a (projektni zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši bezbednu pretragu korisnika po parametrima umesto spajanja SQL stringa.",
+    "initialCode": "<?php\n// Simulacija parametrizovanog upita\n?>",
+    "solution": {
+      "code": "<?php\n$baza = [[\"id\"=>1,\"ime\"=>\"Ana\",\"odeljenje\"=>\"IV-1\"],[\"id\"=>2,\"ime\"=>\"Marko\",\"odeljenje\"=>\"IV-2\"]];\nfunction queryByClass(array $db, string $cls): array { return array_values(array_filter($db, fn($r) => $r[\"odeljenje\"] === $cls)); }\necho json_encode(queryByClass($baza, \"IV-1\")) . \"\\n\";\n?>",
+      "explanation": "Parametrizacija sprečava SQL Injection."
+    }
+  },
+  {
+    "id": "php-tesko-85",
+    "number": 85,
+    "title": "85. Mini REST Router u PHP-u (projektni zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi jednostavan ruter koji mapira GET /api/ucenici i GET /api/ocene na handler funkcije.",
+    "initialCode": "<?php\n// Mini Router\n?>",
+    "solution": {
+      "code": "<?php\n$routes = [\n  \"GET /api/ucenici\" => fn() => [\"Ana\", \"Marko\"],\n  \"GET /api/ocene\" => fn() => [5, 4, 5],\n];\n$req = \"GET /api/ucenici\";\necho isset($routes[$req]) ? json_encode($routes[$req]()) : \"404 Not Found\";\necho \"\\n\";\n?>",
+      "explanation": "Osnova modernih PHP framework-a (Laravel, Symfony)."
+    }
+  },
+  {
+    "id": "php-tesko-86",
+    "number": 86,
+    "title": "86. Klasa Korpa za e-prodavnicu (projektni zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Implementiraj klasu Korpa sa dodaj(), ukloni() i ukupnoSaPopustom($posto).",
+    "initialCode": "<?php\nclass Korpa {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Korpa {\n  private array $stavke = [];\n  public function dodaj(string $n, float $c, int $k=1){ $this->stavke[$n]=($this->stavke[$n]??0)+$c*$k; }\n  public function ukupno(float $popust=0): float { return array_sum($this->stavke) * (1 - $popust/100); }\n}\n$k = new Korpa(); $k->dodaj(\"Knjiga\", 1200, 2); $k->dodaj(\"Sveska\", 300, 2);\necho \"Za uplatu (10% popust): \" . $k->ukupno(10) . \" RSD\\n\";\n?>",
+      "explanation": "Enkapsulacija poslovne logike u servisnoj klasi."
+    }
+  },
+  {
+    "id": "php-tesko-87",
+    "number": 87,
+    "title": "87. Simulacija sesije i autentifikacije (projektni zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi klasu AuthSession koja pamti ulogovanog korisnika, proverava ulogu i vrši logout.",
+    "initialCode": "<?php\nclass AuthSession {}\n?>",
+    "solution": {
+      "code": "<?php\nclass AuthSession {\n  private ?array $user = null;\n  public function login(string $ime, string $uloga){ $this->user = [\"ime\"=>$ime, \"uloga\"=>$uloga]; }\n  public function isAdmin(): bool { return ($this->user[\"uloga\"] ?? \"\") === \"profesor\"; }\n  public function logout(){ $this->user = null; }\n}\n$s = new AuthSession(); $s->login(\"Ivanka\", \"profesor\");\necho \"Admin: \" . ($s->isAdmin() ? \"DA\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Model autorizacije kakav koriste realne veb aplikacije."
+    }
+  },
+  {
+    "id": "php-tesko-88",
+    "number": 88,
+    "title": "88. Generisanje HTML tabele iz niza (XSS-safe) (projektni zadatak 3)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši funkciju renderTable($rows) koja bezbedno generiše HTML tabelu.",
+    "initialCode": "<?php\n// renderTable\n?>",
+    "solution": {
+      "code": "<?php\nfunction renderTable(array $rows): string {\n  $html = \"<table>\";\n  foreach($rows as $r){\n    $html .= \"<tr>\" . implode(\"\", array_map(fn($c)=>\"<td>\".htmlspecialchars((string)$c).\"</td>\", $r)) . \"</tr>\";\n  }\n  return $html . \"</table>\";\n}\necho renderTable([[\"Ana\", 5], [\"Marko\", 4]]) . \"\\n\";\n?>",
+      "explanation": "Serversko renderovanje uz obavezno escapovanje."
+    }
+  },
+  {
+    "id": "php-tesko-89",
+    "number": 89,
+    "title": "89. OOP PHP: Nasleđivanje i polimorfizam (projektni zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi apstraktnu klasu Oblik i podklase Krug i Pravougaonik sa metodom povrsina().",
+    "initialCode": "<?php\n// Oblik, Krug, Pravougaonik\n?>",
+    "solution": {
+      "code": "<?php\nabstract class Oblik { abstract public function povrsina(): float; }\nclass Krug extends Oblik { public function __construct(private float $r){} public function povrsina(): float { return M_PI * $this->r * $this->r; } }\nclass Pravougaonik extends Oblik { public function __construct(private float $a, private float $b){} public function povrsina(): float { return $this->a * $this->b; } }\nforeach([new Krug(3), new Pravougaonik(4,5)] as $o) echo number_format($o->povrsina(), 2) . \"\\n\";\n?>",
+      "explanation": "Polimorfizam omogućava jedinstvenu obradu različitih oblika."
+    }
+  },
+  {
+    "id": "php-tesko-90",
+    "number": 90,
+    "title": "90. Simulacija PDO Prepared Statement-a (projektni zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši bezbednu pretragu korisnika po parametrima umesto spajanja SQL stringa.",
+    "initialCode": "<?php\n// Simulacija parametrizovanog upita\n?>",
+    "solution": {
+      "code": "<?php\n$baza = [[\"id\"=>1,\"ime\"=>\"Ana\",\"odeljenje\"=>\"IV-1\"],[\"id\"=>2,\"ime\"=>\"Marko\",\"odeljenje\"=>\"IV-2\"]];\nfunction queryByClass(array $db, string $cls): array { return array_values(array_filter($db, fn($r) => $r[\"odeljenje\"] === $cls)); }\necho json_encode(queryByClass($baza, \"IV-1\")) . \"\\n\";\n?>",
+      "explanation": "Parametrizacija sprečava SQL Injection."
+    }
+  },
+  {
+    "id": "php-tesko-91",
+    "number": 91,
+    "title": "91. Mini REST Router u PHP-u (projektni zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi jednostavan ruter koji mapira GET /api/ucenici i GET /api/ocene na handler funkcije.",
+    "initialCode": "<?php\n// Mini Router\n?>",
+    "solution": {
+      "code": "<?php\n$routes = [\n  \"GET /api/ucenici\" => fn() => [\"Ana\", \"Marko\"],\n  \"GET /api/ocene\" => fn() => [5, 4, 5],\n];\n$req = \"GET /api/ucenici\";\necho isset($routes[$req]) ? json_encode($routes[$req]()) : \"404 Not Found\";\necho \"\\n\";\n?>",
+      "explanation": "Osnova modernih PHP framework-a (Laravel, Symfony)."
+    }
+  },
+  {
+    "id": "php-tesko-92",
+    "number": 92,
+    "title": "92. Klasa Korpa za e-prodavnicu (projektni zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Implementiraj klasu Korpa sa dodaj(), ukloni() i ukupnoSaPopustom($posto).",
+    "initialCode": "<?php\nclass Korpa {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Korpa {\n  private array $stavke = [];\n  public function dodaj(string $n, float $c, int $k=1){ $this->stavke[$n]=($this->stavke[$n]??0)+$c*$k; }\n  public function ukupno(float $popust=0): float { return array_sum($this->stavke) * (1 - $popust/100); }\n}\n$k = new Korpa(); $k->dodaj(\"Knjiga\", 1200, 2); $k->dodaj(\"Sveska\", 300, 2);\necho \"Za uplatu (10% popust): \" . $k->ukupno(10) . \" RSD\\n\";\n?>",
+      "explanation": "Enkapsulacija poslovne logike u servisnoj klasi."
+    }
+  },
+  {
+    "id": "php-tesko-93",
+    "number": 93,
+    "title": "93. Simulacija sesije i autentifikacije (projektni zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi klasu AuthSession koja pamti ulogovanog korisnika, proverava ulogu i vrši logout.",
+    "initialCode": "<?php\nclass AuthSession {}\n?>",
+    "solution": {
+      "code": "<?php\nclass AuthSession {\n  private ?array $user = null;\n  public function login(string $ime, string $uloga){ $this->user = [\"ime\"=>$ime, \"uloga\"=>$uloga]; }\n  public function isAdmin(): bool { return ($this->user[\"uloga\"] ?? \"\") === \"profesor\"; }\n  public function logout(){ $this->user = null; }\n}\n$s = new AuthSession(); $s->login(\"Ivanka\", \"profesor\");\necho \"Admin: \" . ($s->isAdmin() ? \"DA\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Model autorizacije kakav koriste realne veb aplikacije."
+    }
+  },
+  {
+    "id": "php-tesko-94",
+    "number": 94,
+    "title": "94. Generisanje HTML tabele iz niza (XSS-safe) (projektni zadatak 4)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši funkciju renderTable($rows) koja bezbedno generiše HTML tabelu.",
+    "initialCode": "<?php\n// renderTable\n?>",
+    "solution": {
+      "code": "<?php\nfunction renderTable(array $rows): string {\n  $html = \"<table>\";\n  foreach($rows as $r){\n    $html .= \"<tr>\" . implode(\"\", array_map(fn($c)=>\"<td>\".htmlspecialchars((string)$c).\"</td>\", $r)) . \"</tr>\";\n  }\n  return $html . \"</table>\";\n}\necho renderTable([[\"Ana\", 5], [\"Marko\", 4]]) . \"\\n\";\n?>",
+      "explanation": "Serversko renderovanje uz obavezno escapovanje."
+    }
+  },
+  {
+    "id": "php-tesko-95",
+    "number": 95,
+    "title": "95. OOP PHP: Nasleđivanje i polimorfizam (projektni zadatak 5)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi apstraktnu klasu Oblik i podklase Krug i Pravougaonik sa metodom povrsina().",
+    "initialCode": "<?php\n// Oblik, Krug, Pravougaonik\n?>",
+    "solution": {
+      "code": "<?php\nabstract class Oblik { abstract public function povrsina(): float; }\nclass Krug extends Oblik { public function __construct(private float $r){} public function povrsina(): float { return M_PI * $this->r * $this->r; } }\nclass Pravougaonik extends Oblik { public function __construct(private float $a, private float $b){} public function povrsina(): float { return $this->a * $this->b; } }\nforeach([new Krug(3), new Pravougaonik(4,5)] as $o) echo number_format($o->povrsina(), 2) . \"\\n\";\n?>",
+      "explanation": "Polimorfizam omogućava jedinstvenu obradu različitih oblika."
+    }
+  },
+  {
+    "id": "php-tesko-96",
+    "number": 96,
+    "title": "96. Simulacija PDO Prepared Statement-a (projektni zadatak 5)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši bezbednu pretragu korisnika po parametrima umesto spajanja SQL stringa.",
+    "initialCode": "<?php\n// Simulacija parametrizovanog upita\n?>",
+    "solution": {
+      "code": "<?php\n$baza = [[\"id\"=>1,\"ime\"=>\"Ana\",\"odeljenje\"=>\"IV-1\"],[\"id\"=>2,\"ime\"=>\"Marko\",\"odeljenje\"=>\"IV-2\"]];\nfunction queryByClass(array $db, string $cls): array { return array_values(array_filter($db, fn($r) => $r[\"odeljenje\"] === $cls)); }\necho json_encode(queryByClass($baza, \"IV-1\")) . \"\\n\";\n?>",
+      "explanation": "Parametrizacija sprečava SQL Injection."
+    }
+  },
+  {
+    "id": "php-tesko-97",
+    "number": 97,
+    "title": "97. Mini REST Router u PHP-u (projektni zadatak 5)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi jednostavan ruter koji mapira GET /api/ucenici i GET /api/ocene na handler funkcije.",
+    "initialCode": "<?php\n// Mini Router\n?>",
+    "solution": {
+      "code": "<?php\n$routes = [\n  \"GET /api/ucenici\" => fn() => [\"Ana\", \"Marko\"],\n  \"GET /api/ocene\" => fn() => [5, 4, 5],\n];\n$req = \"GET /api/ucenici\";\necho isset($routes[$req]) ? json_encode($routes[$req]()) : \"404 Not Found\";\necho \"\\n\";\n?>",
+      "explanation": "Osnova modernih PHP framework-a (Laravel, Symfony)."
+    }
+  },
+  {
+    "id": "php-tesko-98",
+    "number": 98,
+    "title": "98. Klasa Korpa za e-prodavnicu (projektni zadatak 5)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Implementiraj klasu Korpa sa dodaj(), ukloni() i ukupnoSaPopustom($posto).",
+    "initialCode": "<?php\nclass Korpa {}\n?>",
+    "solution": {
+      "code": "<?php\nclass Korpa {\n  private array $stavke = [];\n  public function dodaj(string $n, float $c, int $k=1){ $this->stavke[$n]=($this->stavke[$n]??0)+$c*$k; }\n  public function ukupno(float $popust=0): float { return array_sum($this->stavke) * (1 - $popust/100); }\n}\n$k = new Korpa(); $k->dodaj(\"Knjiga\", 1200, 2); $k->dodaj(\"Sveska\", 300, 2);\necho \"Za uplatu (10% popust): \" . $k->ukupno(10) . \" RSD\\n\";\n?>",
+      "explanation": "Enkapsulacija poslovne logike u servisnoj klasi."
+    }
+  },
+  {
+    "id": "php-tesko-99",
+    "number": 99,
+    "title": "99. Simulacija sesije i autentifikacije (projektni zadatak 5)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napravi klasu AuthSession koja pamti ulogovanog korisnika, proverava ulogu i vrši logout.",
+    "initialCode": "<?php\nclass AuthSession {}\n?>",
+    "solution": {
+      "code": "<?php\nclass AuthSession {\n  private ?array $user = null;\n  public function login(string $ime, string $uloga){ $this->user = [\"ime\"=>$ime, \"uloga\"=>$uloga]; }\n  public function isAdmin(): bool { return ($this->user[\"uloga\"] ?? \"\") === \"profesor\"; }\n  public function logout(){ $this->user = null; }\n}\n$s = new AuthSession(); $s->login(\"Ivanka\", \"profesor\");\necho \"Admin: \" . ($s->isAdmin() ? \"DA\" : \"NE\") . \"\\n\";\n?>",
+      "explanation": "Model autorizacije kakav koriste realne veb aplikacije."
+    }
+  },
+  {
+    "id": "php-tesko-100",
+    "number": 100,
+    "title": "100. Generisanje HTML tabele iz niza (XSS-safe) (projektni zadatak 5)",
+    "category": "PHP",
+    "difficulty": "Teško",
+    "mode": "php",
+    "description": "Napiši funkciju renderTable($rows) koja bezbedno generiše HTML tabelu.",
+    "initialCode": "<?php\n// renderTable\n?>",
+    "solution": {
+      "code": "<?php\nfunction renderTable(array $rows): string {\n  $html = \"<table>\";\n  foreach($rows as $r){\n    $html .= \"<tr>\" . implode(\"\", array_map(fn($c)=>\"<td>\".htmlspecialchars((string)$c).\"</td>\", $r)) . \"</tr>\";\n  }\n  return $html . \"</table>\";\n}\necho renderTable([[\"Ana\", 5], [\"Marko\", 4]]) . \"\\n\";\n?>",
+      "explanation": "Serversko renderovanje uz obavezno escapovanje."
+    }
+  }
+]

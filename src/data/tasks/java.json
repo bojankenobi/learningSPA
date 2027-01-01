@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "java-lako-1",
+    "number": 1,
+    "title": "1. Zdravo Java svete",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši 'Pozdrav iz Jave 22!' u konzoli.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    \n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Pozdrav iz Jave 22!\");\n  }\n}",
+      "explanation": "System.out.println ispisuje liniju."
+    }
+  },
+  {
+    "id": "java-lako-2",
+    "number": 2,
+    "title": "2. Sabiranje dva cela broja",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Saberi int a = 14 i int b = 28 i ispiši rezultat.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n    System.out.println(\"Zbir: \" + (a + b));\n  }\n}",
+      "explanation": "Zagrade (a + b) sprečavaju spajanje stringova."
+    }
+  },
+  {
+    "id": "java-lako-3",
+    "number": 3,
+    "title": "3. Parnost broja u Javi",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Proveri da li je broj 33 paran ili neparan.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n    System.out.println(n % 2 == 0 ? \"Paran\" : \"Neparan\");\n  }\n}",
+      "explanation": "Modulo operator % proverava ostatak."
+    }
+  },
+  {
+    "id": "java-lako-4",
+    "number": 4,
+    "title": "4. For petlja i zbir do 100",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj zbir prvih 100 prirodnih brojeva.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int s = 0;\n    for (int i = 1; i <= 100; i++) s += i;\n    System.out.println(\"Zbir: \" + s);\n  }\n}",
+      "explanation": "Klasična for petlja."
+    }
+  },
+  {
+    "id": "java-lako-5",
+    "number": 5,
+    "title": "5. Prosek niza double brojeva",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj prosek niza {5.0, 4.0, 5.0, 4.5}.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n    double s = 0; for (double x : a) s += x;\n    System.out.printf(\"Prosek: %.2f%n\", s / a.length);\n  }\n}",
+      "explanation": "Enhanced for-each petlja."
+    }
+  },
+  {
+    "id": "java-lako-6",
+    "number": 6,
+    "title": "6. Rad sa String metodama",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši dužinu i velika slova za 'Gimnazija'.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n    System.out.println(s.length() + \" \" + s.toUpperCase());\n  }\n}",
+      "explanation": "String je nepromenljiva (immutable) klasa."
+    }
+  },
+  {
+    "id": "java-lako-7",
+    "number": 7,
+    "title": "7. Statička metoda maksimum",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Napiši statičku metodu max(int a, int b) i pozovi za 19 i 27.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  static int max(int a, int b) { return a > b ? a : b; }\n  public static void main(String[] args) { System.out.println(max(19, 27)); }\n}",
+      "explanation": "Statičke metode se pozivaju bez kreiranja objekta."
+    }
+  },
+  {
+    "id": "java-lako-8",
+    "number": 8,
+    "title": "8. Zdravo Java svete (vežba 2)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši 'Pozdrav iz Jave 22!' u konzoli.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    \n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Pozdrav iz Jave 22!\");\n  }\n}",
+      "explanation": "System.out.println ispisuje liniju."
+    }
+  },
+  {
+    "id": "java-lako-9",
+    "number": 9,
+    "title": "9. Sabiranje dva cela broja (vežba 2)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Saberi int a = 14 i int b = 28 i ispiši rezultat.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n    System.out.println(\"Zbir: \" + (a + b));\n  }\n}",
+      "explanation": "Zagrade (a + b) sprečavaju spajanje stringova."
+    }
+  },
+  {
+    "id": "java-lako-10",
+    "number": 10,
+    "title": "10. Parnost broja u Javi (vežba 2)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Proveri da li je broj 33 paran ili neparan.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n    System.out.println(n % 2 == 0 ? \"Paran\" : \"Neparan\");\n  }\n}",
+      "explanation": "Modulo operator % proverava ostatak."
+    }
+  },
+  {
+    "id": "java-lako-11",
+    "number": 11,
+    "title": "11. For petlja i zbir do 100 (vežba 2)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj zbir prvih 100 prirodnih brojeva.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int s = 0;\n    for (int i = 1; i <= 100; i++) s += i;\n    System.out.println(\"Zbir: \" + s);\n  }\n}",
+      "explanation": "Klasična for petlja."
+    }
+  },
+  {
+    "id": "java-lako-12",
+    "number": 12,
+    "title": "12. Prosek niza double brojeva (vežba 2)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj prosek niza {5.0, 4.0, 5.0, 4.5}.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n    double s = 0; for (double x : a) s += x;\n    System.out.printf(\"Prosek: %.2f%n\", s / a.length);\n  }\n}",
+      "explanation": "Enhanced for-each petlja."
+    }
+  },
+  {
+    "id": "java-lako-13",
+    "number": 13,
+    "title": "13. Rad sa String metodama (vežba 2)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši dužinu i velika slova za 'Gimnazija'.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n    System.out.println(s.length() + \" \" + s.toUpperCase());\n  }\n}",
+      "explanation": "String je nepromenljiva (immutable) klasa."
+    }
+  },
+  {
+    "id": "java-lako-14",
+    "number": 14,
+    "title": "14. Statička metoda maksimum (vežba 2)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Napiši statičku metodu max(int a, int b) i pozovi za 19 i 27.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  static int max(int a, int b) { return a > b ? a : b; }\n  public static void main(String[] args) { System.out.println(max(19, 27)); }\n}",
+      "explanation": "Statičke metode se pozivaju bez kreiranja objekta."
+    }
+  },
+  {
+    "id": "java-lako-15",
+    "number": 15,
+    "title": "15. Zdravo Java svete (vežba 3)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši 'Pozdrav iz Jave 22!' u konzoli.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    \n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Pozdrav iz Jave 22!\");\n  }\n}",
+      "explanation": "System.out.println ispisuje liniju."
+    }
+  },
+  {
+    "id": "java-lako-16",
+    "number": 16,
+    "title": "16. Sabiranje dva cela broja (vežba 3)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Saberi int a = 14 i int b = 28 i ispiši rezultat.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n    System.out.println(\"Zbir: \" + (a + b));\n  }\n}",
+      "explanation": "Zagrade (a + b) sprečavaju spajanje stringova."
+    }
+  },
+  {
+    "id": "java-lako-17",
+    "number": 17,
+    "title": "17. Parnost broja u Javi (vežba 3)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Proveri da li je broj 33 paran ili neparan.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n    System.out.println(n % 2 == 0 ? \"Paran\" : \"Neparan\");\n  }\n}",
+      "explanation": "Modulo operator % proverava ostatak."
+    }
+  },
+  {
+    "id": "java-lako-18",
+    "number": 18,
+    "title": "18. For petlja i zbir do 100 (vežba 3)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj zbir prvih 100 prirodnih brojeva.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int s = 0;\n    for (int i = 1; i <= 100; i++) s += i;\n    System.out.println(\"Zbir: \" + s);\n  }\n}",
+      "explanation": "Klasična for petlja."
+    }
+  },
+  {
+    "id": "java-lako-19",
+    "number": 19,
+    "title": "19. Prosek niza double brojeva (vežba 3)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj prosek niza {5.0, 4.0, 5.0, 4.5}.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n    double s = 0; for (double x : a) s += x;\n    System.out.printf(\"Prosek: %.2f%n\", s / a.length);\n  }\n}",
+      "explanation": "Enhanced for-each petlja."
+    }
+  },
+  {
+    "id": "java-lako-20",
+    "number": 20,
+    "title": "20. Rad sa String metodama (vežba 3)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši dužinu i velika slova za 'Gimnazija'.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n    System.out.println(s.length() + \" \" + s.toUpperCase());\n  }\n}",
+      "explanation": "String je nepromenljiva (immutable) klasa."
+    }
+  },
+  {
+    "id": "java-lako-21",
+    "number": 21,
+    "title": "21. Statička metoda maksimum (vežba 3)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Napiši statičku metodu max(int a, int b) i pozovi za 19 i 27.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  static int max(int a, int b) { return a > b ? a : b; }\n  public static void main(String[] args) { System.out.println(max(19, 27)); }\n}",
+      "explanation": "Statičke metode se pozivaju bez kreiranja objekta."
+    }
+  },
+  {
+    "id": "java-lako-22",
+    "number": 22,
+    "title": "22. Zdravo Java svete (vežba 4)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši 'Pozdrav iz Jave 22!' u konzoli.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    \n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Pozdrav iz Jave 22!\");\n  }\n}",
+      "explanation": "System.out.println ispisuje liniju."
+    }
+  },
+  {
+    "id": "java-lako-23",
+    "number": 23,
+    "title": "23. Sabiranje dva cela broja (vežba 4)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Saberi int a = 14 i int b = 28 i ispiši rezultat.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n    System.out.println(\"Zbir: \" + (a + b));\n  }\n}",
+      "explanation": "Zagrade (a + b) sprečavaju spajanje stringova."
+    }
+  },
+  {
+    "id": "java-lako-24",
+    "number": 24,
+    "title": "24. Parnost broja u Javi (vežba 4)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Proveri da li je broj 33 paran ili neparan.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n    System.out.println(n % 2 == 0 ? \"Paran\" : \"Neparan\");\n  }\n}",
+      "explanation": "Modulo operator % proverava ostatak."
+    }
+  },
+  {
+    "id": "java-lako-25",
+    "number": 25,
+    "title": "25. For petlja i zbir do 100 (vežba 4)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj zbir prvih 100 prirodnih brojeva.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int s = 0;\n    for (int i = 1; i <= 100; i++) s += i;\n    System.out.println(\"Zbir: \" + s);\n  }\n}",
+      "explanation": "Klasična for petlja."
+    }
+  },
+  {
+    "id": "java-lako-26",
+    "number": 26,
+    "title": "26. Prosek niza double brojeva (vežba 4)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj prosek niza {5.0, 4.0, 5.0, 4.5}.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n    double s = 0; for (double x : a) s += x;\n    System.out.printf(\"Prosek: %.2f%n\", s / a.length);\n  }\n}",
+      "explanation": "Enhanced for-each petlja."
+    }
+  },
+  {
+    "id": "java-lako-27",
+    "number": 27,
+    "title": "27. Rad sa String metodama (vežba 4)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši dužinu i velika slova za 'Gimnazija'.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n    System.out.println(s.length() + \" \" + s.toUpperCase());\n  }\n}",
+      "explanation": "String je nepromenljiva (immutable) klasa."
+    }
+  },
+  {
+    "id": "java-lako-28",
+    "number": 28,
+    "title": "28. Statička metoda maksimum (vežba 4)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Napiši statičku metodu max(int a, int b) i pozovi za 19 i 27.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  static int max(int a, int b) { return a > b ? a : b; }\n  public static void main(String[] args) { System.out.println(max(19, 27)); }\n}",
+      "explanation": "Statičke metode se pozivaju bez kreiranja objekta."
+    }
+  },
+  {
+    "id": "java-lako-29",
+    "number": 29,
+    "title": "29. Zdravo Java svete (vežba 5)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši 'Pozdrav iz Jave 22!' u konzoli.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    \n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Pozdrav iz Jave 22!\");\n  }\n}",
+      "explanation": "System.out.println ispisuje liniju."
+    }
+  },
+  {
+    "id": "java-lako-30",
+    "number": 30,
+    "title": "30. Sabiranje dva cela broja (vežba 5)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Saberi int a = 14 i int b = 28 i ispiši rezultat.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int a = 14, b = 28;\n    System.out.println(\"Zbir: \" + (a + b));\n  }\n}",
+      "explanation": "Zagrade (a + b) sprečavaju spajanje stringova."
+    }
+  },
+  {
+    "id": "java-lako-31",
+    "number": 31,
+    "title": "31. Parnost broja u Javi (vežba 5)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Proveri da li je broj 33 paran ili neparan.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int n = 33;\n    System.out.println(n % 2 == 0 ? \"Paran\" : \"Neparan\");\n  }\n}",
+      "explanation": "Modulo operator % proverava ostatak."
+    }
+  },
+  {
+    "id": "java-lako-32",
+    "number": 32,
+    "title": "32. For petlja i zbir do 100 (vežba 5)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj zbir prvih 100 prirodnih brojeva.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    int s = 0;\n    for (int i = 1; i <= 100; i++) s += i;\n    System.out.println(\"Zbir: \" + s);\n  }\n}",
+      "explanation": "Klasična for petlja."
+    }
+  },
+  {
+    "id": "java-lako-33",
+    "number": 33,
+    "title": "33. Prosek niza double brojeva (vežba 5)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Izračunaj prosek niza {5.0, 4.0, 5.0, 4.5}.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    double[] a = {5.0, 4.0, 5.0, 4.5};\n    double s = 0; for (double x : a) s += x;\n    System.out.printf(\"Prosek: %.2f%n\", s / a.length);\n  }\n}",
+      "explanation": "Enhanced for-each petlja."
+    }
+  },
+  {
+    "id": "java-lako-34",
+    "number": 34,
+    "title": "34. Rad sa String metodama (vežba 5)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Ispiši dužinu i velika slova za 'Gimnazija'.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"Gimnazija\";\n    System.out.println(s.length() + \" \" + s.toUpperCase());\n  }\n}",
+      "explanation": "String je nepromenljiva (immutable) klasa."
+    }
+  },
+  {
+    "id": "java-lako-35",
+    "number": 35,
+    "title": "35. Statička metoda maksimum (vežba 5)",
+    "category": "Java",
+    "difficulty": "Lako",
+    "mode": "java",
+    "description": "Napiši statičku metodu max(int a, int b) i pozovi za 19 i 27.",
+    "initialCode": "public class Main {\n  public static void main(String[] args) {\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  static int max(int a, int b) { return a > b ? a : b; }\n  public static void main(String[] args) { System.out.println(max(19, 27)); }\n}",
+      "explanation": "Statičke metode se pozivaju bez kreiranja objekta."
+    }
+  },
+  {
+    "id": "java-oop-1",
+    "number": 36,
+    "title": "36. Klasa Ucenik i metoda jeOdlican()",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Dopuni klasu Ucenik metodom jeOdlican() koja vraća true ako je prosek >= 4.5.",
+    "initialCode": "public class Main {\n  static class Ucenik {\n    String ime; double prosek;\n    Ucenik(String i, double p){ ime=i; prosek=p; }\n    boolean jeOdlican(){ return prosek >= 4.5; }\n  }\n  public static void main(String[] args){\n    Ucenik u = new Ucenik(\"Ana\", 4.85);\n    System.out.println(u.ime + \" -> odličan: \" + u.jeOdlican());\n  }\n}",
+    "solution": {
+      "code": "public class Main {\n  static class Ucenik {\n    String ime; double prosek;\n    Ucenik(String i, double p){ ime=i; prosek=p; }\n    boolean jeOdlican(){ return prosek >= 4.5; }\n  }\n  public static void main(String[] args){\n    Ucenik u = new Ucenik(\"Ana\", 4.85);\n    System.out.println(u.ime + \" -> odličan: \" + u.jeOdlican());\n  }\n}",
+      "explanation": "Klasa spaja podatke i metode."
+    }
+  },
+  {
+    "id": "java-sred-37",
+    "number": 37,
+    "title": "37. Enkapsulacija (private + getter/setter)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Napravi klasu Racun sa privatnim stanjem i bezbednom metodom uplati().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Racun {\n    private double stanje;\n    public void uplati(double x){ if(x>0) stanje+=x; }\n    public double getStanje(){ return stanje; }\n  }\n  public static void main(String[] args){\n    Racun r = new Racun(); r.uplati(1500); System.out.println(r.getStanje());\n  }\n}",
+      "explanation": "Enkapsulacija štiti integritet podataka."
+    }
+  },
+  {
+    "id": "java-sred-38",
+    "number": 38,
+    "title": "38. Nasleđivanje (extends)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Klasa Pas nasleđuje Zivotinja i prevazilazi metodu oglasiSe().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Zivotinja { void oglasiSe(){ System.out.println(\"...\"); } }\n  static class Pas extends Zivotinja { @Override void oglasiSe(){ System.out.println(\"Av av!\"); } }\n  public static void main(String[] args){ Zivotinja z = new Pas(); z.oglasiSe(); }\n}",
+      "explanation": "@Override potvrđuje prevazilaženje metode."
+    }
+  },
+  {
+    "id": "java-sred-39",
+    "number": 39,
+    "title": "39. ArrayList filtriranje",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Dodaj 5 brojeva u ArrayList i ispiši samo parne.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    var list = List.of(3, 8, 11, 14, 20);\n    list.stream().filter(x -> x % 2 == 0).forEach(System.out::println);\n  }\n}",
+      "explanation": "Java Stream API omogućava funkcionalno filtriranje."
+    }
+  },
+  {
+    "id": "java-sred-40",
+    "number": 40,
+    "title": "40. HashMap frekvencija reči",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Prebroj reči u nizu {'java','oop','java','klasa'} pomoću HashMap.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    String[] r = {\"java\",\"oop\",\"java\",\"klasa\"};\n    var m = new HashMap<String, Integer>();\n    for (String s : r) m.merge(s, 1, Integer::sum);\n    System.out.println(m);\n  }\n}",
+      "explanation": "Map.merge() elegantno broji pojavljivanja."
+    }
+  },
+  {
+    "id": "java-sred-41",
+    "number": 41,
+    "title": "41. Obrada izuzetaka (try-catch)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Uhvati ArithmeticException pri deljenju sa nulom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args){\n    try { int x = 10 / 0; System.out.println(x); }\n    catch (ArithmeticException e) { System.out.println(\"Greška: deljenje nulom!\"); }\n  }\n}",
+      "explanation": "try-catch sprečava pad programa."
+    }
+  },
+  {
+    "id": "java-sred-42",
+    "number": 42,
+    "title": "42. Java Record tip",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Definiši record Tacka(double x, double y) i izračunaj rastojanje od (0,0).",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  record Tacka(double x, double y) { double dist(){ return Math.hypot(x, y); } }\n  public static void main(String[] args){ System.out.println(new Tacka(3, 4).dist()); }\n}",
+      "explanation": "record u modernoj Javi automatski generiše konstruktor, equals i toString."
+    }
+  },
+  {
+    "id": "java-sred-43",
+    "number": 43,
+    "title": "43. Enkapsulacija (private + getter/setter) (zadatak 2)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Napravi klasu Racun sa privatnim stanjem i bezbednom metodom uplati().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Racun {\n    private double stanje;\n    public void uplati(double x){ if(x>0) stanje+=x; }\n    public double getStanje(){ return stanje; }\n  }\n  public static void main(String[] args){\n    Racun r = new Racun(); r.uplati(1500); System.out.println(r.getStanje());\n  }\n}",
+      "explanation": "Enkapsulacija štiti integritet podataka."
+    }
+  },
+  {
+    "id": "java-sred-44",
+    "number": 44,
+    "title": "44. Nasleđivanje (extends) (zadatak 2)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Klasa Pas nasleđuje Zivotinja i prevazilazi metodu oglasiSe().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Zivotinja { void oglasiSe(){ System.out.println(\"...\"); } }\n  static class Pas extends Zivotinja { @Override void oglasiSe(){ System.out.println(\"Av av!\"); } }\n  public static void main(String[] args){ Zivotinja z = new Pas(); z.oglasiSe(); }\n}",
+      "explanation": "@Override potvrđuje prevazilaženje metode."
+    }
+  },
+  {
+    "id": "java-sred-45",
+    "number": 45,
+    "title": "45. ArrayList filtriranje (zadatak 2)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Dodaj 5 brojeva u ArrayList i ispiši samo parne.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    var list = List.of(3, 8, 11, 14, 20);\n    list.stream().filter(x -> x % 2 == 0).forEach(System.out::println);\n  }\n}",
+      "explanation": "Java Stream API omogućava funkcionalno filtriranje."
+    }
+  },
+  {
+    "id": "java-sred-46",
+    "number": 46,
+    "title": "46. HashMap frekvencija reči (zadatak 2)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Prebroj reči u nizu {'java','oop','java','klasa'} pomoću HashMap.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    String[] r = {\"java\",\"oop\",\"java\",\"klasa\"};\n    var m = new HashMap<String, Integer>();\n    for (String s : r) m.merge(s, 1, Integer::sum);\n    System.out.println(m);\n  }\n}",
+      "explanation": "Map.merge() elegantno broji pojavljivanja."
+    }
+  },
+  {
+    "id": "java-sred-47",
+    "number": 47,
+    "title": "47. Obrada izuzetaka (try-catch) (zadatak 2)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Uhvati ArithmeticException pri deljenju sa nulom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args){\n    try { int x = 10 / 0; System.out.println(x); }\n    catch (ArithmeticException e) { System.out.println(\"Greška: deljenje nulom!\"); }\n  }\n}",
+      "explanation": "try-catch sprečava pad programa."
+    }
+  },
+  {
+    "id": "java-sred-48",
+    "number": 48,
+    "title": "48. Java Record tip (zadatak 2)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Definiši record Tacka(double x, double y) i izračunaj rastojanje od (0,0).",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  record Tacka(double x, double y) { double dist(){ return Math.hypot(x, y); } }\n  public static void main(String[] args){ System.out.println(new Tacka(3, 4).dist()); }\n}",
+      "explanation": "record u modernoj Javi automatski generiše konstruktor, equals i toString."
+    }
+  },
+  {
+    "id": "java-sred-49",
+    "number": 49,
+    "title": "49. Enkapsulacija (private + getter/setter) (zadatak 3)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Napravi klasu Racun sa privatnim stanjem i bezbednom metodom uplati().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Racun {\n    private double stanje;\n    public void uplati(double x){ if(x>0) stanje+=x; }\n    public double getStanje(){ return stanje; }\n  }\n  public static void main(String[] args){\n    Racun r = new Racun(); r.uplati(1500); System.out.println(r.getStanje());\n  }\n}",
+      "explanation": "Enkapsulacija štiti integritet podataka."
+    }
+  },
+  {
+    "id": "java-sred-50",
+    "number": 50,
+    "title": "50. Nasleđivanje (extends) (zadatak 3)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Klasa Pas nasleđuje Zivotinja i prevazilazi metodu oglasiSe().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Zivotinja { void oglasiSe(){ System.out.println(\"...\"); } }\n  static class Pas extends Zivotinja { @Override void oglasiSe(){ System.out.println(\"Av av!\"); } }\n  public static void main(String[] args){ Zivotinja z = new Pas(); z.oglasiSe(); }\n}",
+      "explanation": "@Override potvrđuje prevazilaženje metode."
+    }
+  },
+  {
+    "id": "java-sred-51",
+    "number": 51,
+    "title": "51. ArrayList filtriranje (zadatak 3)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Dodaj 5 brojeva u ArrayList i ispiši samo parne.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    var list = List.of(3, 8, 11, 14, 20);\n    list.stream().filter(x -> x % 2 == 0).forEach(System.out::println);\n  }\n}",
+      "explanation": "Java Stream API omogućava funkcionalno filtriranje."
+    }
+  },
+  {
+    "id": "java-sred-52",
+    "number": 52,
+    "title": "52. HashMap frekvencija reči (zadatak 3)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Prebroj reči u nizu {'java','oop','java','klasa'} pomoću HashMap.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    String[] r = {\"java\",\"oop\",\"java\",\"klasa\"};\n    var m = new HashMap<String, Integer>();\n    for (String s : r) m.merge(s, 1, Integer::sum);\n    System.out.println(m);\n  }\n}",
+      "explanation": "Map.merge() elegantno broji pojavljivanja."
+    }
+  },
+  {
+    "id": "java-sred-53",
+    "number": 53,
+    "title": "53. Obrada izuzetaka (try-catch) (zadatak 3)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Uhvati ArithmeticException pri deljenju sa nulom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args){\n    try { int x = 10 / 0; System.out.println(x); }\n    catch (ArithmeticException e) { System.out.println(\"Greška: deljenje nulom!\"); }\n  }\n}",
+      "explanation": "try-catch sprečava pad programa."
+    }
+  },
+  {
+    "id": "java-sred-54",
+    "number": 54,
+    "title": "54. Java Record tip (zadatak 3)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Definiši record Tacka(double x, double y) i izračunaj rastojanje od (0,0).",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  record Tacka(double x, double y) { double dist(){ return Math.hypot(x, y); } }\n  public static void main(String[] args){ System.out.println(new Tacka(3, 4).dist()); }\n}",
+      "explanation": "record u modernoj Javi automatski generiše konstruktor, equals i toString."
+    }
+  },
+  {
+    "id": "java-sred-55",
+    "number": 55,
+    "title": "55. Enkapsulacija (private + getter/setter) (zadatak 4)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Napravi klasu Racun sa privatnim stanjem i bezbednom metodom uplati().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Racun {\n    private double stanje;\n    public void uplati(double x){ if(x>0) stanje+=x; }\n    public double getStanje(){ return stanje; }\n  }\n  public static void main(String[] args){\n    Racun r = new Racun(); r.uplati(1500); System.out.println(r.getStanje());\n  }\n}",
+      "explanation": "Enkapsulacija štiti integritet podataka."
+    }
+  },
+  {
+    "id": "java-sred-56",
+    "number": 56,
+    "title": "56. Nasleđivanje (extends) (zadatak 4)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Klasa Pas nasleđuje Zivotinja i prevazilazi metodu oglasiSe().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Zivotinja { void oglasiSe(){ System.out.println(\"...\"); } }\n  static class Pas extends Zivotinja { @Override void oglasiSe(){ System.out.println(\"Av av!\"); } }\n  public static void main(String[] args){ Zivotinja z = new Pas(); z.oglasiSe(); }\n}",
+      "explanation": "@Override potvrđuje prevazilaženje metode."
+    }
+  },
+  {
+    "id": "java-sred-57",
+    "number": 57,
+    "title": "57. ArrayList filtriranje (zadatak 4)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Dodaj 5 brojeva u ArrayList i ispiši samo parne.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    var list = List.of(3, 8, 11, 14, 20);\n    list.stream().filter(x -> x % 2 == 0).forEach(System.out::println);\n  }\n}",
+      "explanation": "Java Stream API omogućava funkcionalno filtriranje."
+    }
+  },
+  {
+    "id": "java-sred-58",
+    "number": 58,
+    "title": "58. HashMap frekvencija reči (zadatak 4)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Prebroj reči u nizu {'java','oop','java','klasa'} pomoću HashMap.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    String[] r = {\"java\",\"oop\",\"java\",\"klasa\"};\n    var m = new HashMap<String, Integer>();\n    for (String s : r) m.merge(s, 1, Integer::sum);\n    System.out.println(m);\n  }\n}",
+      "explanation": "Map.merge() elegantno broji pojavljivanja."
+    }
+  },
+  {
+    "id": "java-sred-59",
+    "number": 59,
+    "title": "59. Obrada izuzetaka (try-catch) (zadatak 4)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Uhvati ArithmeticException pri deljenju sa nulom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args){\n    try { int x = 10 / 0; System.out.println(x); }\n    catch (ArithmeticException e) { System.out.println(\"Greška: deljenje nulom!\"); }\n  }\n}",
+      "explanation": "try-catch sprečava pad programa."
+    }
+  },
+  {
+    "id": "java-sred-60",
+    "number": 60,
+    "title": "60. Java Record tip (zadatak 4)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Definiši record Tacka(double x, double y) i izračunaj rastojanje od (0,0).",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  record Tacka(double x, double y) { double dist(){ return Math.hypot(x, y); } }\n  public static void main(String[] args){ System.out.println(new Tacka(3, 4).dist()); }\n}",
+      "explanation": "record u modernoj Javi automatski generiše konstruktor, equals i toString."
+    }
+  },
+  {
+    "id": "java-sred-61",
+    "number": 61,
+    "title": "61. Enkapsulacija (private + getter/setter) (zadatak 5)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Napravi klasu Racun sa privatnim stanjem i bezbednom metodom uplati().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Racun {\n    private double stanje;\n    public void uplati(double x){ if(x>0) stanje+=x; }\n    public double getStanje(){ return stanje; }\n  }\n  public static void main(String[] args){\n    Racun r = new Racun(); r.uplati(1500); System.out.println(r.getStanje());\n  }\n}",
+      "explanation": "Enkapsulacija štiti integritet podataka."
+    }
+  },
+  {
+    "id": "java-sred-62",
+    "number": 62,
+    "title": "62. Nasleđivanje (extends) (zadatak 5)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Klasa Pas nasleđuje Zivotinja i prevazilazi metodu oglasiSe().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Zivotinja { void oglasiSe(){ System.out.println(\"...\"); } }\n  static class Pas extends Zivotinja { @Override void oglasiSe(){ System.out.println(\"Av av!\"); } }\n  public static void main(String[] args){ Zivotinja z = new Pas(); z.oglasiSe(); }\n}",
+      "explanation": "@Override potvrđuje prevazilaženje metode."
+    }
+  },
+  {
+    "id": "java-sred-63",
+    "number": 63,
+    "title": "63. ArrayList filtriranje (zadatak 5)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Dodaj 5 brojeva u ArrayList i ispiši samo parne.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    var list = List.of(3, 8, 11, 14, 20);\n    list.stream().filter(x -> x % 2 == 0).forEach(System.out::println);\n  }\n}",
+      "explanation": "Java Stream API omogućava funkcionalno filtriranje."
+    }
+  },
+  {
+    "id": "java-sred-64",
+    "number": 64,
+    "title": "64. HashMap frekvencija reči (zadatak 5)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Prebroj reči u nizu {'java','oop','java','klasa'} pomoću HashMap.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    String[] r = {\"java\",\"oop\",\"java\",\"klasa\"};\n    var m = new HashMap<String, Integer>();\n    for (String s : r) m.merge(s, 1, Integer::sum);\n    System.out.println(m);\n  }\n}",
+      "explanation": "Map.merge() elegantno broji pojavljivanja."
+    }
+  },
+  {
+    "id": "java-sred-65",
+    "number": 65,
+    "title": "65. Obrada izuzetaka (try-catch) (zadatak 5)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Uhvati ArithmeticException pri deljenju sa nulom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  public static void main(String[] args){\n    try { int x = 10 / 0; System.out.println(x); }\n    catch (ArithmeticException e) { System.out.println(\"Greška: deljenje nulom!\"); }\n  }\n}",
+      "explanation": "try-catch sprečava pad programa."
+    }
+  },
+  {
+    "id": "java-sred-66",
+    "number": 66,
+    "title": "66. Java Record tip (zadatak 5)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Definiši record Tacka(double x, double y) i izračunaj rastojanje od (0,0).",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  record Tacka(double x, double y) { double dist(){ return Math.hypot(x, y); } }\n  public static void main(String[] args){ System.out.println(new Tacka(3, 4).dist()); }\n}",
+      "explanation": "record u modernoj Javi automatski generiše konstruktor, equals i toString."
+    }
+  },
+  {
+    "id": "java-sred-67",
+    "number": 67,
+    "title": "67. Enkapsulacija (private + getter/setter) (zadatak 6)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Napravi klasu Racun sa privatnim stanjem i bezbednom metodom uplati().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Racun {\n    private double stanje;\n    public void uplati(double x){ if(x>0) stanje+=x; }\n    public double getStanje(){ return stanje; }\n  }\n  public static void main(String[] args){\n    Racun r = new Racun(); r.uplati(1500); System.out.println(r.getStanje());\n  }\n}",
+      "explanation": "Enkapsulacija štiti integritet podataka."
+    }
+  },
+  {
+    "id": "java-sred-68",
+    "number": 68,
+    "title": "68. Nasleđivanje (extends) (zadatak 6)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Klasa Pas nasleđuje Zivotinja i prevazilazi metodu oglasiSe().",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Zivotinja { void oglasiSe(){ System.out.println(\"...\"); } }\n  static class Pas extends Zivotinja { @Override void oglasiSe(){ System.out.println(\"Av av!\"); } }\n  public static void main(String[] args){ Zivotinja z = new Pas(); z.oglasiSe(); }\n}",
+      "explanation": "@Override potvrđuje prevazilaženje metode."
+    }
+  },
+  {
+    "id": "java-sred-69",
+    "number": 69,
+    "title": "69. ArrayList filtriranje (zadatak 6)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Dodaj 5 brojeva u ArrayList i ispiši samo parne.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    var list = List.of(3, 8, 11, 14, 20);\n    list.stream().filter(x -> x % 2 == 0).forEach(System.out::println);\n  }\n}",
+      "explanation": "Java Stream API omogućava funkcionalno filtriranje."
+    }
+  },
+  {
+    "id": "java-sred-70",
+    "number": 70,
+    "title": "70. HashMap frekvencija reči (zadatak 6)",
+    "category": "Java",
+    "difficulty": "Srednje",
+    "mode": "java",
+    "description": "Prebroj reči u nizu {'java','oop','java','klasa'} pomoću HashMap.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  public static void main(String[] args){\n    String[] r = {\"java\",\"oop\",\"java\",\"klasa\"};\n    var m = new HashMap<String, Integer>();\n    for (String s : r) m.merge(s, 1, Integer::sum);\n    System.out.println(m);\n  }\n}",
+      "explanation": "Map.merge() elegantno broji pojavljivanja."
+    }
+  },
+  {
+    "id": "java-tesko-71",
+    "number": 71,
+    "title": "71. Polimorfizam i interfejsi (Oblik)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Definiši interfejs Oblik sa povrsina(), implementiraj Krug i Kvadrat i saberi površine.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  interface Oblik { double povrsina(); }\n  record Krug(double r) implements Oblik { public double povrsina(){ return Math.PI*r*r; } }\n  record Kvadrat(double a) implements Oblik { public double povrsina(){ return a*a; } }\n  public static void main(String[] args){\n    List<Oblik> list = List.of(new Krug(2), new Kvadrat(5));\n    double tot = list.stream().mapToDouble(Oblik::povrsina).sum();\n    System.out.printf(\"Ukupna površina: %.2f%n\", tot);\n  }\n}",
+      "explanation": "Interfejsi omogućavaju polimorfnu obradu kolekcija."
+    }
+  },
+  {
+    "id": "java-tesko-72",
+    "number": 72,
+    "title": "72. Generička klasa Kutija<T>",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Napravi generičku klasu Kutija<T> i testiraj je sa String i Integer.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Kutija<T> { private T v; Kutija(T v){ this.v=v; } T get(){ return v; } }\n  public static void main(String[] args){\n    System.out.println(new Kutija<>(\"Java\").get() + \" \" + new Kutija<>(22).get());\n  }\n}",
+      "explanation": "Generici obezbeđuju tipsku bezbednost pri kompajliranju."
+    }
+  },
+  {
+    "id": "java-tesko-73",
+    "number": 73,
+    "title": "73. Comparator sortiranje objekata",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Sortiraj listu studenata po proseku opadajuće, pa po imenu rastuće.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  record Student(String ime, double prosek){}\n  public static void main(String[] args){\n    var s = new ArrayList<>(List.of(new Student(\"Marko\",4.8), new Student(\"Ana\",4.8), new Student(\"Jovana\",5.0)));\n    s.sort(Comparator.comparingDouble(Student::prosek).reversed().thenComparing(Student::ime));\n    System.out.println(s);\n  }\n}",
+      "explanation": "Comparator.comparingDouble + thenComparing."
+    }
+  },
+  {
+    "id": "java-tesko-74",
+    "number": 74,
+    "title": "74. Binarna pretraga i rekurzija u Javi",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj rekurzivnu binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static int bs(int[] a, int l, int r, int t){\n    if(l>r) return -1; int m=(l+r)/2;\n    if(a[m]==t) return m; return a[m]<t ? bs(a,m+1,r,t) : bs(a,l,m-1,t);\n  }\n  public static void main(String[] args){ int[] a={2,5,9,14,22,31}; System.out.println(bs(a,0,a.length-1,14)); }\n}",
+      "explanation": "Rekurzivna verzija binarne pretrage."
+    }
+  },
+  {
+    "id": "java-tesko-75",
+    "number": 75,
+    "title": "75. Singleton dizajn patern",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj Singleton klasu Konfiguracija i proveri da dve reference pokazuju na isti objekat.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Konf {\n    private static final Konf INST = new Konf();\n    private Konf(){}\n    static Konf get(){ return INST; }\n  }\n  public static void main(String[] args){ System.out.println(Konf.get() == Konf.get()); }\n}",
+      "explanation": "Singleton garantuje jednu instancu klase."
+    }
+  },
+  {
+    "id": "java-tesko-76",
+    "number": 76,
+    "title": "76. Polimorfizam i interfejsi (Oblik) (OOP nivo 2)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Definiši interfejs Oblik sa povrsina(), implementiraj Krug i Kvadrat i saberi površine.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  interface Oblik { double povrsina(); }\n  record Krug(double r) implements Oblik { public double povrsina(){ return Math.PI*r*r; } }\n  record Kvadrat(double a) implements Oblik { public double povrsina(){ return a*a; } }\n  public static void main(String[] args){\n    List<Oblik> list = List.of(new Krug(2), new Kvadrat(5));\n    double tot = list.stream().mapToDouble(Oblik::povrsina).sum();\n    System.out.printf(\"Ukupna površina: %.2f%n\", tot);\n  }\n}",
+      "explanation": "Interfejsi omogućavaju polimorfnu obradu kolekcija."
+    }
+  },
+  {
+    "id": "java-tesko-77",
+    "number": 77,
+    "title": "77. Generička klasa Kutija<T> (OOP nivo 2)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Napravi generičku klasu Kutija<T> i testiraj je sa String i Integer.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Kutija<T> { private T v; Kutija(T v){ this.v=v; } T get(){ return v; } }\n  public static void main(String[] args){\n    System.out.println(new Kutija<>(\"Java\").get() + \" \" + new Kutija<>(22).get());\n  }\n}",
+      "explanation": "Generici obezbeđuju tipsku bezbednost pri kompajliranju."
+    }
+  },
+  {
+    "id": "java-tesko-78",
+    "number": 78,
+    "title": "78. Comparator sortiranje objekata (OOP nivo 2)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Sortiraj listu studenata po proseku opadajuće, pa po imenu rastuće.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  record Student(String ime, double prosek){}\n  public static void main(String[] args){\n    var s = new ArrayList<>(List.of(new Student(\"Marko\",4.8), new Student(\"Ana\",4.8), new Student(\"Jovana\",5.0)));\n    s.sort(Comparator.comparingDouble(Student::prosek).reversed().thenComparing(Student::ime));\n    System.out.println(s);\n  }\n}",
+      "explanation": "Comparator.comparingDouble + thenComparing."
+    }
+  },
+  {
+    "id": "java-tesko-79",
+    "number": 79,
+    "title": "79. Binarna pretraga i rekurzija u Javi (OOP nivo 2)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj rekurzivnu binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static int bs(int[] a, int l, int r, int t){\n    if(l>r) return -1; int m=(l+r)/2;\n    if(a[m]==t) return m; return a[m]<t ? bs(a,m+1,r,t) : bs(a,l,m-1,t);\n  }\n  public static void main(String[] args){ int[] a={2,5,9,14,22,31}; System.out.println(bs(a,0,a.length-1,14)); }\n}",
+      "explanation": "Rekurzivna verzija binarne pretrage."
+    }
+  },
+  {
+    "id": "java-tesko-80",
+    "number": 80,
+    "title": "80. Singleton dizajn patern (OOP nivo 2)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj Singleton klasu Konfiguracija i proveri da dve reference pokazuju na isti objekat.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Konf {\n    private static final Konf INST = new Konf();\n    private Konf(){}\n    static Konf get(){ return INST; }\n  }\n  public static void main(String[] args){ System.out.println(Konf.get() == Konf.get()); }\n}",
+      "explanation": "Singleton garantuje jednu instancu klase."
+    }
+  },
+  {
+    "id": "java-tesko-81",
+    "number": 81,
+    "title": "81. Polimorfizam i interfejsi (Oblik) (OOP nivo 3)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Definiši interfejs Oblik sa povrsina(), implementiraj Krug i Kvadrat i saberi površine.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  interface Oblik { double povrsina(); }\n  record Krug(double r) implements Oblik { public double povrsina(){ return Math.PI*r*r; } }\n  record Kvadrat(double a) implements Oblik { public double povrsina(){ return a*a; } }\n  public static void main(String[] args){\n    List<Oblik> list = List.of(new Krug(2), new Kvadrat(5));\n    double tot = list.stream().mapToDouble(Oblik::povrsina).sum();\n    System.out.printf(\"Ukupna površina: %.2f%n\", tot);\n  }\n}",
+      "explanation": "Interfejsi omogućavaju polimorfnu obradu kolekcija."
+    }
+  },
+  {
+    "id": "java-tesko-82",
+    "number": 82,
+    "title": "82. Generička klasa Kutija<T> (OOP nivo 3)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Napravi generičku klasu Kutija<T> i testiraj je sa String i Integer.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Kutija<T> { private T v; Kutija(T v){ this.v=v; } T get(){ return v; } }\n  public static void main(String[] args){\n    System.out.println(new Kutija<>(\"Java\").get() + \" \" + new Kutija<>(22).get());\n  }\n}",
+      "explanation": "Generici obezbeđuju tipsku bezbednost pri kompajliranju."
+    }
+  },
+  {
+    "id": "java-tesko-83",
+    "number": 83,
+    "title": "83. Comparator sortiranje objekata (OOP nivo 3)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Sortiraj listu studenata po proseku opadajuće, pa po imenu rastuće.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  record Student(String ime, double prosek){}\n  public static void main(String[] args){\n    var s = new ArrayList<>(List.of(new Student(\"Marko\",4.8), new Student(\"Ana\",4.8), new Student(\"Jovana\",5.0)));\n    s.sort(Comparator.comparingDouble(Student::prosek).reversed().thenComparing(Student::ime));\n    System.out.println(s);\n  }\n}",
+      "explanation": "Comparator.comparingDouble + thenComparing."
+    }
+  },
+  {
+    "id": "java-tesko-84",
+    "number": 84,
+    "title": "84. Binarna pretraga i rekurzija u Javi (OOP nivo 3)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj rekurzivnu binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static int bs(int[] a, int l, int r, int t){\n    if(l>r) return -1; int m=(l+r)/2;\n    if(a[m]==t) return m; return a[m]<t ? bs(a,m+1,r,t) : bs(a,l,m-1,t);\n  }\n  public static void main(String[] args){ int[] a={2,5,9,14,22,31}; System.out.println(bs(a,0,a.length-1,14)); }\n}",
+      "explanation": "Rekurzivna verzija binarne pretrage."
+    }
+  },
+  {
+    "id": "java-tesko-85",
+    "number": 85,
+    "title": "85. Singleton dizajn patern (OOP nivo 3)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj Singleton klasu Konfiguracija i proveri da dve reference pokazuju na isti objekat.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Konf {\n    private static final Konf INST = new Konf();\n    private Konf(){}\n    static Konf get(){ return INST; }\n  }\n  public static void main(String[] args){ System.out.println(Konf.get() == Konf.get()); }\n}",
+      "explanation": "Singleton garantuje jednu instancu klase."
+    }
+  },
+  {
+    "id": "java-tesko-86",
+    "number": 86,
+    "title": "86. Polimorfizam i interfejsi (Oblik) (OOP nivo 4)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Definiši interfejs Oblik sa povrsina(), implementiraj Krug i Kvadrat i saberi površine.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  interface Oblik { double povrsina(); }\n  record Krug(double r) implements Oblik { public double povrsina(){ return Math.PI*r*r; } }\n  record Kvadrat(double a) implements Oblik { public double povrsina(){ return a*a; } }\n  public static void main(String[] args){\n    List<Oblik> list = List.of(new Krug(2), new Kvadrat(5));\n    double tot = list.stream().mapToDouble(Oblik::povrsina).sum();\n    System.out.printf(\"Ukupna površina: %.2f%n\", tot);\n  }\n}",
+      "explanation": "Interfejsi omogućavaju polimorfnu obradu kolekcija."
+    }
+  },
+  {
+    "id": "java-tesko-87",
+    "number": 87,
+    "title": "87. Generička klasa Kutija<T> (OOP nivo 4)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Napravi generičku klasu Kutija<T> i testiraj je sa String i Integer.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Kutija<T> { private T v; Kutija(T v){ this.v=v; } T get(){ return v; } }\n  public static void main(String[] args){\n    System.out.println(new Kutija<>(\"Java\").get() + \" \" + new Kutija<>(22).get());\n  }\n}",
+      "explanation": "Generici obezbeđuju tipsku bezbednost pri kompajliranju."
+    }
+  },
+  {
+    "id": "java-tesko-88",
+    "number": 88,
+    "title": "88. Comparator sortiranje objekata (OOP nivo 4)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Sortiraj listu studenata po proseku opadajuće, pa po imenu rastuće.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  record Student(String ime, double prosek){}\n  public static void main(String[] args){\n    var s = new ArrayList<>(List.of(new Student(\"Marko\",4.8), new Student(\"Ana\",4.8), new Student(\"Jovana\",5.0)));\n    s.sort(Comparator.comparingDouble(Student::prosek).reversed().thenComparing(Student::ime));\n    System.out.println(s);\n  }\n}",
+      "explanation": "Comparator.comparingDouble + thenComparing."
+    }
+  },
+  {
+    "id": "java-tesko-89",
+    "number": 89,
+    "title": "89. Binarna pretraga i rekurzija u Javi (OOP nivo 4)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj rekurzivnu binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static int bs(int[] a, int l, int r, int t){\n    if(l>r) return -1; int m=(l+r)/2;\n    if(a[m]==t) return m; return a[m]<t ? bs(a,m+1,r,t) : bs(a,l,m-1,t);\n  }\n  public static void main(String[] args){ int[] a={2,5,9,14,22,31}; System.out.println(bs(a,0,a.length-1,14)); }\n}",
+      "explanation": "Rekurzivna verzija binarne pretrage."
+    }
+  },
+  {
+    "id": "java-tesko-90",
+    "number": 90,
+    "title": "90. Singleton dizajn patern (OOP nivo 4)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj Singleton klasu Konfiguracija i proveri da dve reference pokazuju na isti objekat.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Konf {\n    private static final Konf INST = new Konf();\n    private Konf(){}\n    static Konf get(){ return INST; }\n  }\n  public static void main(String[] args){ System.out.println(Konf.get() == Konf.get()); }\n}",
+      "explanation": "Singleton garantuje jednu instancu klase."
+    }
+  },
+  {
+    "id": "java-tesko-91",
+    "number": 91,
+    "title": "91. Polimorfizam i interfejsi (Oblik) (OOP nivo 5)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Definiši interfejs Oblik sa povrsina(), implementiraj Krug i Kvadrat i saberi površine.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  interface Oblik { double povrsina(); }\n  record Krug(double r) implements Oblik { public double povrsina(){ return Math.PI*r*r; } }\n  record Kvadrat(double a) implements Oblik { public double povrsina(){ return a*a; } }\n  public static void main(String[] args){\n    List<Oblik> list = List.of(new Krug(2), new Kvadrat(5));\n    double tot = list.stream().mapToDouble(Oblik::povrsina).sum();\n    System.out.printf(\"Ukupna površina: %.2f%n\", tot);\n  }\n}",
+      "explanation": "Interfejsi omogućavaju polimorfnu obradu kolekcija."
+    }
+  },
+  {
+    "id": "java-tesko-92",
+    "number": 92,
+    "title": "92. Generička klasa Kutija<T> (OOP nivo 5)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Napravi generičku klasu Kutija<T> i testiraj je sa String i Integer.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Kutija<T> { private T v; Kutija(T v){ this.v=v; } T get(){ return v; } }\n  public static void main(String[] args){\n    System.out.println(new Kutija<>(\"Java\").get() + \" \" + new Kutija<>(22).get());\n  }\n}",
+      "explanation": "Generici obezbeđuju tipsku bezbednost pri kompajliranju."
+    }
+  },
+  {
+    "id": "java-tesko-93",
+    "number": 93,
+    "title": "93. Comparator sortiranje objekata (OOP nivo 5)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Sortiraj listu studenata po proseku opadajuće, pa po imenu rastuće.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  record Student(String ime, double prosek){}\n  public static void main(String[] args){\n    var s = new ArrayList<>(List.of(new Student(\"Marko\",4.8), new Student(\"Ana\",4.8), new Student(\"Jovana\",5.0)));\n    s.sort(Comparator.comparingDouble(Student::prosek).reversed().thenComparing(Student::ime));\n    System.out.println(s);\n  }\n}",
+      "explanation": "Comparator.comparingDouble + thenComparing."
+    }
+  },
+  {
+    "id": "java-tesko-94",
+    "number": 94,
+    "title": "94. Binarna pretraga i rekurzija u Javi (OOP nivo 5)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj rekurzivnu binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static int bs(int[] a, int l, int r, int t){\n    if(l>r) return -1; int m=(l+r)/2;\n    if(a[m]==t) return m; return a[m]<t ? bs(a,m+1,r,t) : bs(a,l,m-1,t);\n  }\n  public static void main(String[] args){ int[] a={2,5,9,14,22,31}; System.out.println(bs(a,0,a.length-1,14)); }\n}",
+      "explanation": "Rekurzivna verzija binarne pretrage."
+    }
+  },
+  {
+    "id": "java-tesko-95",
+    "number": 95,
+    "title": "95. Singleton dizajn patern (OOP nivo 5)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj Singleton klasu Konfiguracija i proveri da dve reference pokazuju na isti objekat.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Konf {\n    private static final Konf INST = new Konf();\n    private Konf(){}\n    static Konf get(){ return INST; }\n  }\n  public static void main(String[] args){ System.out.println(Konf.get() == Konf.get()); }\n}",
+      "explanation": "Singleton garantuje jednu instancu klase."
+    }
+  },
+  {
+    "id": "java-tesko-96",
+    "number": 96,
+    "title": "96. Polimorfizam i interfejsi (Oblik) (OOP nivo 6)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Definiši interfejs Oblik sa povrsina(), implementiraj Krug i Kvadrat i saberi površine.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  interface Oblik { double povrsina(); }\n  record Krug(double r) implements Oblik { public double povrsina(){ return Math.PI*r*r; } }\n  record Kvadrat(double a) implements Oblik { public double povrsina(){ return a*a; } }\n  public static void main(String[] args){\n    List<Oblik> list = List.of(new Krug(2), new Kvadrat(5));\n    double tot = list.stream().mapToDouble(Oblik::povrsina).sum();\n    System.out.printf(\"Ukupna površina: %.2f%n\", tot);\n  }\n}",
+      "explanation": "Interfejsi omogućavaju polimorfnu obradu kolekcija."
+    }
+  },
+  {
+    "id": "java-tesko-97",
+    "number": 97,
+    "title": "97. Generička klasa Kutija<T> (OOP nivo 6)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Napravi generičku klasu Kutija<T> i testiraj je sa String i Integer.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Kutija<T> { private T v; Kutija(T v){ this.v=v; } T get(){ return v; } }\n  public static void main(String[] args){\n    System.out.println(new Kutija<>(\"Java\").get() + \" \" + new Kutija<>(22).get());\n  }\n}",
+      "explanation": "Generici obezbeđuju tipsku bezbednost pri kompajliranju."
+    }
+  },
+  {
+    "id": "java-tesko-98",
+    "number": 98,
+    "title": "98. Comparator sortiranje objekata (OOP nivo 6)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Sortiraj listu studenata po proseku opadajuće, pa po imenu rastuće.",
+    "initialCode": "import java.util.*;\npublic class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "import java.util.*;\npublic class Main {\n  record Student(String ime, double prosek){}\n  public static void main(String[] args){\n    var s = new ArrayList<>(List.of(new Student(\"Marko\",4.8), new Student(\"Ana\",4.8), new Student(\"Jovana\",5.0)));\n    s.sort(Comparator.comparingDouble(Student::prosek).reversed().thenComparing(Student::ime));\n    System.out.println(s);\n  }\n}",
+      "explanation": "Comparator.comparingDouble + thenComparing."
+    }
+  },
+  {
+    "id": "java-tesko-99",
+    "number": 99,
+    "title": "99. Binarna pretraga i rekurzija u Javi (OOP nivo 6)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj rekurzivnu binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static int bs(int[] a, int l, int r, int t){\n    if(l>r) return -1; int m=(l+r)/2;\n    if(a[m]==t) return m; return a[m]<t ? bs(a,m+1,r,t) : bs(a,l,m-1,t);\n  }\n  public static void main(String[] args){ int[] a={2,5,9,14,22,31}; System.out.println(bs(a,0,a.length-1,14)); }\n}",
+      "explanation": "Rekurzivna verzija binarne pretrage."
+    }
+  },
+  {
+    "id": "java-tesko-100",
+    "number": 100,
+    "title": "100. Singleton dizajn patern (OOP nivo 6)",
+    "category": "Java",
+    "difficulty": "Teško",
+    "mode": "java",
+    "description": "Implementiraj Singleton klasu Konfiguracija i proveri da dve reference pokazuju na isti objekat.",
+    "initialCode": "public class Main { public static void main(String[] args){} }",
+    "solution": {
+      "code": "public class Main {\n  static class Konf {\n    private static final Konf INST = new Konf();\n    private Konf(){}\n    static Konf get(){ return INST; }\n  }\n  public static void main(String[] args){ System.out.println(Konf.get() == Konf.get()); }\n}",
+      "explanation": "Singleton garantuje jednu instancu klase."
+    }
+  }
+]

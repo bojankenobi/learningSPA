@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "sql-upit-1",
+    "number": 1,
+    "title": "1. Odlični učenici po proseku",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži ime, odeljenje i prosek svih učenika čiji je prosek >= 4.5, sortirano opadajuće.",
+    "initialCode": "SELECT ime, odeljenje, prosek\nFROM ucenici\nWHERE prosek >= 4.5\nORDER BY prosek DESC;",
+    "solution": {
+      "code": "SELECT ime, odeljenje, prosek FROM ucenici WHERE prosek >= 4.5 ORDER BY prosek DESC;",
+      "explanation": "WHERE filtrira redove, a ORDER BY DESC ih ređa od najvećeg."
+    }
+  },
+  {
+    "id": "sql-lako-2",
+    "number": 2,
+    "title": "2. Svi učenici",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve kolone iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ucenici;",
+      "explanation": "* selektuje sve kolone."
+    }
+  },
+  {
+    "id": "sql-lako-3",
+    "number": 3,
+    "title": "3. Samo imena i odeljenja",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži samo kolone ime i odeljenje iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici;",
+      "explanation": "Projekcija bira samo potrebne kolone."
+    }
+  },
+  {
+    "id": "sql-lako-4",
+    "number": 4,
+    "title": "4. Sve ocene",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve zapise iz tabele ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene;",
+      "explanation": "Osnovni SELECT nad tabelom ocene."
+    }
+  },
+  {
+    "id": "sql-lako-5",
+    "number": 5,
+    "title": "5. Svi predmeti",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve predmete iz tabele predmeti.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM predmeti;",
+      "explanation": "Tabela predmeti sadrži fond časova i razred."
+    }
+  },
+  {
+    "id": "sql-lako-6",
+    "number": 6,
+    "title": "6. Učenici iz odeljenja III-2",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Izdvoj sve učenike koji idu u odeljenje 'III-2'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ucenici WHERE odeljenje = 'III-2';",
+      "explanation": "Tekstualne vrednosti pišu se pod jednostrukim navodnicima."
+    }
+  },
+  {
+    "id": "sql-lako-7",
+    "number": 7,
+    "title": "7. Učenici sa prosekom ispod 4.5",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži učenike kojima je prosek < 4.5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE prosek < 4.5;",
+      "explanation": "Operator poređenja <."
+    }
+  },
+  {
+    "id": "sql-lako-8",
+    "number": 8,
+    "title": "8. Sortiranje učenika po imenu (ASC)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Sortiraj učenike abecedno po imenu.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici ORDER BY ime ASC;",
+      "explanation": "ASC je rastući (abecedni) redosled."
+    }
+  },
+  {
+    "id": "sql-lako-9",
+    "number": 9,
+    "title": "9. Prva 3 najbolja učenika (LIMIT)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži 3 učenika sa najvišim prosekom.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici ORDER BY prosek DESC LIMIT 3;",
+      "explanation": "LIMIT ograničava broj vraćenih redova."
+    }
+  },
+  {
+    "id": "sql-lako-10",
+    "number": 10,
+    "title": "10. Ukupan broj učenika (COUNT)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Izbroj koliko ukupno učenika ima u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT COUNT(*) FROM ucenici;",
+      "explanation": "COUNT(*) broji sve redove."
+    }
+  },
+  {
+    "id": "sql-lako-11",
+    "number": 11,
+    "title": "11. Ocene jednake 5",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve zapise iz tabele ocene gde je ocena = 5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene WHERE ocena = 5;",
+      "explanation": "Filtriranje po numeričkoj koloni."
+    }
+  },
+  {
+    "id": "sql-lako-12",
+    "number": 12,
+    "title": "12. Pretraga imena na slovo A (LIKE)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Pronađi sve učenike čije ime počinje slovom 'A'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime FROM ucenici WHERE ime LIKE 'A%';",
+      "explanation": "% menja proizvoljan broj karaktera."
+    }
+  },
+  {
+    "id": "sql-lako-13",
+    "number": 13,
+    "title": "13. Jedinstvena odeljenja (DISTINCT)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži listu jedinstvenih odeljenja iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT DISTINCT odeljenje FROM ucenici;",
+      "explanation": "DISTINCT uklanja duplikate."
+    }
+  },
+  {
+    "id": "sql-lako-14",
+    "number": 14,
+    "title": "14. Svi učenici (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve kolone iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ucenici;",
+      "explanation": "* selektuje sve kolone."
+    }
+  },
+  {
+    "id": "sql-lako-15",
+    "number": 15,
+    "title": "15. Samo imena i odeljenja (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži samo kolone ime i odeljenje iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici;",
+      "explanation": "Projekcija bira samo potrebne kolone."
+    }
+  },
+  {
+    "id": "sql-lako-16",
+    "number": 16,
+    "title": "16. Sve ocene (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve zapise iz tabele ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene;",
+      "explanation": "Osnovni SELECT nad tabelom ocene."
+    }
+  },
+  {
+    "id": "sql-lako-17",
+    "number": 17,
+    "title": "17. Svi predmeti (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve predmete iz tabele predmeti.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM predmeti;",
+      "explanation": "Tabela predmeti sadrži fond časova i razred."
+    }
+  },
+  {
+    "id": "sql-lako-18",
+    "number": 18,
+    "title": "18. Učenici iz odeljenja III-2 (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Izdvoj sve učenike koji idu u odeljenje 'III-2'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ucenici WHERE odeljenje = 'III-2';",
+      "explanation": "Tekstualne vrednosti pišu se pod jednostrukim navodnicima."
+    }
+  },
+  {
+    "id": "sql-lako-19",
+    "number": 19,
+    "title": "19. Učenici sa prosekom ispod 4.5 (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži učenike kojima je prosek < 4.5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE prosek < 4.5;",
+      "explanation": "Operator poređenja <."
+    }
+  },
+  {
+    "id": "sql-lako-20",
+    "number": 20,
+    "title": "20. Sortiranje učenika po imenu (ASC) (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Sortiraj učenike abecedno po imenu.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici ORDER BY ime ASC;",
+      "explanation": "ASC je rastući (abecedni) redosled."
+    }
+  },
+  {
+    "id": "sql-lako-21",
+    "number": 21,
+    "title": "21. Prva 3 najbolja učenika (LIMIT) (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži 3 učenika sa najvišim prosekom.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici ORDER BY prosek DESC LIMIT 3;",
+      "explanation": "LIMIT ograničava broj vraćenih redova."
+    }
+  },
+  {
+    "id": "sql-lako-22",
+    "number": 22,
+    "title": "22. Ukupan broj učenika (COUNT) (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Izbroj koliko ukupno učenika ima u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT COUNT(*) FROM ucenici;",
+      "explanation": "COUNT(*) broji sve redove."
+    }
+  },
+  {
+    "id": "sql-lako-23",
+    "number": 23,
+    "title": "23. Ocene jednake 5 (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve zapise iz tabele ocene gde je ocena = 5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene WHERE ocena = 5;",
+      "explanation": "Filtriranje po numeričkoj koloni."
+    }
+  },
+  {
+    "id": "sql-lako-24",
+    "number": 24,
+    "title": "24. Pretraga imena na slovo A (LIKE) (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Pronađi sve učenike čije ime počinje slovom 'A'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime FROM ucenici WHERE ime LIKE 'A%';",
+      "explanation": "% menja proizvoljan broj karaktera."
+    }
+  },
+  {
+    "id": "sql-lako-25",
+    "number": 25,
+    "title": "25. Jedinstvena odeljenja (DISTINCT) (vežba 2)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži listu jedinstvenih odeljenja iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT DISTINCT odeljenje FROM ucenici;",
+      "explanation": "DISTINCT uklanja duplikate."
+    }
+  },
+  {
+    "id": "sql-lako-26",
+    "number": 26,
+    "title": "26. Svi učenici (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve kolone iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ucenici;",
+      "explanation": "* selektuje sve kolone."
+    }
+  },
+  {
+    "id": "sql-lako-27",
+    "number": 27,
+    "title": "27. Samo imena i odeljenja (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži samo kolone ime i odeljenje iz tabele ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici;",
+      "explanation": "Projekcija bira samo potrebne kolone."
+    }
+  },
+  {
+    "id": "sql-lako-28",
+    "number": 28,
+    "title": "28. Sve ocene (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve zapise iz tabele ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene;",
+      "explanation": "Osnovni SELECT nad tabelom ocene."
+    }
+  },
+  {
+    "id": "sql-lako-29",
+    "number": 29,
+    "title": "29. Svi predmeti (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve predmete iz tabele predmeti.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM predmeti;",
+      "explanation": "Tabela predmeti sadrži fond časova i razred."
+    }
+  },
+  {
+    "id": "sql-lako-30",
+    "number": 30,
+    "title": "30. Učenici iz odeljenja III-2 (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Izdvoj sve učenike koji idu u odeljenje 'III-2'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ucenici WHERE odeljenje = 'III-2';",
+      "explanation": "Tekstualne vrednosti pišu se pod jednostrukim navodnicima."
+    }
+  },
+  {
+    "id": "sql-lako-31",
+    "number": 31,
+    "title": "31. Učenici sa prosekom ispod 4.5 (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži učenike kojima je prosek < 4.5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE prosek < 4.5;",
+      "explanation": "Operator poređenja <."
+    }
+  },
+  {
+    "id": "sql-lako-32",
+    "number": 32,
+    "title": "32. Sortiranje učenika po imenu (ASC) (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Sortiraj učenike abecedno po imenu.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici ORDER BY ime ASC;",
+      "explanation": "ASC je rastući (abecedni) redosled."
+    }
+  },
+  {
+    "id": "sql-lako-33",
+    "number": 33,
+    "title": "33. Prva 3 najbolja učenika (LIMIT) (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži 3 učenika sa najvišim prosekom.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici ORDER BY prosek DESC LIMIT 3;",
+      "explanation": "LIMIT ograničava broj vraćenih redova."
+    }
+  },
+  {
+    "id": "sql-lako-34",
+    "number": 34,
+    "title": "34. Ukupan broj učenika (COUNT) (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Izbroj koliko ukupno učenika ima u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT COUNT(*) FROM ucenici;",
+      "explanation": "COUNT(*) broji sve redove."
+    }
+  },
+  {
+    "id": "sql-lako-35",
+    "number": 35,
+    "title": "35. Ocene jednake 5 (vežba 3)",
+    "category": "SQL",
+    "difficulty": "Lako",
+    "mode": "sql",
+    "description": "Prikaži sve zapise iz tabele ocene gde je ocena = 5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene WHERE ocena = 5;",
+      "explanation": "Filtriranje po numeričkoj koloni."
+    }
+  },
+  {
+    "id": "sql-sred-36",
+    "number": 36,
+    "title": "36. AND uslov: III-2 sa prosekom >= 4.5",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi učenike iz 'III-2' koji imaju prosek >= 4.5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.5;",
+      "explanation": "AND zahteva da oba uslova budu tačna."
+    }
+  },
+  {
+    "id": "sql-sred-37",
+    "number": 37,
+    "title": "37. OR uslov: III-1 ili III-3",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži učenike iz odeljenja 'III-1' ili 'III-3'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici WHERE odeljenje = 'III-1' OR odeljenje = 'III-3';",
+      "explanation": "OR prihvata red ako važi bar jedan uslov."
+    }
+  },
+  {
+    "id": "sql-sred-38",
+    "number": 38,
+    "title": "38. Prosečna ocena svih učenika (AVG)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj prosečan prosek svih učenika u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT AVG(prosek) FROM ucenici;",
+      "explanation": "AVG() je agregatna funkcija za aritmetičku sredinu."
+    }
+  },
+  {
+    "id": "sql-sred-39",
+    "number": 39,
+    "title": "39. Minimalni i maksimalni prosek",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi najmanji (MIN) i najveći (MAX) prosek u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT MIN(prosek), MAX(prosek) FROM ucenici;",
+      "explanation": "Agregatne funkcije MIN i MAX."
+    }
+  },
+  {
+    "id": "sql-sred-40",
+    "number": 40,
+    "title": "40. Broj učenika po odeljenju (GROUP BY)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izbroj koliko učenika ima u svakom odeljenju.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT odeljenje, COUNT(*) FROM ucenici GROUP BY odeljenje;",
+      "explanation": "GROUP BY grupiše redove po koloni odeljenje."
+    }
+  },
+  {
+    "id": "sql-sred-41",
+    "number": 41,
+    "title": "41. Prosečan prosek po odeljenju",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj AVG(prosek) za svako odeljenje.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT odeljenje, AVG(prosek) FROM ucenici GROUP BY odeljenje;",
+      "explanation": "Kombinacija GROUP BY i AVG."
+    }
+  },
+  {
+    "id": "sql-sred-42",
+    "number": 42,
+    "title": "42. Pretraga prezimena na 'ić' (LIKE)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi učenike čije ime/prezime završava na 'ić'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime FROM ucenici WHERE ime LIKE '%ić';",
+      "explanation": "% na početku traži sufiks."
+    }
+  },
+  {
+    "id": "sql-sred-43",
+    "number": 43,
+    "title": "43. Ocene iz predmeta Java OOP",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži sve ocene iz predmeta 'Java OOP' sortirane opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene WHERE predmet = 'Java OOP' ORDER BY ocena DESC;",
+      "explanation": "Filtriranje + sortiranje."
+    }
+  },
+  {
+    "id": "sql-sred-44",
+    "number": 44,
+    "title": "44. Predmeti za IV razred",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži sve predmete iz tabele predmeti gde je razred = 4.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, casova FROM predmeti WHERE razred = 4;",
+      "explanation": "Filtriranje tabele predmeti."
+    }
+  },
+  {
+    "id": "sql-sred-45",
+    "number": 45,
+    "title": "45. Zbir godišnjeg fonda časova (SUM)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj ukupan fond časova svih predmeta u tabeli predmeti.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT SUM(casova) FROM predmeti;",
+      "explanation": "SUM() sabira sve vrednosti kolone."
+    }
+  },
+  {
+    "id": "sql-sred-46",
+    "number": 46,
+    "title": "46. AND uslov: III-2 sa prosekom >= 4.5 (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi učenike iz 'III-2' koji imaju prosek >= 4.5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.5;",
+      "explanation": "AND zahteva da oba uslova budu tačna."
+    }
+  },
+  {
+    "id": "sql-sred-47",
+    "number": 47,
+    "title": "47. OR uslov: III-1 ili III-3 (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži učenike iz odeljenja 'III-1' ili 'III-3'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici WHERE odeljenje = 'III-1' OR odeljenje = 'III-3';",
+      "explanation": "OR prihvata red ako važi bar jedan uslov."
+    }
+  },
+  {
+    "id": "sql-sred-48",
+    "number": 48,
+    "title": "48. Prosečna ocena svih učenika (AVG) (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj prosečan prosek svih učenika u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT AVG(prosek) FROM ucenici;",
+      "explanation": "AVG() je agregatna funkcija za aritmetičku sredinu."
+    }
+  },
+  {
+    "id": "sql-sred-49",
+    "number": 49,
+    "title": "49. Minimalni i maksimalni prosek (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi najmanji (MIN) i najveći (MAX) prosek u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT MIN(prosek), MAX(prosek) FROM ucenici;",
+      "explanation": "Agregatne funkcije MIN i MAX."
+    }
+  },
+  {
+    "id": "sql-sred-50",
+    "number": 50,
+    "title": "50. Broj učenika po odeljenju (GROUP BY) (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izbroj koliko učenika ima u svakom odeljenju.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT odeljenje, COUNT(*) FROM ucenici GROUP BY odeljenje;",
+      "explanation": "GROUP BY grupiše redove po koloni odeljenje."
+    }
+  },
+  {
+    "id": "sql-sred-51",
+    "number": 51,
+    "title": "51. Prosečan prosek po odeljenju (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj AVG(prosek) za svako odeljenje.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT odeljenje, AVG(prosek) FROM ucenici GROUP BY odeljenje;",
+      "explanation": "Kombinacija GROUP BY i AVG."
+    }
+  },
+  {
+    "id": "sql-sred-52",
+    "number": 52,
+    "title": "52. Pretraga prezimena na 'ić' (LIKE) (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi učenike čije ime/prezime završava na 'ić'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime FROM ucenici WHERE ime LIKE '%ić';",
+      "explanation": "% na početku traži sufiks."
+    }
+  },
+  {
+    "id": "sql-sred-53",
+    "number": 53,
+    "title": "53. Ocene iz predmeta Java OOP (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži sve ocene iz predmeta 'Java OOP' sortirane opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene WHERE predmet = 'Java OOP' ORDER BY ocena DESC;",
+      "explanation": "Filtriranje + sortiranje."
+    }
+  },
+  {
+    "id": "sql-sred-54",
+    "number": 54,
+    "title": "54. Predmeti za IV razred (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži sve predmete iz tabele predmeti gde je razred = 4.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, casova FROM predmeti WHERE razred = 4;",
+      "explanation": "Filtriranje tabele predmeti."
+    }
+  },
+  {
+    "id": "sql-sred-55",
+    "number": 55,
+    "title": "55. Zbir godišnjeg fonda časova (SUM) (upit 2)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj ukupan fond časova svih predmeta u tabeli predmeti.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT SUM(casova) FROM predmeti;",
+      "explanation": "SUM() sabira sve vrednosti kolone."
+    }
+  },
+  {
+    "id": "sql-sred-56",
+    "number": 56,
+    "title": "56. AND uslov: III-2 sa prosekom >= 4.5 (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi učenike iz 'III-2' koji imaju prosek >= 4.5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.5;",
+      "explanation": "AND zahteva da oba uslova budu tačna."
+    }
+  },
+  {
+    "id": "sql-sred-57",
+    "number": 57,
+    "title": "57. OR uslov: III-1 ili III-3 (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži učenike iz odeljenja 'III-1' ili 'III-3'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici WHERE odeljenje = 'III-1' OR odeljenje = 'III-3';",
+      "explanation": "OR prihvata red ako važi bar jedan uslov."
+    }
+  },
+  {
+    "id": "sql-sred-58",
+    "number": 58,
+    "title": "58. Prosečna ocena svih učenika (AVG) (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj prosečan prosek svih učenika u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT AVG(prosek) FROM ucenici;",
+      "explanation": "AVG() je agregatna funkcija za aritmetičku sredinu."
+    }
+  },
+  {
+    "id": "sql-sred-59",
+    "number": 59,
+    "title": "59. Minimalni i maksimalni prosek (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi najmanji (MIN) i najveći (MAX) prosek u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT MIN(prosek), MAX(prosek) FROM ucenici;",
+      "explanation": "Agregatne funkcije MIN i MAX."
+    }
+  },
+  {
+    "id": "sql-sred-60",
+    "number": 60,
+    "title": "60. Broj učenika po odeljenju (GROUP BY) (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izbroj koliko učenika ima u svakom odeljenju.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT odeljenje, COUNT(*) FROM ucenici GROUP BY odeljenje;",
+      "explanation": "GROUP BY grupiše redove po koloni odeljenje."
+    }
+  },
+  {
+    "id": "sql-sred-61",
+    "number": 61,
+    "title": "61. Prosečan prosek po odeljenju (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj AVG(prosek) za svako odeljenje.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT odeljenje, AVG(prosek) FROM ucenici GROUP BY odeljenje;",
+      "explanation": "Kombinacija GROUP BY i AVG."
+    }
+  },
+  {
+    "id": "sql-sred-62",
+    "number": 62,
+    "title": "62. Pretraga prezimena na 'ić' (LIKE) (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi učenike čije ime/prezime završava na 'ić'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime FROM ucenici WHERE ime LIKE '%ić';",
+      "explanation": "% na početku traži sufiks."
+    }
+  },
+  {
+    "id": "sql-sred-63",
+    "number": 63,
+    "title": "63. Ocene iz predmeta Java OOP (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži sve ocene iz predmeta 'Java OOP' sortirane opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT * FROM ocene WHERE predmet = 'Java OOP' ORDER BY ocena DESC;",
+      "explanation": "Filtriranje + sortiranje."
+    }
+  },
+  {
+    "id": "sql-sred-64",
+    "number": 64,
+    "title": "64. Predmeti za IV razred (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži sve predmete iz tabele predmeti gde je razred = 4.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, casova FROM predmeti WHERE razred = 4;",
+      "explanation": "Filtriranje tabele predmeti."
+    }
+  },
+  {
+    "id": "sql-sred-65",
+    "number": 65,
+    "title": "65. Zbir godišnjeg fonda časova (SUM) (upit 3)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj ukupan fond časova svih predmeta u tabeli predmeti.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT SUM(casova) FROM predmeti;",
+      "explanation": "SUM() sabira sve vrednosti kolone."
+    }
+  },
+  {
+    "id": "sql-sred-66",
+    "number": 66,
+    "title": "66. AND uslov: III-2 sa prosekom >= 4.5 (upit 4)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi učenike iz 'III-2' koji imaju prosek >= 4.5.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.5;",
+      "explanation": "AND zahteva da oba uslova budu tačna."
+    }
+  },
+  {
+    "id": "sql-sred-67",
+    "number": 67,
+    "title": "67. OR uslov: III-1 ili III-3 (upit 4)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Prikaži učenike iz odeljenja 'III-1' ili 'III-3'.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, odeljenje FROM ucenici WHERE odeljenje = 'III-1' OR odeljenje = 'III-3';",
+      "explanation": "OR prihvata red ako važi bar jedan uslov."
+    }
+  },
+  {
+    "id": "sql-sred-68",
+    "number": 68,
+    "title": "68. Prosečna ocena svih učenika (AVG) (upit 4)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izračunaj prosečan prosek svih učenika u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT AVG(prosek) FROM ucenici;",
+      "explanation": "AVG() je agregatna funkcija za aritmetičku sredinu."
+    }
+  },
+  {
+    "id": "sql-sred-69",
+    "number": 69,
+    "title": "69. Minimalni i maksimalni prosek (upit 4)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Pronađi najmanji (MIN) i najveći (MAX) prosek u tabeli ucenici.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT MIN(prosek), MAX(prosek) FROM ucenici;",
+      "explanation": "Agregatne funkcije MIN i MAX."
+    }
+  },
+  {
+    "id": "sql-sred-70",
+    "number": 70,
+    "title": "70. Broj učenika po odeljenju (GROUP BY) (upit 4)",
+    "category": "SQL",
+    "difficulty": "Srednje",
+    "mode": "sql",
+    "description": "Izbroj koliko učenika ima u svakom odeljenju.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT odeljenje, COUNT(*) FROM ucenici GROUP BY odeljenje;",
+      "explanation": "GROUP BY grupiše redove po koloni odeljenje."
+    }
+  },
+  {
+    "id": "sql-tesko-71",
+    "number": 71,
+    "title": "71. INNER JOIN: Učenici i njihove ocene",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji tabele ucenici i ocene po ucenici.id = ocene.ucenik_id i prikaži ime, predmet, ocena.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id;",
+      "explanation": "INNER JOIN povezuje zapise preko stranog ključa ucenik_id."
+    }
+  },
+  {
+    "id": "sql-tesko-72",
+    "number": 72,
+    "title": "72. JOIN sa filtriranjem (samo petice)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži ime učenika i predmet za sve dobijene petice (ocena = 5).",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id WHERE ocena = 5;",
+      "explanation": "Kombinacija INNER JOIN i WHERE uslova."
+    }
+  },
+  {
+    "id": "sql-tesko-73",
+    "number": 73,
+    "title": "73. JOIN sa sortiranjem po proseku",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji ucenici i ocene i sortiraj rezultat opadajuće po proseku.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ucenici.prosek, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id ORDER BY prosek DESC;",
+      "explanation": "Spajanje tabela i rangiranje."
+    }
+  },
+  {
+    "id": "sql-tesko-74",
+    "number": 74,
+    "title": "74. GROUP BY po predmetu (prosečna ocena)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Izračunaj prosečnu ocenu i broj ocena za svaki predmet u tabeli ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT predmet, COUNT(*), AVG(ocena) FROM ocene GROUP BY predmet;",
+      "explanation": "Analitički izveštaj po predmetima."
+    }
+  },
+  {
+    "id": "sql-tesko-75",
+    "number": 75,
+    "title": "75. Top 2 predmeta sa najvećim fondom časova",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži 2 predmeta sa najviše časova sortirano opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, razred, casova FROM predmeti ORDER BY casova DESC LIMIT 2;",
+      "explanation": "ORDER BY DESC + LIMIT daje Top-N analizu."
+    }
+  },
+  {
+    "id": "sql-tesko-76",
+    "number": 76,
+    "title": "76. Složeni filter (AND + ORDER BY + LIMIT)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Pronađi najboljeg učenika iz III-2 sa prosekom >= 4.0.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.0 ORDER BY prosek DESC LIMIT 1;",
+      "explanation": "Kompletan analitički upit."
+    }
+  },
+  {
+    "id": "sql-tesko-77",
+    "number": 77,
+    "title": "77. INNER JOIN: Učenici i njihove ocene (analiza 2)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji tabele ucenici i ocene po ucenici.id = ocene.ucenik_id i prikaži ime, predmet, ocena.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id;",
+      "explanation": "INNER JOIN povezuje zapise preko stranog ključa ucenik_id."
+    }
+  },
+  {
+    "id": "sql-tesko-78",
+    "number": 78,
+    "title": "78. JOIN sa filtriranjem (samo petice) (analiza 2)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži ime učenika i predmet za sve dobijene petice (ocena = 5).",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id WHERE ocena = 5;",
+      "explanation": "Kombinacija INNER JOIN i WHERE uslova."
+    }
+  },
+  {
+    "id": "sql-tesko-79",
+    "number": 79,
+    "title": "79. JOIN sa sortiranjem po proseku (analiza 2)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji ucenici i ocene i sortiraj rezultat opadajuće po proseku.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ucenici.prosek, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id ORDER BY prosek DESC;",
+      "explanation": "Spajanje tabela i rangiranje."
+    }
+  },
+  {
+    "id": "sql-tesko-80",
+    "number": 80,
+    "title": "80. GROUP BY po predmetu (prosečna ocena) (analiza 2)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Izračunaj prosečnu ocenu i broj ocena za svaki predmet u tabeli ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT predmet, COUNT(*), AVG(ocena) FROM ocene GROUP BY predmet;",
+      "explanation": "Analitički izveštaj po predmetima."
+    }
+  },
+  {
+    "id": "sql-tesko-81",
+    "number": 81,
+    "title": "81. Top 2 predmeta sa najvećim fondom časova (analiza 2)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži 2 predmeta sa najviše časova sortirano opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, razred, casova FROM predmeti ORDER BY casova DESC LIMIT 2;",
+      "explanation": "ORDER BY DESC + LIMIT daje Top-N analizu."
+    }
+  },
+  {
+    "id": "sql-tesko-82",
+    "number": 82,
+    "title": "82. Složeni filter (AND + ORDER BY + LIMIT) (analiza 2)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Pronađi najboljeg učenika iz III-2 sa prosekom >= 4.0.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.0 ORDER BY prosek DESC LIMIT 1;",
+      "explanation": "Kompletan analitički upit."
+    }
+  },
+  {
+    "id": "sql-tesko-83",
+    "number": 83,
+    "title": "83. INNER JOIN: Učenici i njihove ocene (analiza 3)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji tabele ucenici i ocene po ucenici.id = ocene.ucenik_id i prikaži ime, predmet, ocena.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id;",
+      "explanation": "INNER JOIN povezuje zapise preko stranog ključa ucenik_id."
+    }
+  },
+  {
+    "id": "sql-tesko-84",
+    "number": 84,
+    "title": "84. JOIN sa filtriranjem (samo petice) (analiza 3)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži ime učenika i predmet za sve dobijene petice (ocena = 5).",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id WHERE ocena = 5;",
+      "explanation": "Kombinacija INNER JOIN i WHERE uslova."
+    }
+  },
+  {
+    "id": "sql-tesko-85",
+    "number": 85,
+    "title": "85. JOIN sa sortiranjem po proseku (analiza 3)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji ucenici i ocene i sortiraj rezultat opadajuće po proseku.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ucenici.prosek, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id ORDER BY prosek DESC;",
+      "explanation": "Spajanje tabela i rangiranje."
+    }
+  },
+  {
+    "id": "sql-tesko-86",
+    "number": 86,
+    "title": "86. GROUP BY po predmetu (prosečna ocena) (analiza 3)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Izračunaj prosečnu ocenu i broj ocena za svaki predmet u tabeli ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT predmet, COUNT(*), AVG(ocena) FROM ocene GROUP BY predmet;",
+      "explanation": "Analitički izveštaj po predmetima."
+    }
+  },
+  {
+    "id": "sql-tesko-87",
+    "number": 87,
+    "title": "87. Top 2 predmeta sa najvećim fondom časova (analiza 3)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži 2 predmeta sa najviše časova sortirano opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, razred, casova FROM predmeti ORDER BY casova DESC LIMIT 2;",
+      "explanation": "ORDER BY DESC + LIMIT daje Top-N analizu."
+    }
+  },
+  {
+    "id": "sql-tesko-88",
+    "number": 88,
+    "title": "88. Složeni filter (AND + ORDER BY + LIMIT) (analiza 3)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Pronađi najboljeg učenika iz III-2 sa prosekom >= 4.0.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.0 ORDER BY prosek DESC LIMIT 1;",
+      "explanation": "Kompletan analitički upit."
+    }
+  },
+  {
+    "id": "sql-tesko-89",
+    "number": 89,
+    "title": "89. INNER JOIN: Učenici i njihove ocene (analiza 4)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji tabele ucenici i ocene po ucenici.id = ocene.ucenik_id i prikaži ime, predmet, ocena.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id;",
+      "explanation": "INNER JOIN povezuje zapise preko stranog ključa ucenik_id."
+    }
+  },
+  {
+    "id": "sql-tesko-90",
+    "number": 90,
+    "title": "90. JOIN sa filtriranjem (samo petice) (analiza 4)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži ime učenika i predmet za sve dobijene petice (ocena = 5).",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id WHERE ocena = 5;",
+      "explanation": "Kombinacija INNER JOIN i WHERE uslova."
+    }
+  },
+  {
+    "id": "sql-tesko-91",
+    "number": 91,
+    "title": "91. JOIN sa sortiranjem po proseku (analiza 4)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji ucenici i ocene i sortiraj rezultat opadajuće po proseku.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ucenici.prosek, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id ORDER BY prosek DESC;",
+      "explanation": "Spajanje tabela i rangiranje."
+    }
+  },
+  {
+    "id": "sql-tesko-92",
+    "number": 92,
+    "title": "92. GROUP BY po predmetu (prosečna ocena) (analiza 4)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Izračunaj prosečnu ocenu i broj ocena za svaki predmet u tabeli ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT predmet, COUNT(*), AVG(ocena) FROM ocene GROUP BY predmet;",
+      "explanation": "Analitički izveštaj po predmetima."
+    }
+  },
+  {
+    "id": "sql-tesko-93",
+    "number": 93,
+    "title": "93. Top 2 predmeta sa najvećim fondom časova (analiza 4)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži 2 predmeta sa najviše časova sortirano opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, razred, casova FROM predmeti ORDER BY casova DESC LIMIT 2;",
+      "explanation": "ORDER BY DESC + LIMIT daje Top-N analizu."
+    }
+  },
+  {
+    "id": "sql-tesko-94",
+    "number": 94,
+    "title": "94. Složeni filter (AND + ORDER BY + LIMIT) (analiza 4)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Pronađi najboljeg učenika iz III-2 sa prosekom >= 4.0.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.0 ORDER BY prosek DESC LIMIT 1;",
+      "explanation": "Kompletan analitički upit."
+    }
+  },
+  {
+    "id": "sql-tesko-95",
+    "number": 95,
+    "title": "95. INNER JOIN: Učenici i njihove ocene (analiza 5)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji tabele ucenici i ocene po ucenici.id = ocene.ucenik_id i prikaži ime, predmet, ocena.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id;",
+      "explanation": "INNER JOIN povezuje zapise preko stranog ključa ucenik_id."
+    }
+  },
+  {
+    "id": "sql-tesko-96",
+    "number": 96,
+    "title": "96. JOIN sa filtriranjem (samo petice) (analiza 5)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži ime učenika i predmet za sve dobijene petice (ocena = 5).",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id WHERE ocena = 5;",
+      "explanation": "Kombinacija INNER JOIN i WHERE uslova."
+    }
+  },
+  {
+    "id": "sql-tesko-97",
+    "number": 97,
+    "title": "97. JOIN sa sortiranjem po proseku (analiza 5)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Spoji ucenici i ocene i sortiraj rezultat opadajuće po proseku.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ucenici.ime, ucenici.prosek, ocene.predmet, ocene.ocena FROM ucenici INNER JOIN ocene ON ucenici.id = ocene.ucenik_id ORDER BY prosek DESC;",
+      "explanation": "Spajanje tabela i rangiranje."
+    }
+  },
+  {
+    "id": "sql-tesko-98",
+    "number": 98,
+    "title": "98. GROUP BY po predmetu (prosečna ocena) (analiza 5)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Izračunaj prosečnu ocenu i broj ocena za svaki predmet u tabeli ocene.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT predmet, COUNT(*), AVG(ocena) FROM ocene GROUP BY predmet;",
+      "explanation": "Analitički izveštaj po predmetima."
+    }
+  },
+  {
+    "id": "sql-tesko-99",
+    "number": 99,
+    "title": "99. Top 2 predmeta sa najvećim fondom časova (analiza 5)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Prikaži 2 predmeta sa najviše časova sortirano opadajuće.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT naziv, razred, casova FROM predmeti ORDER BY casova DESC LIMIT 2;",
+      "explanation": "ORDER BY DESC + LIMIT daje Top-N analizu."
+    }
+  },
+  {
+    "id": "sql-tesko-100",
+    "number": 100,
+    "title": "100. Složeni filter (AND + ORDER BY + LIMIT) (analiza 5)",
+    "category": "SQL",
+    "difficulty": "Teško",
+    "mode": "sql",
+    "description": "Pronađi najboljeg učenika iz III-2 sa prosekom >= 4.0.",
+    "initialCode": "-- napiši SQL upit\n",
+    "solution": {
+      "code": "SELECT ime, prosek FROM ucenici WHERE odeljenje = 'III-2' AND prosek >= 4.0 ORDER BY prosek DESC LIMIT 1;",
+      "explanation": "Kompletan analitički upit."
+    }
+  }
+]

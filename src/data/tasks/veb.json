@@ -1,0 +1,1733 @@
+[
+  {
+    "id": "html-osnove-1",
+    "number": 1,
+    "title": "1. Kreiranje osnovne vizitkarte",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Dodaj h1 sa imenom, p sa profesijom i link ka portfoliju.",
+    "initialHtml": "<div class=\"vizitkarta\">\n  \n</div>",
+    "initialCss": ".vizitkarta { border: 1px solid #ccc; padding: 20px; border-radius: 8px; font-family: sans-serif; }",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"vizitkarta\">\n  <h1>Ana Petrović</h1>\n  <p>Učenik IV razreda</p>\n  <a href=\"https://google.com\">Moj portfolio</a>\n</div>",
+      "explanation": "Osnovni HTML elementi h1, p i a."
+    }
+  },
+  {
+    "id": "web-osnove-1",
+    "number": 2,
+    "title": "2. Magično dugme (HTML + JS)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Promeni innerText naslova sa id='naslov' u 'Magija radi!' na klik.",
+    "initialHtml": "<h1 id=\"naslov\">Stari tekst</h1>\n<button onclick=\"promeniTekst()\">Klikni me</button>",
+    "initialCss": "",
+    "initialJs": "function promeniTekst() {\n  \n}",
+    "solution": {
+      "js": "function promeniTekst() {\n  document.getElementById(\"naslov\").innerText = \"Magija radi!\";\n}",
+      "explanation": "DOM selekcija preko getElementById."
+    }
+  },
+  {
+    "id": "js-dom-1",
+    "number": 3,
+    "title": "3. Otvaranje radnje (addEventListener)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Na klik dugmeta promeni tekst naslova u 'Otvoreno!'.",
+    "initialHtml": "<h2 id=\"poruka\">Zatvoreno</h2>\n<button id=\"otvori\">Otvori</button>",
+    "initialCss": "",
+    "initialJs": "let n = document.getElementById(\"poruka\");\nlet d = document.getElementById(\"otvori\");\n",
+    "solution": {
+      "js": "let n = document.getElementById(\"poruka\");\nlet d = document.getElementById(\"otvori\");\nd.addEventListener(\"click\", () => { n.textContent = \"Otvoreno!\"; });",
+      "explanation": "addEventListener je preporučen način za događaje."
+    }
+  },
+  {
+    "id": "web-lako-4",
+    "number": 4,
+    "title": "4. Uređena lista koraka",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi <ol> listu sa 3 koraka za učenje HTML-a.",
+    "initialHtml": "<ol>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ol>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<ol>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ol>",
+      "css": "ol { font-family: sans-serif; color: #334155; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Uređena lista koraka."
+    }
+  },
+  {
+    "id": "web-lako-5",
+    "number": 5,
+    "title": "5. Neuređena lista hobija",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi <ul> listu sa 4 hobija.",
+    "initialHtml": "<ul>\n  <li>Programiranje</li>\n  <li>Šah</li>\n  <li>Košarka</li>\n  <li>Muzika</li>\n</ul>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<ul>\n  <li>Programiranje</li>\n  <li>Šah</li>\n  <li>Košarka</li>\n  <li>Muzika</li>\n</ul>",
+      "css": "ul { list-style: square; color: #4f46e5; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Neuređena lista hobija."
+    }
+  },
+  {
+    "id": "web-lako-6",
+    "number": 6,
+    "title": "6. Jednostavna HTML tabela",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi tabelu 2x2 sa kolonama Predmet i Ocena.",
+    "initialHtml": "<table>\n  <tr><th>Predmet</th><th>Ocena</th></tr>\n  <tr><td>Veb</td><td>5</td></tr>\n  <tr><td>Baze</td><td>5</td></tr>\n</table>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<table>\n  <tr><th>Predmet</th><th>Ocena</th></tr>\n  <tr><td>Veb</td><td>5</td></tr>\n  <tr><td>Baze</td><td>5</td></tr>\n</table>",
+      "css": "table, th, td { border: 1px solid #cbd5e1; border-collapse: collapse; padding: 8px; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Jednostavna HTML tabela."
+    }
+  },
+  {
+    "id": "web-lako-7",
+    "number": 7,
+    "title": "7. Stilizovanje naslova i podnaslova",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Oboji h1 u indigo (#4f46e5) i centriraj ga.",
+    "initialHtml": "<h1>Dobrodošli</h1>\n<p>Osma beogradska gimnazija</p>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<h1>Dobrodošli</h1>\n<p>Osma beogradska gimnazija</p>",
+      "css": "h1 { color: #4f46e5; text-align: center; font-family: sans-serif; }\np { text-align: center; color: #64748b; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Stilizovanje naslova i podnaslova."
+    }
+  },
+  {
+    "id": "web-lako-8",
+    "number": 8,
+    "title": "8. Kontakt forma (input + button)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi formu sa poljima Ime, Email i dugmetom Pošalji.",
+    "initialHtml": "<form>\n  <input placeholder=\"Ime\" required />\n  <input type=\"email\" placeholder=\"Email\" required />\n  <button type=\"submit\">Pošalji</button>\n</form>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<form>\n  <input placeholder=\"Ime\" required />\n  <input type=\"email\" placeholder=\"Email\" required />\n  <button type=\"submit\">Pošalji</button>\n</form>",
+      "css": "form { display: flex; flex-direction: column; gap: 8px; max-width: 260px; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Kontakt forma (input + button)."
+    }
+  },
+  {
+    "id": "web-lako-9",
+    "number": 9,
+    "title": "9. Kartica sa senkom (box-shadow)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi belu karticu sa zaobljenim ivicama i blagom senkom.",
+    "initialHtml": "<div class=\"card\"><h3>Obaveštenje</h3><p>Test iz Veb-a u petak.</p></div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"card\"><h3>Obaveštenje</h3><p>Test iz Veb-a u petak.</p></div>",
+      "css": ".card { padding: 16px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Kartica sa senkom (box-shadow)."
+    }
+  },
+  {
+    "id": "web-lako-10",
+    "number": 10,
+    "title": "10. Badge / Oznaka statusa",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi zaobljeni zeleni bedž 'Aktivno'.",
+    "initialHtml": "<span class=\"badge\">Aktivno</span>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<span class=\"badge\">Aktivno</span>",
+      "css": ".badge { background: #dcfce7; color: #166534; padding: 4px 12px; border-radius: 999px; font-weight: bold; font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Badge / Oznaka statusa."
+    }
+  },
+  {
+    "id": "web-lako-11",
+    "number": 11,
+    "title": "11. Citat blok (blockquote)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Stilizuj blockquote sa levom plavom linijom.",
+    "initialHtml": "<blockquote>Kod se čita češće nego što se piše.</blockquote>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<blockquote>Kod se čita češće nego što se piše.</blockquote>",
+      "css": "blockquote { border-left: 4px solid #4f46e5; padding-left: 12px; font-style: italic; color: #334155; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Citat blok (blockquote)."
+    }
+  },
+  {
+    "id": "web-lako-12",
+    "number": 12,
+    "title": "12. Semantički header i footer",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi osnovnu semantičku strukturu sa header, main i footer.",
+    "initialHtml": "<header>Moj Sajt</header><main>Glavni sadržaj</main><footer>© 2026</footer>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<header>Moj Sajt</header><main>Glavni sadržaj</main><footer>© 2026</footer>",
+      "css": "header, footer { background: #1e293b; color: white; padding: 12px; } main { padding: 20px; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Semantički header i footer."
+    }
+  },
+  {
+    "id": "web-lako-13",
+    "number": 13,
+    "title": "13. Hover efekat na linku",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Promeni boju linka kada miš pređe preko njega (:hover).",
+    "initialHtml": "<a class=\"link\" href=\"#\">Pređi mišem</a>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<a class=\"link\" href=\"#\">Pređi mišem</a>",
+      "css": ".link { color: #4f46e5; text-decoration: none; font-weight: bold; } .link:hover { color: #e11d48; text-decoration: underline; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Hover efekat na linku."
+    }
+  },
+  {
+    "id": "web-lako-14",
+    "number": 14,
+    "title": "14. Kružni avatar sa inicijalima",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi krug 64x64px sa inicijalima 'IP' u sredini.",
+    "initialHtml": "<div class=\"avatar\">IP</div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"avatar\">IP</div>",
+      "css": ".avatar { width: 64px; height: 64px; border-radius: 50%; background: #4f46e5; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Kružni avatar sa inicijalima."
+    }
+  },
+  {
+    "id": "web-lako-15",
+    "number": 15,
+    "title": "15. Progress bar (traka napretka)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi vizuelnu traku napretka popunjenu 70%.",
+    "initialHtml": "<div class=\"bar\"><div class=\"fill\"></div></div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"bar\"><div class=\"fill\"></div></div>",
+      "css": ".bar { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; } .fill { width: 70%; height: 100%; background: #10b981; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Progress bar (traka napretka)."
+    }
+  },
+  {
+    "id": "web-lako-16",
+    "number": 16,
+    "title": "16. Dva stupca pomoću Flexbox-a",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Poređaj dva boksa jedan pored drugog uz razmak 12px.",
+    "initialHtml": "<div class=\"row\"><div class=\"box\">Levo</div><div class=\"box\">Desno</div></div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"row\"><div class=\"box\">Levo</div><div class=\"box\">Desno</div></div>",
+      "css": ".row { display: flex; gap: 12px; } .box { flex: 1; padding: 16px; background: #e0e7ff; border-radius: 8px; text-align: center; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Dva stupca pomoću Flexbox-a."
+    }
+  },
+  {
+    "id": "web-lako-17",
+    "number": 17,
+    "title": "17. Centriranje elementa u sredini",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Centriraj tekst i horizontalno i vertikalno u kutiji visine 150px.",
+    "initialHtml": "<div class=\"center\">U centru!</div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"center\">U centru!</div>",
+      "css": ".center { height: 150px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 12px; font-weight: bold; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Centriranje elementa u sredini."
+    }
+  },
+  {
+    "id": "web-lako-18",
+    "number": 18,
+    "title": "18. Alert upozorenje",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi žutu traku upozorenja sa ikonicom.",
+    "initialHtml": "<div class=\"alert\">⚠ Sačuvaj izmene pre zatvaranja!</div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"alert\">⚠ Sačuvaj izmene pre zatvaranja!</div>",
+      "css": ".alert { background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; padding: 12px; border-radius: 8px; font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Alert upozorenje."
+    }
+  },
+  {
+    "id": "web-lako-19",
+    "number": 19,
+    "title": "19. Gradijent pozadina",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi baner sa linearnim gradijentom iz indigo u ljubičastu.",
+    "initialHtml": "<div class=\"hero\">IT Škola 2026</div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"hero\">IT Škola 2026</div>",
+      "css": ".hero { background: linear-gradient(135deg, #4f46e5, #9333ea); color: white; padding: 28px; border-radius: 16px; font-size: 22px; font-weight: bold; font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Gradijent pozadina."
+    }
+  },
+  {
+    "id": "web-lako-20",
+    "number": 20,
+    "title": "20. Padajući meni (select)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi padajuću listu za izbor odeljenja (IV-1, IV-2, IV-3).",
+    "initialHtml": "<label>Odeljenje: <select><option>IV-1</option><option>IV-2</option><option>IV-3</option></select></label>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<label>Odeljenje: <select><option>IV-1</option><option>IV-2</option><option>IV-3</option></select></label>",
+      "css": "select { padding: 6px 10px; border-radius: 6px; border: 1px solid #94a3b8; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Padajući meni (select)."
+    }
+  },
+  {
+    "id": "web-lako-21",
+    "number": 21,
+    "title": "21. Radio dugmad za izbor jezika",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi grupu radio dugmadi za Python, Java i PHP.",
+    "initialHtml": "<label><input type=\"radio\" name=\"j\" checked> Python</label> <label><input type=\"radio\" name=\"j\"> Java</label> <label><input type=\"radio\" name=\"j\"> PHP</label>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<label><input type=\"radio\" name=\"j\" checked> Python</label> <label><input type=\"radio\" name=\"j\"> Java</label> <label><input type=\"radio\" name=\"j\"> PHP</label>",
+      "css": "label { margin-right: 12px; font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Radio dugmad za izbor jezika."
+    }
+  },
+  {
+    "id": "web-lako-22",
+    "number": 22,
+    "title": "22. Checkbox lista zadataka",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi 3 checkbox stavke za domaći zadatak.",
+    "initialHtml": "<label><input type=\"checkbox\" checked> HTML</label><br><label><input type=\"checkbox\"> CSS</label><br><label><input type=\"checkbox\"> JS</label>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<label><input type=\"checkbox\" checked> HTML</label><br><label><input type=\"checkbox\"> CSS</label><br><label><input type=\"checkbox\"> JS</label>",
+      "css": "label { font-family: sans-serif; line-height: 2; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Checkbox lista zadataka."
+    }
+  },
+  {
+    "id": "web-lako-23",
+    "number": 23,
+    "title": "23. Details i Summary (HTML harmonika)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi padajući odgovor na pitanje bez ijedne linije JS-a.",
+    "initialHtml": "<details><summary>Šta je HTML?</summary><p>Jezik za označavanje strukture veb stranice.</p></details>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<details><summary>Šta je HTML?</summary><p>Jezik za označavanje strukture veb stranice.</p></details>",
+      "css": "details { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: sans-serif; } summary { cursor: pointer; font-weight: bold; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Details i Summary (HTML harmonika)."
+    }
+  },
+  {
+    "id": "web-lako-24",
+    "number": 24,
+    "title": "24. Kod blok u HTML-u (pre + code)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Prikaži isečak koda u tamnom bloku sa monospace fontom.",
+    "initialHtml": "<pre><code>console.log('Zdravo');</code></pre>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<pre><code>console.log('Zdravo');</code></pre>",
+      "css": "pre { background: #0f172a; color: #38bdf8; padding: 12px; border-radius: 8px; font-family: monospace; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Kod blok u HTML-u (pre + code)."
+    }
+  },
+  {
+    "id": "web-lako-25",
+    "number": 25,
+    "title": "25. Navigaciona traka (navbar)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi horizontalni meni sa 3 linka (Početna, Lekcije, Kontakt).",
+    "initialHtml": "<nav><a href=\"#\">Početna</a><a href=\"#\">Lekcije</a><a href=\"#\">Kontakt</a></nav>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<nav><a href=\"#\">Početna</a><a href=\"#\">Lekcije</a><a href=\"#\">Kontakt</a></nav>",
+      "css": "nav { display: flex; gap: 16px; background: #1e293b; padding: 12px 16px; border-radius: 8px; } nav a { color: white; text-decoration: none; font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Navigaciona traka (navbar)."
+    }
+  },
+  {
+    "id": "web-lako-26",
+    "number": 26,
+    "title": "26. Cena sa precrtanim popustom",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Prikaži staru cenu <del>2500 RSD</del> i novu cenu 1800 RSD.",
+    "initialHtml": "<p><del>2500 RSD</del> <strong>1800 RSD</strong></p>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<p><del>2500 RSD</del> <strong>1800 RSD</strong></p>",
+      "css": "del { color: #94a3b8; margin-right: 8px; } strong { color: #16a34a; font-size: 20px; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Cena sa precrtanim popustom."
+    }
+  },
+  {
+    "id": "web-lako-27",
+    "number": 27,
+    "title": "27. Dugme sa aktivnim pritiskom (:active)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi dugme koje se blago smanji (scale 0.96) kad se klikne.",
+    "initialHtml": "<button class=\"btn\">Klikni me</button>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<button class=\"btn\">Klikni me</button>",
+      "css": ".btn { padding: 10px 20px; background: #4f46e5; color: white; border: none; border-radius: 8px; cursor: pointer; transition: transform 0.1s; } .btn:active { transform: scale(0.96); }",
+      "explanation": "Praktična primena HTML/CSS pravila: Dugme sa aktivnim pritiskom (:active)."
+    }
+  },
+  {
+    "id": "web-lako-28",
+    "number": 28,
+    "title": "28. Zebra pruge na tabeli (nth-child)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Oboji svaki parni red tabele svetlo-sivom bojom.",
+    "initialHtml": "<table><tr><td>Ana</td><td>5</td></tr><tr><td>Marko</td><td>4</td></tr><tr><td>Mila</td><td>5</td></tr></table>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<table><tr><td>Ana</td><td>5</td></tr><tr><td>Marko</td><td>4</td></tr><tr><td>Mila</td><td>5</td></tr></table>",
+      "css": "table { width: 100%; border-collapse: collapse; } td { padding: 8px; } tr:nth-child(even) { background: #f1f5f9; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Zebra pruge na tabeli (nth-child)."
+    }
+  },
+  {
+    "id": "web-lako-29",
+    "number": 29,
+    "title": "29. Zaobljena slika / placeholder",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi okvir za profilnu sliku sa border-radius i borderom.",
+    "initialHtml": "<div class=\"img-box\">SLIKA</div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"img-box\">SLIKA</div>",
+      "css": ".img-box { width: 120px; height: 120px; border-radius: 20px; border: 3px solid #4f46e5; display: flex; align-items: center; justify-content: center; background: #eef2ff; font-weight: bold; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Zaobljena slika / placeholder."
+    }
+  },
+  {
+    "id": "web-lako-30",
+    "number": 30,
+    "title": "30. Inline vs Block prikaz",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Prikaži tri span elementa kao inline-block kartice.",
+    "initialHtml": "<span class=\"tag\">HTML</span><span class=\"tag\">CSS</span><span class=\"tag\">JS</span>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<span class=\"tag\">HTML</span><span class=\"tag\">CSS</span><span class=\"tag\">JS</span>",
+      "css": ".tag { display: inline-block; padding: 6px 12px; margin: 4px; background: #e0e7ff; color: #3730a3; border-radius: 6px; font-family: sans-serif; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Inline vs Block prikaz."
+    }
+  },
+  {
+    "id": "web-lako-31",
+    "number": 31,
+    "title": "31. Tekst sa skraćivanjem (ellipsis)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Skratite predugačak naslov sa '...' u kutiji širine 180px.",
+    "initialHtml": "<div class=\"cut\">Ovo je veoma dugačak naslov lekcije iz programiranja</div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"cut\">Ovo je veoma dugačak naslov lekcije iz programiranja</div>",
+      "css": ".cut { width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid #cbd5e1; padding: 6px; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Tekst sa skraćivanjem (ellipsis)."
+    }
+  },
+  {
+    "id": "web-lako-32",
+    "number": 32,
+    "title": "32. CSS Grid 3 kolone",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Napravi mrežu od 3 jednake kolone pomoću display: grid.",
+    "initialHtml": "<div class=\"grid\"><div>1</div><div>2</div><div>3</div></div>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"grid\"><div>1</div><div>2</div><div>3</div></div>",
+      "css": ".grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .grid div { background: #ddd6fe; padding: 16px; text-align: center; border-radius: 8px; }",
+      "explanation": "Praktična primena HTML/CSS pravila: CSS Grid 3 kolone."
+    }
+  },
+  {
+    "id": "web-lako-33",
+    "number": 33,
+    "title": "33. Fokus efekat na input polju",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Dodaj plavi okvir kada korisnik klikne u input (:focus).",
+    "initialHtml": "<input class=\"inp\" placeholder=\"Upiši ime...\" />",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<input class=\"inp\" placeholder=\"Upiši ime...\" />",
+      "css": ".inp { padding: 8px 12px; border: 2px solid #cbd5e1; border-radius: 8px; outline: none; } .inp:focus { border-color: #4f46e5; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Fokus efekat na input polju."
+    }
+  },
+  {
+    "id": "web-lako-34",
+    "number": 34,
+    "title": "34. Tooltip na hover (title)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Dodaj HTML title atribut na dugme da prikaže opis.",
+    "initialHtml": "<button title=\"Sačuvaj dokument u bazu\">Sačuvaj</button>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<button title=\"Sačuvaj dokument u bazu\">Sačuvaj</button>",
+      "css": "button { padding: 8px 16px; border-radius: 8px; cursor: pointer; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Tooltip na hover (title)."
+    }
+  },
+  {
+    "id": "web-lako-35",
+    "number": 35,
+    "title": "35. Bojenje prvog slova (::first-letter)",
+    "category": "Veb Razvoj",
+    "difficulty": "Lako",
+    "mode": "web",
+    "description": "Uvećaj prvo slovo paragrafa kao u novinama.",
+    "initialHtml": "<p>Programiranje razvija logičko razmišljanje i kreativnost.</p>",
+    "initialCss": "/* dopuni stil */\n",
+    "initialJs": "",
+    "solution": {
+      "html": "<p>Programiranje razvija logičko razmišljanje i kreativnost.</p>",
+      "css": "p::first-letter { font-size: 28px; font-weight: bold; color: #4f46e5; }",
+      "explanation": "Praktična primena HTML/CSS pravila: Bojenje prvog slova (::first-letter)."
+    }
+  },
+  {
+    "id": "css-stilizovanje-1",
+    "number": 36,
+    "title": "36. Stilizovanje dugmeta",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Stilizuj .moje-dugme pozadinom #795548, belim tekstom, paddingom 10px 20px i border-radius 5px.",
+    "initialHtml": "<a href=\"#\" class=\"moje-dugme\">Klikni me</a>",
+    "initialCss": ".moje-dugme {\n  \n}",
+    "initialJs": "",
+    "solution": {
+      "css": ".moje-dugme { background-color: #795548; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; display: inline-block; }",
+      "explanation": "CSS box model i tipografija."
+    }
+  },
+  {
+    "id": "web-dark-mode",
+    "number": 37,
+    "title": "37. Svetlo i Mrak (Dark Mode)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Koristi document.body.classList.toggle('tamna-tema') na klik dugmeta.",
+    "initialHtml": "<button onclick=\"ugasiSvetlo()\">Promeni temu</button>",
+    "initialCss": "body { transition: 0.4s; padding: 16px; }\n.tamna-tema { background: #121212; color: white; }",
+    "initialJs": "function ugasiSvetlo() {\n  \n}",
+    "solution": {
+      "js": "function ugasiSvetlo() { document.body.classList.toggle(\"tamna-tema\"); }",
+      "explanation": "classList.toggle dodaje ili skida klasu."
+    }
+  },
+  {
+    "id": "web-igrica-brojac",
+    "number": 38,
+    "title": "38. Kliker igrica (Brojač)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Uvećaj poene za 1 na klik i prikaži u #rezultat.",
+    "initialHtml": "<h2>Novčići: <span id=\"rezultat\">0</span></h2><button onclick=\"dodajPoen()\">+1 Novčić</button>",
+    "initialCss": "",
+    "initialJs": "let poeni = 0;\nfunction dodajPoen() {\n  \n}",
+    "solution": {
+      "js": "let poeni = 0;\nfunction dodajPoen() { poeni++; document.getElementById(\"rezultat\").innerText = poeni; }",
+      "explanation": "Ažuriranje DOM-a na događaj."
+    }
+  },
+  {
+    "id": "js-dom-2-pro",
+    "number": 39,
+    "title": "39. Napredni Toggle sa EventListener-om",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Dodaj click listener na #tema-dugme za prebacivanje teme.",
+    "initialHtml": "<button id=\"tema-dugme\">Promeni temu</button>",
+    "initialCss": ".tamna-tema { background: #18181b; color: #f4f4f5; }",
+    "initialJs": "document.getElementById(\"tema-dugme\").addEventListener(\"click\", () => {\n  \n});",
+    "solution": {
+      "js": "document.getElementById(\"tema-dugme\").addEventListener(\"click\", () => { document.body.classList.toggle(\"tamna-tema\"); });",
+      "explanation": "Moderna DOM manipulacija."
+    }
+  },
+  {
+    "id": "js-validacija-1",
+    "number": 40,
+    "title": "40. Validacija lozinke uživo",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Proveri da li je lozinka >= 8 znakova i ne sadrži 'password'.",
+    "initialHtml": "<input id=\"pass\" placeholder=\"Lozinka\"><button onclick=\"proveri()\">Proveri</button><p id=\"msg\"></p>",
+    "initialCss": "",
+    "initialJs": "function proveri() {\n  \n}",
+    "solution": {
+      "js": "function proveri() { const v = document.getElementById(\"pass\").value; document.getElementById(\"msg\").textContent = (v.length >= 8 && !v.includes(\"password\")) ? \"Lozinka OK\" : \"Slaba lozinka\"; }",
+      "explanation": "Validacija korisničkog unosa."
+    }
+  },
+  {
+    "id": "web-sred-41",
+    "number": 41,
+    "title": "41. Brojač karaktera u textarea",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Prikaži broj unetih karaktera dok korisnik kuca u textarea.",
+    "initialHtml": "<textarea id=\"t\" rows=\"3\" placeholder=\"Piši...\"></textarea><p>Karaktera: <b id=\"c\">0</b></p>",
+    "initialCss": "textarea { width: 100%; padding: 8px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<textarea id=\"t\" rows=\"3\" placeholder=\"Piši...\"></textarea><p>Karaktera: <b id=\"c\">0</b></p>",
+      "css": "textarea { width: 100%; padding: 8px; }",
+      "js": "document.getElementById(\"t\").addEventListener(\"input\", e => { document.getElementById(\"c\").textContent = e.target.value.length; });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-42",
+    "number": 42,
+    "title": "42. Menjač pozadinske boje",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi 3 dugmeta (Plava, Zelena, Bela) koja menjaju pozadinu stranice.",
+    "initialHtml": "<button onclick=\"boja('#dbeafe')\">Plava</button> <button onclick=\"boja('#dcfce7')\">Zelena</button> <button onclick=\"boja('#ffffff')\">Bela</button>",
+    "initialCss": "button { padding: 8px 14px; border-radius: 8px; cursor: pointer; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<button onclick=\"boja('#dbeafe')\">Plava</button> <button onclick=\"boja('#dcfce7')\">Zelena</button> <button onclick=\"boja('#ffffff')\">Bela</button>",
+      "css": "button { padding: 8px 14px; border-radius: 8px; cursor: pointer; }",
+      "js": "function boja(b){ document.body.style.background = b; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-43",
+    "number": 43,
+    "title": "43. Prikaži / Sakrij lozinku",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Dugme prebacuje input type između 'password' i 'text'.",
+    "initialHtml": "<input id=\"p\" type=\"password\" value=\"tajna123\"><button onclick=\"tog()\">Prikaži</button>",
+    "initialCss": "input { padding: 6px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"p\" type=\"password\" value=\"tajna123\"><button onclick=\"tog()\">Prikaži</button>",
+      "css": "input { padding: 6px; }",
+      "js": "function tog(){ const el = document.getElementById(\"p\"); el.type = el.type === \"password\" ? \"text\" : \"password\"; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-44",
+    "number": 44,
+    "title": "44. Kalkulator sabiranja dva broja",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Saberi brojeve iz dva input polja i prikaži zbir.",
+    "initialHtml": "<input id=\"a\" type=\"number\" value=\"5\"> + <input id=\"b\" type=\"number\" value=\"7\"> <button onclick=\"sab()\">=</button> <b id=\"r\">12</b>",
+    "initialCss": "input { width: 60px; padding: 4px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"a\" type=\"number\" value=\"5\"> + <input id=\"b\" type=\"number\" value=\"7\"> <button onclick=\"sab()\">=</button> <b id=\"r\">12</b>",
+      "css": "input { width: 60px; padding: 4px; }",
+      "js": "function sab(){ document.getElementById(\"r\").textContent = Number(a.value) + Number(b.value); }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-45",
+    "number": 45,
+    "title": "45. Filter liste uživo",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Filtriraj listu predmeta dok korisnik kuca u polje za pretragu.",
+    "initialHtml": "<input id=\"q\" placeholder=\"Pretraži...\"><ul id=\"l\"><li>Python</li><li>Java</li><li>PHP</li><li>SQL</li><li>Haskell</li></ul>",
+    "initialCss": "input { padding: 6px; margin-bottom: 8px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"q\" placeholder=\"Pretraži...\"><ul id=\"l\"><li>Python</li><li>Java</li><li>PHP</li><li>SQL</li><li>Haskell</li></ul>",
+      "css": "input { padding: 6px; margin-bottom: 8px; }",
+      "js": "document.getElementById(\"q\").addEventListener(\"input\", e => { const v=e.target.value.toLowerCase(); document.querySelectorAll(\"#l li\").forEach(li => li.style.display = li.textContent.toLowerCase().includes(v) ? \"\" : \"none\"); });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-46",
+    "number": 46,
+    "title": "46. Tabovi (Kartice sadržaja)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi dva taba (Teorija i Primer) koji menjaju prikazani tekst.",
+    "initialHtml": "<button onclick=\"tab(1)\">Teorija</button><button onclick=\"tab(2)\">Primer</button><div id=\"out\" style=\"margin-top:10px\">Sadržaj teorije</div>",
+    "initialCss": "button { margin-right: 6px; padding: 6px 12px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<button onclick=\"tab(1)\">Teorija</button><button onclick=\"tab(2)\">Primer</button><div id=\"out\" style=\"margin-top:10px\">Sadržaj teorije</div>",
+      "css": "button { margin-right: 6px; padding: 6px 12px; }",
+      "js": "function tab(n){ document.getElementById(\"out\").textContent = n===1 ? \"Sadržaj teorije\" : \"Primer koda u praksi\"; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-47",
+    "number": 47,
+    "title": "47. Responsive Grid kartice",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi CSS Grid sa auto-fit minmax(140px, 1fr) za 4 kartice.",
+    "initialHtml": "<div class=\"g\"><div class=\"c\">HTML</div><div class=\"c\">CSS</div><div class=\"c\">JS</div><div class=\"c\">PHP</div></div>",
+    "initialCss": ".g { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .c { padding: 16px; background: #eef2ff; border-radius: 10px; text-align: center; font-weight: bold; }",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"g\"><div class=\"c\">HTML</div><div class=\"c\">CSS</div><div class=\"c\">JS</div><div class=\"c\">PHP</div></div>",
+      "css": ".g { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .c { padding: 16px; background: #eef2ff; border-radius: 10px; text-align: center; font-weight: bold; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-48",
+    "number": 48,
+    "title": "48. CSS animacija pulsiranja",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi @keyframes pulse animaciju za status tačku.",
+    "initialHtml": "<div class=\"dot\"></div>",
+    "initialCss": ".dot { width: 18px; height: 18px; background: #10b981; border-radius: 50%; animation: pulse 1.2s infinite; } @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.4); opacity: 0.5; } }",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"dot\"></div>",
+      "css": ".dot { width: 18px; height: 18px; background: #10b981; border-radius: 50%; animation: pulse 1.2s infinite; } @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.4); opacity: 0.5; } }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-49",
+    "number": 49,
+    "title": "49. Konvertor temperature (DOM)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Unesi °C i uživo prikaži vrednost u °F.",
+    "initialHtml": "<input id=\"c\" type=\"number\" value=\"20\"> °C = <b id=\"f\">68</b> °F",
+    "initialCss": "input { width: 70px; padding: 4px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"c\" type=\"number\" value=\"20\"> °C = <b id=\"f\">68</b> °F",
+      "css": "input { width: 70px; padding: 4px; }",
+      "js": "document.getElementById(\"c\").addEventListener(\"input\", e => { document.getElementById(\"f\").textContent = (Number(e.target.value)*9/5+32).toFixed(1); });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-50",
+    "number": 50,
+    "title": "50. Font-size slajder",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Pomoću input type='range' menjaj veličinu fonta pasusa.",
+    "initialHtml": "<input id=\"s\" type=\"range\" min=\"12\" max=\"36\" value=\"16\"><p id=\"txt\">Prilagodljiv tekst</p>",
+    "initialCss": "",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"s\" type=\"range\" min=\"12\" max=\"36\" value=\"16\"><p id=\"txt\">Prilagodljiv tekst</p>",
+      "js": "document.getElementById(\"s\").addEventListener(\"input\", e => { document.getElementById(\"txt\").style.fontSize = e.target.value + \"px\"; });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-51",
+    "number": 51,
+    "title": "51. Brojač karaktera u textarea (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Prikaži broj unetih karaktera dok korisnik kuca u textarea.",
+    "initialHtml": "<textarea id=\"t\" rows=\"3\" placeholder=\"Piši...\"></textarea><p>Karaktera: <b id=\"c\">0</b></p>",
+    "initialCss": "textarea { width: 100%; padding: 8px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<textarea id=\"t\" rows=\"3\" placeholder=\"Piši...\"></textarea><p>Karaktera: <b id=\"c\">0</b></p>",
+      "css": "textarea { width: 100%; padding: 8px; }",
+      "js": "document.getElementById(\"t\").addEventListener(\"input\", e => { document.getElementById(\"c\").textContent = e.target.value.length; });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-52",
+    "number": 52,
+    "title": "52. Menjač pozadinske boje (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi 3 dugmeta (Plava, Zelena, Bela) koja menjaju pozadinu stranice.",
+    "initialHtml": "<button onclick=\"boja('#dbeafe')\">Plava</button> <button onclick=\"boja('#dcfce7')\">Zelena</button> <button onclick=\"boja('#ffffff')\">Bela</button>",
+    "initialCss": "button { padding: 8px 14px; border-radius: 8px; cursor: pointer; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<button onclick=\"boja('#dbeafe')\">Plava</button> <button onclick=\"boja('#dcfce7')\">Zelena</button> <button onclick=\"boja('#ffffff')\">Bela</button>",
+      "css": "button { padding: 8px 14px; border-radius: 8px; cursor: pointer; }",
+      "js": "function boja(b){ document.body.style.background = b; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-53",
+    "number": 53,
+    "title": "53. Prikaži / Sakrij lozinku (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Dugme prebacuje input type između 'password' i 'text'.",
+    "initialHtml": "<input id=\"p\" type=\"password\" value=\"tajna123\"><button onclick=\"tog()\">Prikaži</button>",
+    "initialCss": "input { padding: 6px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"p\" type=\"password\" value=\"tajna123\"><button onclick=\"tog()\">Prikaži</button>",
+      "css": "input { padding: 6px; }",
+      "js": "function tog(){ const el = document.getElementById(\"p\"); el.type = el.type === \"password\" ? \"text\" : \"password\"; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-54",
+    "number": 54,
+    "title": "54. Kalkulator sabiranja dva broja (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Saberi brojeve iz dva input polja i prikaži zbir.",
+    "initialHtml": "<input id=\"a\" type=\"number\" value=\"5\"> + <input id=\"b\" type=\"number\" value=\"7\"> <button onclick=\"sab()\">=</button> <b id=\"r\">12</b>",
+    "initialCss": "input { width: 60px; padding: 4px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"a\" type=\"number\" value=\"5\"> + <input id=\"b\" type=\"number\" value=\"7\"> <button onclick=\"sab()\">=</button> <b id=\"r\">12</b>",
+      "css": "input { width: 60px; padding: 4px; }",
+      "js": "function sab(){ document.getElementById(\"r\").textContent = Number(a.value) + Number(b.value); }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-55",
+    "number": 55,
+    "title": "55. Filter liste uživo (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Filtriraj listu predmeta dok korisnik kuca u polje za pretragu.",
+    "initialHtml": "<input id=\"q\" placeholder=\"Pretraži...\"><ul id=\"l\"><li>Python</li><li>Java</li><li>PHP</li><li>SQL</li><li>Haskell</li></ul>",
+    "initialCss": "input { padding: 6px; margin-bottom: 8px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"q\" placeholder=\"Pretraži...\"><ul id=\"l\"><li>Python</li><li>Java</li><li>PHP</li><li>SQL</li><li>Haskell</li></ul>",
+      "css": "input { padding: 6px; margin-bottom: 8px; }",
+      "js": "document.getElementById(\"q\").addEventListener(\"input\", e => { const v=e.target.value.toLowerCase(); document.querySelectorAll(\"#l li\").forEach(li => li.style.display = li.textContent.toLowerCase().includes(v) ? \"\" : \"none\"); });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-56",
+    "number": 56,
+    "title": "56. Tabovi (Kartice sadržaja) (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi dva taba (Teorija i Primer) koji menjaju prikazani tekst.",
+    "initialHtml": "<button onclick=\"tab(1)\">Teorija</button><button onclick=\"tab(2)\">Primer</button><div id=\"out\" style=\"margin-top:10px\">Sadržaj teorije</div>",
+    "initialCss": "button { margin-right: 6px; padding: 6px 12px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<button onclick=\"tab(1)\">Teorija</button><button onclick=\"tab(2)\">Primer</button><div id=\"out\" style=\"margin-top:10px\">Sadržaj teorije</div>",
+      "css": "button { margin-right: 6px; padding: 6px 12px; }",
+      "js": "function tab(n){ document.getElementById(\"out\").textContent = n===1 ? \"Sadržaj teorije\" : \"Primer koda u praksi\"; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-57",
+    "number": 57,
+    "title": "57. Responsive Grid kartice (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi CSS Grid sa auto-fit minmax(140px, 1fr) za 4 kartice.",
+    "initialHtml": "<div class=\"g\"><div class=\"c\">HTML</div><div class=\"c\">CSS</div><div class=\"c\">JS</div><div class=\"c\">PHP</div></div>",
+    "initialCss": ".g { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .c { padding: 16px; background: #eef2ff; border-radius: 10px; text-align: center; font-weight: bold; }",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"g\"><div class=\"c\">HTML</div><div class=\"c\">CSS</div><div class=\"c\">JS</div><div class=\"c\">PHP</div></div>",
+      "css": ".g { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .c { padding: 16px; background: #eef2ff; border-radius: 10px; text-align: center; font-weight: bold; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-58",
+    "number": 58,
+    "title": "58. CSS animacija pulsiranja (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi @keyframes pulse animaciju za status tačku.",
+    "initialHtml": "<div class=\"dot\"></div>",
+    "initialCss": ".dot { width: 18px; height: 18px; background: #10b981; border-radius: 50%; animation: pulse 1.2s infinite; } @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.4); opacity: 0.5; } }",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"dot\"></div>",
+      "css": ".dot { width: 18px; height: 18px; background: #10b981; border-radius: 50%; animation: pulse 1.2s infinite; } @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.4); opacity: 0.5; } }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-59",
+    "number": 59,
+    "title": "59. Konvertor temperature (DOM) (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Unesi °C i uživo prikaži vrednost u °F.",
+    "initialHtml": "<input id=\"c\" type=\"number\" value=\"20\"> °C = <b id=\"f\">68</b> °F",
+    "initialCss": "input { width: 70px; padding: 4px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"c\" type=\"number\" value=\"20\"> °C = <b id=\"f\">68</b> °F",
+      "css": "input { width: 70px; padding: 4px; }",
+      "js": "document.getElementById(\"c\").addEventListener(\"input\", e => { document.getElementById(\"f\").textContent = (Number(e.target.value)*9/5+32).toFixed(1); });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-60",
+    "number": 60,
+    "title": "60. Font-size slajder (varijanta 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Pomoću input type='range' menjaj veličinu fonta pasusa.",
+    "initialHtml": "<input id=\"s\" type=\"range\" min=\"12\" max=\"36\" value=\"16\"><p id=\"txt\">Prilagodljiv tekst</p>",
+    "initialCss": "",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"s\" type=\"range\" min=\"12\" max=\"36\" value=\"16\"><p id=\"txt\">Prilagodljiv tekst</p>",
+      "js": "document.getElementById(\"s\").addEventListener(\"input\", e => { document.getElementById(\"txt\").style.fontSize = e.target.value + \"px\"; });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-61",
+    "number": 61,
+    "title": "61. Brojač karaktera u textarea (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Prikaži broj unetih karaktera dok korisnik kuca u textarea.",
+    "initialHtml": "<textarea id=\"t\" rows=\"3\" placeholder=\"Piši...\"></textarea><p>Karaktera: <b id=\"c\">0</b></p>",
+    "initialCss": "textarea { width: 100%; padding: 8px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<textarea id=\"t\" rows=\"3\" placeholder=\"Piši...\"></textarea><p>Karaktera: <b id=\"c\">0</b></p>",
+      "css": "textarea { width: 100%; padding: 8px; }",
+      "js": "document.getElementById(\"t\").addEventListener(\"input\", e => { document.getElementById(\"c\").textContent = e.target.value.length; });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-62",
+    "number": 62,
+    "title": "62. Menjač pozadinske boje (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi 3 dugmeta (Plava, Zelena, Bela) koja menjaju pozadinu stranice.",
+    "initialHtml": "<button onclick=\"boja('#dbeafe')\">Plava</button> <button onclick=\"boja('#dcfce7')\">Zelena</button> <button onclick=\"boja('#ffffff')\">Bela</button>",
+    "initialCss": "button { padding: 8px 14px; border-radius: 8px; cursor: pointer; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<button onclick=\"boja('#dbeafe')\">Plava</button> <button onclick=\"boja('#dcfce7')\">Zelena</button> <button onclick=\"boja('#ffffff')\">Bela</button>",
+      "css": "button { padding: 8px 14px; border-radius: 8px; cursor: pointer; }",
+      "js": "function boja(b){ document.body.style.background = b; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-63",
+    "number": 63,
+    "title": "63. Prikaži / Sakrij lozinku (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Dugme prebacuje input type između 'password' i 'text'.",
+    "initialHtml": "<input id=\"p\" type=\"password\" value=\"tajna123\"><button onclick=\"tog()\">Prikaži</button>",
+    "initialCss": "input { padding: 6px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"p\" type=\"password\" value=\"tajna123\"><button onclick=\"tog()\">Prikaži</button>",
+      "css": "input { padding: 6px; }",
+      "js": "function tog(){ const el = document.getElementById(\"p\"); el.type = el.type === \"password\" ? \"text\" : \"password\"; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-64",
+    "number": 64,
+    "title": "64. Kalkulator sabiranja dva broja (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Saberi brojeve iz dva input polja i prikaži zbir.",
+    "initialHtml": "<input id=\"a\" type=\"number\" value=\"5\"> + <input id=\"b\" type=\"number\" value=\"7\"> <button onclick=\"sab()\">=</button> <b id=\"r\">12</b>",
+    "initialCss": "input { width: 60px; padding: 4px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"a\" type=\"number\" value=\"5\"> + <input id=\"b\" type=\"number\" value=\"7\"> <button onclick=\"sab()\">=</button> <b id=\"r\">12</b>",
+      "css": "input { width: 60px; padding: 4px; }",
+      "js": "function sab(){ document.getElementById(\"r\").textContent = Number(a.value) + Number(b.value); }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-65",
+    "number": 65,
+    "title": "65. Filter liste uživo (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Filtriraj listu predmeta dok korisnik kuca u polje za pretragu.",
+    "initialHtml": "<input id=\"q\" placeholder=\"Pretraži...\"><ul id=\"l\"><li>Python</li><li>Java</li><li>PHP</li><li>SQL</li><li>Haskell</li></ul>",
+    "initialCss": "input { padding: 6px; margin-bottom: 8px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"q\" placeholder=\"Pretraži...\"><ul id=\"l\"><li>Python</li><li>Java</li><li>PHP</li><li>SQL</li><li>Haskell</li></ul>",
+      "css": "input { padding: 6px; margin-bottom: 8px; }",
+      "js": "document.getElementById(\"q\").addEventListener(\"input\", e => { const v=e.target.value.toLowerCase(); document.querySelectorAll(\"#l li\").forEach(li => li.style.display = li.textContent.toLowerCase().includes(v) ? \"\" : \"none\"); });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-66",
+    "number": 66,
+    "title": "66. Tabovi (Kartice sadržaja) (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi dva taba (Teorija i Primer) koji menjaju prikazani tekst.",
+    "initialHtml": "<button onclick=\"tab(1)\">Teorija</button><button onclick=\"tab(2)\">Primer</button><div id=\"out\" style=\"margin-top:10px\">Sadržaj teorije</div>",
+    "initialCss": "button { margin-right: 6px; padding: 6px 12px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<button onclick=\"tab(1)\">Teorija</button><button onclick=\"tab(2)\">Primer</button><div id=\"out\" style=\"margin-top:10px\">Sadržaj teorije</div>",
+      "css": "button { margin-right: 6px; padding: 6px 12px; }",
+      "js": "function tab(n){ document.getElementById(\"out\").textContent = n===1 ? \"Sadržaj teorije\" : \"Primer koda u praksi\"; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-67",
+    "number": 67,
+    "title": "67. Responsive Grid kartice (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi CSS Grid sa auto-fit minmax(140px, 1fr) za 4 kartice.",
+    "initialHtml": "<div class=\"g\"><div class=\"c\">HTML</div><div class=\"c\">CSS</div><div class=\"c\">JS</div><div class=\"c\">PHP</div></div>",
+    "initialCss": ".g { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .c { padding: 16px; background: #eef2ff; border-radius: 10px; text-align: center; font-weight: bold; }",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"g\"><div class=\"c\">HTML</div><div class=\"c\">CSS</div><div class=\"c\">JS</div><div class=\"c\">PHP</div></div>",
+      "css": ".g { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .c { padding: 16px; background: #eef2ff; border-radius: 10px; text-align: center; font-weight: bold; }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-68",
+    "number": 68,
+    "title": "68. CSS animacija pulsiranja (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Napravi @keyframes pulse animaciju za status tačku.",
+    "initialHtml": "<div class=\"dot\"></div>",
+    "initialCss": ".dot { width: 18px; height: 18px; background: #10b981; border-radius: 50%; animation: pulse 1.2s infinite; } @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.4); opacity: 0.5; } }",
+    "initialJs": "",
+    "solution": {
+      "html": "<div class=\"dot\"></div>",
+      "css": ".dot { width: 18px; height: 18px; background: #10b981; border-radius: 50%; animation: pulse 1.2s infinite; } @keyframes pulse { 0%,100%{ transform: scale(1); opacity: 1; } 50%{ transform: scale(1.4); opacity: 0.5; } }",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-69",
+    "number": 69,
+    "title": "69. Konvertor temperature (DOM) (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Unesi °C i uživo prikaži vrednost u °F.",
+    "initialHtml": "<input id=\"c\" type=\"number\" value=\"20\"> °C = <b id=\"f\">68</b> °F",
+    "initialCss": "input { width: 70px; padding: 4px; }",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"c\" type=\"number\" value=\"20\"> °C = <b id=\"f\">68</b> °F",
+      "css": "input { width: 70px; padding: 4px; }",
+      "js": "document.getElementById(\"c\").addEventListener(\"input\", e => { document.getElementById(\"f\").textContent = (Number(e.target.value)*9/5+32).toFixed(1); });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-sred-70",
+    "number": 70,
+    "title": "70. Font-size slajder (varijanta 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Srednje",
+    "mode": "web",
+    "description": "Pomoću input type='range' menjaj veličinu fonta pasusa.",
+    "initialHtml": "<input id=\"s\" type=\"range\" min=\"12\" max=\"36\" value=\"16\"><p id=\"txt\">Prilagodljiv tekst</p>",
+    "initialCss": "",
+    "initialJs": "// napiši logiku\n",
+    "solution": {
+      "html": "<input id=\"s\" type=\"range\" min=\"12\" max=\"36\" value=\"16\"><p id=\"txt\">Prilagodljiv tekst</p>",
+      "js": "document.getElementById(\"s\").addEventListener(\"input\", e => { document.getElementById(\"txt\").style.fontSize = e.target.value + \"px\"; });",
+      "explanation": "Interaktivni DOM / CSS komponent obrazac."
+    }
+  },
+  {
+    "id": "web-todo-lista",
+    "number": 71,
+    "title": "71. Lista za kupovinu (To-Do)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Dodaj stavku iz inputa u listu <ul> i očisti input.",
+    "initialHtml": "<input id=\"unos\" placeholder=\"Nova stavka\"><button onclick=\"dodaj()\">Dodaj</button>\n<ul id=\"lista\"></ul>",
+    "initialCss": "",
+    "initialJs": "function dodaj() {\n  \n}",
+    "solution": {
+      "js": "function dodaj() { const u = document.getElementById(\"unos\"); if (u.value.trim()) { const li = document.createElement(\"li\"); li.textContent = u.value; document.getElementById(\"lista\").appendChild(li); u.value = \"\"; } }",
+      "explanation": "createElement je bezbedniji od innerHTML."
+    }
+  },
+  {
+    "id": "js-dom-3",
+    "number": 72,
+    "title": "72. Dinamički elementi sa brisanjem",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Kreiraj <li> element pomoću createElement koji se briše na klik.",
+    "initialHtml": "<button onclick=\"dodajStavku('Zadatak ' + (++k))\">Dodaj</button><ul id=\"moja-lista\"></ul>",
+    "initialCss": "li { cursor: pointer; }",
+    "initialJs": "let k = 0;\nfunction dodajStavku(tekst) {\n  \n}",
+    "solution": {
+      "js": "let k = 0;\nfunction dodajStavku(tekst) { const li = document.createElement(\"li\"); li.textContent = tekst + \" (klikni za brisanje)\"; li.onclick = () => li.remove(); document.getElementById(\"moja-lista\").appendChild(li); }",
+      "explanation": "Dinamičko vezivanje događaja."
+    }
+  },
+  {
+    "id": "web-tesko-73",
+    "number": 73,
+    "title": "73. Štoperica (Start / Stop / Reset)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi funkcionalnu štopericu u sekundama pomoću setInterval.",
+    "initialHtml": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "let s=0, id=null;\nfunction start(){ if(!id) id=setInterval(()=>{ s+=0.1; t.textContent=s.toFixed(1)+\"s\"; }, 100); }\nfunction stop(){ clearInterval(id); id=null; }\nfunction reset(){ stop(); s=0; t.textContent=\"0.0s\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-74",
+    "number": 74,
+    "title": "74. Mini Kviz aplikacija",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Prikaži pitanje sa 3 dugmeta i oboji odgovor zeleno/crveno.",
+    "initialHtml": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "function odg(ok, btn){ btn.style.background = ok ? \"#22c55e\" : \"#ef4444\"; btn.style.color=\"white\"; res.textContent = ok ? \"Tačno!\" : \"Pokušaj ponovo.\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-75",
+    "number": 75,
+    "title": "75. Modal dijalog (Popup)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje otvara i zatvara centrirani modal prozor.",
+    "initialHtml": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+    "initialCss": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+    "initialJs": "",
+    "solution": {
+      "html": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+      "css": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-76",
+    "number": 76,
+    "title": "76. Generator slučajnih lozinki (UI)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje generiše bezbednu lozinku od 12 karaktera.",
+    "initialHtml": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+    "initialCss": "",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+      "js": "function gen(){ const c=\"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#\"; let p=\"\"; for(let i=0;i<12;i++) p+=c[Math.floor(Math.random()*c.length)]; out.textContent=p; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-77",
+    "number": 77,
+    "title": "77. Sortabilna tabela učenika",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na dugme sortira redove tabele opadajuće po proseku.",
+    "initialHtml": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+    "initialCss": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+      "css": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+      "js": "function sortiraj(){ const rows=[...tbl.rows]; rows.sort((a,b)=>Number(b.cells[1].textContent)-Number(a.cells[1].textContent)); rows.forEach(r=>tbl.appendChild(r)); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-78",
+    "number": 78,
+    "title": "78. BMI Kalkulator sa ocenom",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Izračunaj BMI iz visine (cm) i težine (kg) i prikaži kategoriju.",
+    "initialHtml": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+    "initialCss": "input{width:70px;padding:4px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+      "css": "input{width:70px;padding:4px}",
+      "js": "function bmi(){ const h=cm.value/100, b=(kg.value/(h*h)).toFixed(1); out.textContent=`BMI: ${b} (${b<18.5?\"Pothranjen\":b<25?\"Normalan\":\"Povišen\"})`; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-79",
+    "number": 79,
+    "title": "79. Zvezdice za ocenjivanje (1-5)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na zvezdicu označava ocenu od 1 do 5.",
+    "initialHtml": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+    "initialCss": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+      "css": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+      "js": "for(let i=1;i<=5;i++){ const sp=document.createElement(\"span\"); sp.textContent=\"★\"; sp.className=\"s\"; sp.onclick=()=>{ r.textContent=\"Ocena: \"+i; [...stars.children].forEach((c,idx)=>c.classList.toggle(\"on\", idx<i)); }; stars.appendChild(sp); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-80",
+    "number": 80,
+    "title": "80. Štoperica (Start / Stop / Reset) (nivo 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi funkcionalnu štopericu u sekundama pomoću setInterval.",
+    "initialHtml": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "let s=0, id=null;\nfunction start(){ if(!id) id=setInterval(()=>{ s+=0.1; t.textContent=s.toFixed(1)+\"s\"; }, 100); }\nfunction stop(){ clearInterval(id); id=null; }\nfunction reset(){ stop(); s=0; t.textContent=\"0.0s\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-81",
+    "number": 81,
+    "title": "81. Mini Kviz aplikacija (nivo 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Prikaži pitanje sa 3 dugmeta i oboji odgovor zeleno/crveno.",
+    "initialHtml": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "function odg(ok, btn){ btn.style.background = ok ? \"#22c55e\" : \"#ef4444\"; btn.style.color=\"white\"; res.textContent = ok ? \"Tačno!\" : \"Pokušaj ponovo.\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-82",
+    "number": 82,
+    "title": "82. Modal dijalog (Popup) (nivo 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje otvara i zatvara centrirani modal prozor.",
+    "initialHtml": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+    "initialCss": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+    "initialJs": "",
+    "solution": {
+      "html": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+      "css": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-83",
+    "number": 83,
+    "title": "83. Generator slučajnih lozinki (UI) (nivo 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje generiše bezbednu lozinku od 12 karaktera.",
+    "initialHtml": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+    "initialCss": "",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+      "js": "function gen(){ const c=\"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#\"; let p=\"\"; for(let i=0;i<12;i++) p+=c[Math.floor(Math.random()*c.length)]; out.textContent=p; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-84",
+    "number": 84,
+    "title": "84. Sortabilna tabela učenika (nivo 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na dugme sortira redove tabele opadajuće po proseku.",
+    "initialHtml": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+    "initialCss": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+      "css": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+      "js": "function sortiraj(){ const rows=[...tbl.rows]; rows.sort((a,b)=>Number(b.cells[1].textContent)-Number(a.cells[1].textContent)); rows.forEach(r=>tbl.appendChild(r)); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-85",
+    "number": 85,
+    "title": "85. BMI Kalkulator sa ocenom (nivo 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Izračunaj BMI iz visine (cm) i težine (kg) i prikaži kategoriju.",
+    "initialHtml": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+    "initialCss": "input{width:70px;padding:4px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+      "css": "input{width:70px;padding:4px}",
+      "js": "function bmi(){ const h=cm.value/100, b=(kg.value/(h*h)).toFixed(1); out.textContent=`BMI: ${b} (${b<18.5?\"Pothranjen\":b<25?\"Normalan\":\"Povišen\"})`; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-86",
+    "number": 86,
+    "title": "86. Zvezdice za ocenjivanje (1-5) (nivo 2)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na zvezdicu označava ocenu od 1 do 5.",
+    "initialHtml": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+    "initialCss": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+      "css": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+      "js": "for(let i=1;i<=5;i++){ const sp=document.createElement(\"span\"); sp.textContent=\"★\"; sp.className=\"s\"; sp.onclick=()=>{ r.textContent=\"Ocena: \"+i; [...stars.children].forEach((c,idx)=>c.classList.toggle(\"on\", idx<i)); }; stars.appendChild(sp); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-87",
+    "number": 87,
+    "title": "87. Štoperica (Start / Stop / Reset) (nivo 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi funkcionalnu štopericu u sekundama pomoću setInterval.",
+    "initialHtml": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "let s=0, id=null;\nfunction start(){ if(!id) id=setInterval(()=>{ s+=0.1; t.textContent=s.toFixed(1)+\"s\"; }, 100); }\nfunction stop(){ clearInterval(id); id=null; }\nfunction reset(){ stop(); s=0; t.textContent=\"0.0s\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-88",
+    "number": 88,
+    "title": "88. Mini Kviz aplikacija (nivo 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Prikaži pitanje sa 3 dugmeta i oboji odgovor zeleno/crveno.",
+    "initialHtml": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "function odg(ok, btn){ btn.style.background = ok ? \"#22c55e\" : \"#ef4444\"; btn.style.color=\"white\"; res.textContent = ok ? \"Tačno!\" : \"Pokušaj ponovo.\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-89",
+    "number": 89,
+    "title": "89. Modal dijalog (Popup) (nivo 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje otvara i zatvara centrirani modal prozor.",
+    "initialHtml": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+    "initialCss": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+    "initialJs": "",
+    "solution": {
+      "html": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+      "css": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-90",
+    "number": 90,
+    "title": "90. Generator slučajnih lozinki (UI) (nivo 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje generiše bezbednu lozinku od 12 karaktera.",
+    "initialHtml": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+    "initialCss": "",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+      "js": "function gen(){ const c=\"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#\"; let p=\"\"; for(let i=0;i<12;i++) p+=c[Math.floor(Math.random()*c.length)]; out.textContent=p; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-91",
+    "number": 91,
+    "title": "91. Sortabilna tabela učenika (nivo 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na dugme sortira redove tabele opadajuće po proseku.",
+    "initialHtml": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+    "initialCss": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+      "css": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+      "js": "function sortiraj(){ const rows=[...tbl.rows]; rows.sort((a,b)=>Number(b.cells[1].textContent)-Number(a.cells[1].textContent)); rows.forEach(r=>tbl.appendChild(r)); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-92",
+    "number": 92,
+    "title": "92. BMI Kalkulator sa ocenom (nivo 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Izračunaj BMI iz visine (cm) i težine (kg) i prikaži kategoriju.",
+    "initialHtml": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+    "initialCss": "input{width:70px;padding:4px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+      "css": "input{width:70px;padding:4px}",
+      "js": "function bmi(){ const h=cm.value/100, b=(kg.value/(h*h)).toFixed(1); out.textContent=`BMI: ${b} (${b<18.5?\"Pothranjen\":b<25?\"Normalan\":\"Povišen\"})`; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-93",
+    "number": 93,
+    "title": "93. Zvezdice za ocenjivanje (1-5) (nivo 3)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na zvezdicu označava ocenu od 1 do 5.",
+    "initialHtml": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+    "initialCss": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+      "css": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+      "js": "for(let i=1;i<=5;i++){ const sp=document.createElement(\"span\"); sp.textContent=\"★\"; sp.className=\"s\"; sp.onclick=()=>{ r.textContent=\"Ocena: \"+i; [...stars.children].forEach((c,idx)=>c.classList.toggle(\"on\", idx<i)); }; stars.appendChild(sp); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-94",
+    "number": 94,
+    "title": "94. Štoperica (Start / Stop / Reset) (nivo 4)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi funkcionalnu štopericu u sekundama pomoću setInterval.",
+    "initialHtml": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<h2 id=\"t\">0.0s</h2><button onclick=\"start()\">Start</button> <button onclick=\"stop()\">Stop</button> <button onclick=\"reset()\">Reset</button>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "let s=0, id=null;\nfunction start(){ if(!id) id=setInterval(()=>{ s+=0.1; t.textContent=s.toFixed(1)+\"s\"; }, 100); }\nfunction stop(){ clearInterval(id); id=null; }\nfunction reset(){ stop(); s=0; t.textContent=\"0.0s\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-95",
+    "number": 95,
+    "title": "95. Mini Kviz aplikacija (nivo 4)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Prikaži pitanje sa 3 dugmeta i oboji odgovor zeleno/crveno.",
+    "initialHtml": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+    "initialCss": "button { padding: 6px 12px; }",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<p><b>Koji protokol koristi veb?</b></p><button onclick=\"odg(true,this)\">HTTP</button> <button onclick=\"odg(false,this)\">FTP</button> <button onclick=\"odg(false,this)\">SMTP</button><p id=\"res\"></p>",
+      "css": "button { padding: 6px 12px; }",
+      "js": "function odg(ok, btn){ btn.style.background = ok ? \"#22c55e\" : \"#ef4444\"; btn.style.color=\"white\"; res.textContent = ok ? \"Tačno!\" : \"Pokušaj ponovo.\"; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-96",
+    "number": 96,
+    "title": "96. Modal dijalog (Popup) (nivo 4)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje otvara i zatvara centrirani modal prozor.",
+    "initialHtml": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+    "initialCss": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+    "initialJs": "",
+    "solution": {
+      "html": "<button onclick=\"m.style.display='flex'\">Otvori modal</button><div id=\"m\" class=\"modal\"><div class=\"box\"><p>Zdravo iz modala!</p><button onclick=\"m.style.display='none'\">Zatvori</button></div></div>",
+      "css": ".modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:center;justify-content:center}.box{background:#fff;padding:20px;border-radius:12px}",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-97",
+    "number": 97,
+    "title": "97. Generator slučajnih lozinki (UI) (nivo 4)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Napravi dugme koje generiše bezbednu lozinku od 12 karaktera.",
+    "initialHtml": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+    "initialCss": "",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"gen()\">Generiši lozinku</button><p id=\"out\" style=\"font-family:monospace;font-size:18px\"></p>",
+      "js": "function gen(){ const c=\"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#\"; let p=\"\"; for(let i=0;i<12;i++) p+=c[Math.floor(Math.random()*c.length)]; out.textContent=p; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-98",
+    "number": 98,
+    "title": "98. Sortabilna tabela učenika (nivo 4)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na dugme sortira redove tabele opadajuće po proseku.",
+    "initialHtml": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+    "initialCss": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<button onclick=\"sortiraj()\">Sortiraj po proseku</button><table id=\"tbl\"><tr><td>Marko</td><td>4.2</td></tr><tr><td>Ana</td><td>4.9</td></tr><tr><td>Luka</td><td>4.6</td></tr></table>",
+      "css": "table{border-collapse:collapse;margin-top:8px} td{border:1px solid #ccc;padding:6px 12px}",
+      "js": "function sortiraj(){ const rows=[...tbl.rows]; rows.sort((a,b)=>Number(b.cells[1].textContent)-Number(a.cells[1].textContent)); rows.forEach(r=>tbl.appendChild(r)); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-99",
+    "number": 99,
+    "title": "99. BMI Kalkulator sa ocenom (nivo 4)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Izračunaj BMI iz visine (cm) i težine (kg) i prikaži kategoriju.",
+    "initialHtml": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+    "initialCss": "input{width:70px;padding:4px}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<input id=\"kg\" type=\"number\" value=\"70\" placeholder=\"kg\"> <input id=\"cm\" type=\"number\" value=\"175\" placeholder=\"cm\"> <button onclick=\"bmi()\">Izračunaj</button><p id=\"out\"></p>",
+      "css": "input{width:70px;padding:4px}",
+      "js": "function bmi(){ const h=cm.value/100, b=(kg.value/(h*h)).toFixed(1); out.textContent=`BMI: ${b} (${b<18.5?\"Pothranjen\":b<25?\"Normalan\":\"Povišen\"})`; }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  },
+  {
+    "id": "web-tesko-100",
+    "number": 100,
+    "title": "100. Zvezdice za ocenjivanje (1-5) (nivo 4)",
+    "category": "Veb Razvoj",
+    "difficulty": "Teško",
+    "mode": "web",
+    "description": "Klik na zvezdicu označava ocenu od 1 do 5.",
+    "initialHtml": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+    "initialCss": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+    "initialJs": "// implementiraj\n",
+    "solution": {
+      "html": "<div id=\"stars\"></div><p id=\"r\">Ocena: 0</p>",
+      "css": ".s{font-size:26px;cursor:pointer;color:#cbd5e1}.on{color:#f59e0b}",
+      "js": "for(let i=1;i<=5;i++){ const sp=document.createElement(\"span\"); sp.textContent=\"★\"; sp.className=\"s\"; sp.onclick=()=>{ r.textContent=\"Ocena: \"+i; [...stars.children].forEach((c,idx)=>c.classList.toggle(\"on\", idx<i)); }; stars.appendChild(sp); }",
+      "explanation": "Kompletna mala veb komponenta."
+    }
+  }
+]

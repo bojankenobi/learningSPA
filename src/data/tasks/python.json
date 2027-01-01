@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "py-prosek-1",
+    "number": 1,
+    "title": "1. Kalkulator proseka ocena",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj i ispiši prosek liste ocena zaokružen na 2 decimale i poruku 'Odličan' ako je >= 4.5.",
+    "initialCode": "ocene = [5, 4, 5, 5, 4]\n# izračunaj prosek\n",
+    "solution": {
+      "code": "ocene = [5, 4, 5, 5, 4]\nprosek = sum(ocene) / len(ocene)\nprint(f\"Prosek: {prosek:.2f}\")\nif prosek >= 4.5:\n    print(\"Odličan\")",
+      "explanation": "sum() sabira sve ocene, len() daje broj ocena."
+    }
+  },
+  {
+    "id": "py-lako-2",
+    "number": 2,
+    "title": "2. Zbir i proizvod dva broja",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za date promenljive a = 12 i b = 7 ispiši njihov zbir, razliku i proizvod.",
+    "initialCode": "a, b = 12, 7\n# ispiši zbir, razliku i proizvod\n",
+    "solution": {
+      "code": "a, b = 12, 7\nprint(\"Zbir:\", a + b)\nprint(\"Razlika:\", a - b)\nprint(\"Proizvod:\", a * b)",
+      "explanation": "Osnovni aritmetički operatori u Python-u su +, - i *."
+    }
+  },
+  {
+    "id": "py-lako-3",
+    "number": 3,
+    "title": "3. Celobrojno deljenje i ostatak",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Podeli 47 sa 5 i ispiši celobrojni količnik (//) i ostatak (%).",
+    "initialCode": "x, y = 47, 5\n",
+    "solution": {
+      "code": "x, y = 47, 5\nprint(\"Količnik:\", x // y)\nprint(\"Ostatak:\", x % y)",
+      "explanation": "// daje celobrojni količnik, a % ostatak pri deljenju."
+    }
+  },
+  {
+    "id": "py-lako-4",
+    "number": 4,
+    "title": "4. Konverzija Celzijus u Farenhajt",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pretvori temperaturu C = 25 u Farenhajte po formuli F = C * 9/5 + 32.",
+    "initialCode": "c = 25\n",
+    "solution": {
+      "code": "c = 25\nf = c * 9 / 5 + 32\nprint(f\"{c}°C = {f:.1f}°F\")",
+      "explanation": "Primenjujemo linearnu formulu i f-string formatiranje."
+    }
+  },
+  {
+    "id": "py-lako-5",
+    "number": 5,
+    "title": "5. Površina i obim pravougaonika",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za stranice a = 8 i b = 5 izračunaj površinu i obim pravougaonika.",
+    "initialCode": "a, b = 8, 5\n",
+    "solution": {
+      "code": "a, b = 8, 5\nprint(\"Površina:\", a * b)\nprint(\"Obim:\", 2 * (a + b))",
+      "explanation": "P = a * b, O = 2 * (a + b)."
+    }
+  },
+  {
+    "id": "py-lako-6",
+    "number": 6,
+    "title": "6. Parnost broja",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Proveri da li je broj n = 42 paran ili neparan i ispiši poruku.",
+    "initialCode": "n = 42\n",
+    "solution": {
+      "code": "n = 42\nprint(\"Paran\" if n % 2 == 0 else \"Neparan\")",
+      "explanation": "Broj je paran ako je ostatak pri deljenju sa 2 jednak 0."
+    }
+  },
+  {
+    "id": "py-lako-7",
+    "number": 7,
+    "title": "7. Pozitivan, negativan ili nula",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za broj x = -15 ispiši da li je pozitivan, negativan ili nula.",
+    "initialCode": "x = -15\n",
+    "solution": {
+      "code": "x = -15\nif x > 0:\n    print(\"Pozitivan\")\nelif x < 0:\n    print(\"Negativan\")\nelse:\n    print(\"Nula\")",
+      "explanation": "Koristimo if / elif / else grananje."
+    }
+  },
+  {
+    "id": "py-lako-8",
+    "number": 8,
+    "title": "8. Maksimum tri broja",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pronađi i ispiši najveći od tri broja: 14, 29, 18.",
+    "initialCode": "a, b, c = 14, 29, 18\n",
+    "solution": {
+      "code": "a, b, c = 14, 29, 18\nprint(\"Najveći:\", max(a, b, c))",
+      "explanation": "Ugrađena funkcija max() vraća najveću vrednost."
+    }
+  },
+  {
+    "id": "py-lako-9",
+    "number": 9,
+    "title": "9. Prestupna godina",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Proveri da li je godina 2028 prestupna (deljiva sa 4 i nije sa 100, ili je deljiva sa 400).",
+    "initialCode": "godina = 2028\n",
+    "solution": {
+      "code": "godina = 2028\nprestupna = (godina % 4 == 0 and godina % 100 != 0) or (godina % 400 == 0)\nprint(\"Prestupna:\" , prestupna)",
+      "explanation": "Logički operatori and i or kombinuju uslove."
+    }
+  },
+  {
+    "id": "py-lako-10",
+    "number": 10,
+    "title": "10. Dužina stringa i velika slova",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za string s = 'Osma gimnazija' ispiši njegovu dužinu i verziju velikim slovima.",
+    "initialCode": "s = \"Osma gimnazija\"\n",
+    "solution": {
+      "code": "s = \"Osma gimnazija\"\nprint(\"Dužina:\", len(s))\nprint(\"Velika:\", s.upper())",
+      "explanation": "len() meri broj karaktera, a .upper() pretvara u velika slova."
+    }
+  },
+  {
+    "id": "py-lako-11",
+    "number": 11,
+    "title": "11. Obrtanje stringa",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Obrni string 'Programiranje' koristeći slicing [::-1].",
+    "initialCode": "tekst = \"Programiranje\"\n",
+    "solution": {
+      "code": "tekst = \"Programiranje\"\nprint(tekst[::-1])",
+      "explanation": "Korak -1 u slice notaciji čita string unazad."
+    }
+  },
+  {
+    "id": "py-lako-12",
+    "number": 12,
+    "title": "12. Brojanje samoglasnika",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Prebroj koliko samoglasnika (a, e, i, o, u) ima u rečenici 'Informatika je super'.",
+    "initialCode": "recenica = \"Informatika je super\"\n",
+    "solution": {
+      "code": "recenica = \"Informatika je super\"\nbroj = sum(1 for c in recenica.lower() if c in \"aeiou\")\nprint(\"Samoglasnika:\", broj)",
+      "explanation": "Pretvaramo u mala slova i proveravamo pripadnost skupu samoglasnika."
+    }
+  },
+  {
+    "id": "py-lako-13",
+    "number": 13,
+    "title": "13. Ispis brojeva od 1 do 10",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Koristeći for petlju ispiši brojeve od 1 do 10 u jednom redu.",
+    "initialCode": "# for petlja 1..10\n",
+    "solution": {
+      "code": "for i in range(1, 11):\n    print(i, end=\" \")\nprint()",
+      "explanation": "range(1, 11) generiše brojeve od 1 zaključno sa 10."
+    }
+  },
+  {
+    "id": "py-lako-14",
+    "number": 14,
+    "title": "14. Zbir prvih N prirodnih brojeva",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj zbir svih brojeva od 1 do 100.",
+    "initialCode": "n = 100\n",
+    "solution": {
+      "code": "n = 100\nprint(\"Zbir:\", sum(range(1, n + 1)))",
+      "explanation": "sum(range(1, n+1)) ili Gausova formula n*(n+1)//2."
+    }
+  },
+  {
+    "id": "py-lako-15",
+    "number": 15,
+    "title": "15. Tablica množenja za broj 7",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Ispiši tablicu množenja za broj 7 od 1 do 10.",
+    "initialCode": "k = 7\n",
+    "solution": {
+      "code": "k = 7\nfor i in range(1, 11):\n    print(f\"{k} x {i} = {k * i}\")",
+      "explanation": "For petlja sa f-stringom daje pregledan ispis."
+    }
+  },
+  {
+    "id": "py-lako-16",
+    "number": 16,
+    "title": "16. Faktorijel broja 6",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj faktorijel broja 6 (6! = 720) koristeći petlju.",
+    "initialCode": "n = 6\n",
+    "solution": {
+      "code": "n = 6\nf = 1\nfor i in range(2, n + 1):\n    f *= i\nprint(f\"{n}! = {f}\")",
+      "explanation": "Množimo akumulator f sa svakim brojem od 2 do n."
+    }
+  },
+  {
+    "id": "py-lako-17",
+    "number": 17,
+    "title": "17. Prvi i poslednji element liste",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Iz liste gradovi = ['Beograd', 'Niš', 'Novi Sad', 'Subotica'] ispiši prvi i poslednji grad.",
+    "initialCode": "gradovi = [\"Beograd\", \"Niš\", \"Novi Sad\", \"Subotica\"]\n",
+    "solution": {
+      "code": "gradovi = [\"Beograd\", \"Niš\", \"Novi Sad\", \"Subotica\"]\nprint(\"Prvi:\", gradovi[0])\nprint(\"Poslednji:\", gradovi[-1])",
+      "explanation": "Indeks 0 je prvi element, a -1 poslednji element u Python-u."
+    }
+  },
+  {
+    "id": "py-lako-18",
+    "number": 18,
+    "title": "18. Dodavanje i brisanje iz liste",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "U listu [10, 20, 30] dodaj 40 na kraj, izbaci 20 i ispiši rezultat.",
+    "initialCode": "brojevi = [10, 20, 30]\n",
+    "solution": {
+      "code": "brojevi = [10, 20, 30]\nbrojevi.append(40)\nbrojevi.remove(20)\nprint(brojevi)",
+      "explanation": "append() dodaje na kraj, remove() briše prvu pojavu vrednosti."
+    }
+  },
+  {
+    "id": "py-lako-19",
+    "number": 19,
+    "title": "19. Kvadrati brojeva od 1 do 10",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Napravi listu kvadrata brojeva od 1 do 10 koristeći list comprehension.",
+    "initialCode": "# list comprehension\n",
+    "solution": {
+      "code": "kvadrati = [x**2 for x in range(1, 11)]\nprint(kvadrati)",
+      "explanation": "List comprehension je koncizan način za kreiranje lista."
+    }
+  },
+  {
+    "id": "py-lako-20",
+    "number": 20,
+    "title": "20. Filtriranje parnih iz liste",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Iz liste [3, 8, 11, 14, 19, 22, 25] izdvoj samo parne brojeve.",
+    "initialCode": "brojevi = [3, 8, 11, 14, 19, 22, 25]\n",
+    "solution": {
+      "code": "brojevi = [3, 8, 11, 14, 19, 22, 25]\nparni = [x for x in brojevi if x % 2 == 0]\nprint(parni)",
+      "explanation": "Uslov if unutar list comprehension-a filtrira elemente."
+    }
+  },
+  {
+    "id": "py-lako-21",
+    "number": 21,
+    "title": "21. Minimum i maksimum liste",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pronađi najmanji i najveći broj u listi [45, 12, 89, 3, 67].",
+    "initialCode": "niz = [45, 12, 89, 3, 67]\n",
+    "solution": {
+      "code": "niz = [45, 12, 89, 3, 67]\nprint(\"Min:\", min(niz), \"Max:\", max(niz))",
+      "explanation": "min() i max() rade nad bilo kojom iterabilnom kolekcijom."
+    }
+  },
+  {
+    "id": "py-lako-22",
+    "number": 22,
+    "title": "22. Brojanje pojavljivanja u listi",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Prebroj koliko puta se ocena 5 pojavljuje u listi [5, 4, 5, 3, 5, 4, 5].",
+    "initialCode": "ocene = [5, 4, 5, 3, 5, 4, 5]\n",
+    "solution": {
+      "code": "ocene = [5, 4, 5, 3, 5, 4, 5]\nprint(\"Broj petica:\", ocene.count(5))",
+      "explanation": "Metoda .count(vrednost) vraća broj pojavljivanja."
+    }
+  },
+  {
+    "id": "py-lako-23",
+    "number": 23,
+    "title": "23. Sortiranje liste",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Sortiraj listu [23, 5, 81, 12, 4] rastuće i opadajuće.",
+    "initialCode": "niz = [23, 5, 81, 12, 4]\n",
+    "solution": {
+      "code": "niz = [23, 5, 81, 12, 4]\nprint(\"Rastuće:\", sorted(niz))\nprint(\"Opadajuće:\", sorted(niz, reverse=True))",
+      "explanation": "sorted() vraća novu sortiranu listu bez menjanja originala."
+    }
+  },
+  {
+    "id": "py-lako-24",
+    "number": 24,
+    "title": "24. Uklanjanje duplikata pomoću skupa",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izbaci duplikate iz liste [1, 2, 2, 3, 4, 4, 5] koristeći set.",
+    "initialCode": "brojevi = [1, 2, 2, 3, 4, 4, 5]\n",
+    "solution": {
+      "code": "brojevi = [1, 2, 2, 3, 4, 4, 5]\njedinstveni = sorted(set(brojevi))\nprint(jedinstveni)",
+      "explanation": "set čuva samo jedinstvene elemente."
+    }
+  },
+  {
+    "id": "py-lako-25",
+    "number": 25,
+    "title": "25. Osnovni rečnik (dict)",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Napravi rečnik ucenik sa ključevima ime='Ana', odeljenje='IV-1', prosek=4.95 i ispiši sve parove.",
+    "initialCode": "# kreiraj rečnik\n",
+    "solution": {
+      "code": "ucenik = {\"ime\": \"Ana\", \"odeljenje\": \"IV-1\", \"prosek\": 4.95}\nfor k, v in ucenik.items():\n    print(f\"{k}: {v}\")",
+      "explanation": ".items() omogućava iteraciju kroz parove ključ-vrednost."
+    }
+  },
+  {
+    "id": "py-lako-26",
+    "number": 26,
+    "title": "26. Konverzija sekundi u sate i minute",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pretvori 3725 sekundi u format sati:minuti:sekunde.",
+    "initialCode": "ukupno = 3725\n",
+    "solution": {
+      "code": "ukupno = 3725\nsati = ukupno // 3600\nminuti = (ukupno % 3600) // 60\nsekunde = ukupno % 60\nprint(f\"{sati:02d}:{minuti:02d}:{sekunde:02d}\")",
+      "explanation": "Kombinacija // i % razlaže ukupne sekunde."
+    }
+  },
+  {
+    "id": "py-lako-27",
+    "number": 27,
+    "title": "27. Provera palindroma",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Proveri da li je reč 'radar' palindrom (čita se isto s leva i s desna).",
+    "initialCode": "rec = \"radar\"\n",
+    "solution": {
+      "code": "rec = \"radar\"\nprint(\"Palindrom:\", rec.lower() == rec.lower()[::-1])",
+      "explanation": "Poredimo string sa njegovom obrnutom verzijom."
+    }
+  },
+  {
+    "id": "py-lako-28",
+    "number": 28,
+    "title": "28. Spajanje reči u rečenicu",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Spoji listu ['Python', 'je', 'moćan', 'jezik'] u jedan string razdvojen razmacima.",
+    "initialCode": "reci = [\"Python\", \"je\", \"moćan\", \"jezik\"]\n",
+    "solution": {
+      "code": "reci = [\"Python\", \"je\", \"moćan\", \"jezik\"]\nprint(\" \".join(reci))",
+      "explanation": "' '.join(lista) efikasno spaja listu stringova."
+    }
+  },
+  {
+    "id": "py-lako-29",
+    "number": 29,
+    "title": "29. Deljenje rečenice na reči",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Podeli rečenicu 'Učimo programiranje svaki dan' na reči i ispiši broj reči.",
+    "initialCode": "s = \"Učimo programiranje svaki dan\"\n",
+    "solution": {
+      "code": "s = \"Učimo programiranje svaki dan\"\nreci = s.split()\nprint(reci, \"-> ukupno:\", len(reci))",
+      "explanation": ".split() razdvaja tekst po belinama."
+    }
+  },
+  {
+    "id": "py-lako-30",
+    "number": 30,
+    "title": "30. Zamena karaktera u stringu",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "U stringu '2026-05-14' zameni sve crtice '-' tačkama '.'.",
+    "initialCode": "datum = \"2026-05-14\"\n",
+    "solution": {
+      "code": "datum = \"2026-05-14\"\nprint(datum.replace(\"-\", \".\"))",
+      "explanation": ".replace(stari, novi) zamenjuje sve pojave podstringa."
+    }
+  },
+  {
+    "id": "py-lako-31",
+    "number": 31,
+    "title": "31. Zbir cifara trocifrenog broja",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj zbir cifara broja n = 478.",
+    "initialCode": "n = 478\n",
+    "solution": {
+      "code": "n = 478\nzbir = sum(int(c) for c in str(n))\nprint(\"Zbir cifara:\", zbir)",
+      "explanation": "Pretvaranje u string i sabiranje int(c) je najkraći način."
+    }
+  },
+  {
+    "id": "py-lako-32",
+    "number": 32,
+    "title": "32. Apsolutna vrednost i stepenovanje",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Ispiši apsolutnu vrednost broja -42 i vrednost 2 na 10. stepen.",
+    "initialCode": "x = -42\n",
+    "solution": {
+      "code": "x = -42\nprint(\"abs:\", abs(x))\nprint(\"2^10:\", 2 ** 10)",
+      "explanation": "abs() vraća apsolutnu vrednost, a ** je operator stepenovanja."
+    }
+  },
+  {
+    "id": "py-lako-33",
+    "number": 33,
+    "title": "33. While petlja odbrojavanje",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Koristeći while petlju ispiši odbrojavanje od 5 do 1 i na kraju 'Start!'.",
+    "initialCode": "i = 5\n",
+    "solution": {
+      "code": "i = 5\nwhile i > 0:\n    print(i)\n    i -= 1\nprint(\"Start!\")",
+      "explanation": "Ne zaboravi da smanjuješ brojač i -= 1 da izbegneš beskonačnu petlju."
+    }
+  },
+  {
+    "id": "py-lako-34",
+    "number": 34,
+    "title": "34. Funkcija za pozdrav",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Napiši funkciju pozdravi(ime) koja vraća 'Zdravo, <ime>!' i pozovi je za 'Marko'.",
+    "initialCode": "def pozdravi(ime):\n    pass\n",
+    "solution": {
+      "code": "def pozdravi(ime):\n    return f\"Zdravo, {ime}!\"\n\nprint(pozdravi(\"Marko\"))",
+      "explanation": "Funkcija vraća vrednost pomoću return."
+    }
+  },
+  {
+    "id": "py-lako-35",
+    "number": 35,
+    "title": "35. Provera opsega ocene",
+    "category": "Python",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za ocenu = 4 ispiši opis: 5-Odličan, 4-Vrlo dobar, 3-Dobar, 2-Dovoljan, 1-Nedovoljan.",
+    "initialCode": "ocena = 4\n",
+    "solution": {
+      "code": "ocena = 4\nopis = {5: \"Odličan\", 4: \"Vrlo dobar\", 3: \"Dobar\", 2: \"Dovoljan\", 1: \"Nedovoljan\"}\nprint(opis.get(ocena, \"Neispravna ocena\"))",
+      "explanation": "Rečnik sa .get() je čistija alternativa dugom if-elif lancu."
+    }
+  },
+  {
+    "id": "py-parni-2",
+    "number": 36,
+    "title": "36. Zbir parnih brojeva do N",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Napiši funkciju zbir_parnih(n) koja vraća zbir svih parnih brojeva od 1 do n i pozovi je za n = 20.",
+    "initialCode": "def zbir_parnih(n):\n    pass\n\nprint(zbir_parnih(20))",
+    "solution": {
+      "code": "def zbir_parnih(n):\n    return sum(x for x in range(1, n + 1) if x % 2 == 0)\n\nprint(\"Zbir parnih do 20:\", zbir_parnih(20))",
+      "explanation": "Generatorski izraz unutar sum() sabira samo brojeve deljive sa 2."
+    }
+  },
+  {
+    "id": "py-sred-37",
+    "number": 37,
+    "title": "37. Provera da li je broj prost",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Napiši funkciju je_prost(n) i ispiši sve proste brojeve do 50.",
+    "initialCode": "def je_prost(n):\n    pass\n",
+    "solution": {
+      "code": "def je_prost(n):\n    if n < 2:\n        return False\n    for d in range(2, int(n**0.5) + 1):\n        if n % d == 0:\n            return False\n    return True\n\nprint([x for x in range(2, 51) if je_prost(x)])",
+      "explanation": "Dovoljno je proveravati delioce do kvadratnog korena iz n."
+    }
+  },
+  {
+    "id": "py-sred-38",
+    "number": 38,
+    "title": "38. Fibonačijev niz (prvih 12 članova)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Generiši i ispiši prvih 12 članova Fibonačijevog niza (0, 1, 1, 2, 3, 5...).",
+    "initialCode": "n = 12\n",
+    "solution": {
+      "code": "n = 12\nfib = [0, 1]\nwhile len(fib) < n:\n    fib.append(fib[-1] + fib[-2])\nprint(fib)",
+      "explanation": "Svaki naredni član je zbir prethodna dva."
+    }
+  },
+  {
+    "id": "py-sred-39",
+    "number": 39,
+    "title": "39. Frekvencija reči u tekstu",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Prebroj koliko puta se svaka reč pojavljuje u tekstu 'kod uci kod pisi kod voli'.",
+    "initialCode": "tekst = \"kod uci kod pisi kod voli\"\n",
+    "solution": {
+      "code": "tekst = \"kod uci kod pisi kod voli\"\nfrek = {}\nfor r in tekst.split():\n    frek[r] = frek.get(r, 0) + 1\nprint(frek)",
+      "explanation": "dict.get(k, 0) + 1 je standardni obrazac za brojanje."
+    }
+  },
+  {
+    "id": "py-sred-40",
+    "number": 40,
+    "title": "40. Provera anagrama",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Napiši funkciju su_anagrami(a, b) i testiraj je na 'listen' i 'silent'.",
+    "initialCode": "def su_anagrami(a, b):\n    pass\n",
+    "solution": {
+      "code": "def su_anagrami(a, b):\n    return sorted(a.lower()) == sorted(b.lower())\n\nprint(su_anagrami(\"listen\", \"silent\"))",
+      "explanation": "Dve reči su anagrami ako imaju identična sortirana slova."
+    }
+  },
+  {
+    "id": "py-sred-41",
+    "number": 41,
+    "title": "41. Najveći zajednički delilac (NZD)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Implementiraj Euklidov algoritam za NZD brojeva 48 i 18.",
+    "initialCode": "def nzd(a, b):\n    pass\n",
+    "solution": {
+      "code": "def nzd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\nprint(\"NZD(48, 18) =\", nzd(48, 18))",
+      "explanation": "Euklidov algoritam ponavlja (a, b) = (b, a % b) dok b ne postane 0."
+    }
+  },
+  {
+    "id": "py-sred-42",
+    "number": 42,
+    "title": "42. Najmanji zajednički sadržalac (NZS)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Izračunaj NZS za brojeve 12 i 18 koristeći NZD.",
+    "initialCode": "import math\na, b = 12, 18\n",
+    "solution": {
+      "code": "import math\na, b = 12, 18\nnzs = abs(a * b) // math.gcd(a, b)\nprint(\"NZS:\", nzs)",
+      "explanation": "NZS(a, b) = |a * b| / NZD(a, b)."
+    }
+  },
+  {
+    "id": "py-sred-43",
+    "number": 43,
+    "title": "43. FizzBuzz od 1 do 30",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Za brojeve 1..30 ispiši Fizz (deljiv sa 3), Buzz (sa 5), FizzBuzz (sa oba) ili sam broj.",
+    "initialCode": "# FizzBuzz\n",
+    "solution": {
+      "code": "for i in range(1, 31):\n    out = (\"Fizz\" if i % 3 == 0 else \"\") + (\"Buzz\" if i % 5 == 0 else \"\")\n    print(out or i, end=\" \")\nprint()",
+      "explanation": "Spajanje stringova izbegava ponavljanje uslova."
+    }
+  },
+  {
+    "id": "py-sred-44",
+    "number": 44,
+    "title": "44. Drugi najveći element u listi",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi drugi najveći jedinstveni broj u listi [10, 40, 20, 40, 30, 15].",
+    "initialCode": "niz = [10, 40, 20, 40, 30, 15]\n",
+    "solution": {
+      "code": "niz = [10, 40, 20, 40, 30, 15]\njed = sorted(set(niz))\nprint(\"Drugi najveći:\", jed[-2])",
+      "explanation": "set uklanja duplikate, a indeks -2 uzima pretposlednji sortirani element."
+    }
+  },
+  {
+    "id": "py-sred-45",
+    "number": 45,
+    "title": "45. Cezarova šifra (+3)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Šifruj reč 'ABCXYZ' pomeranjem svakog slova za +3 mesta u abecedi.",
+    "initialCode": "tekst = \"ABCXYZ\"\npomeraj = 3\n",
+    "solution": {
+      "code": "tekst = \"ABCXYZ\"\npomeraj = 3\nrez = \"\".join(chr((ord(c) - 65 + pomeraj) % 26 + 65) for c in tekst)\nprint(\"Šifrovano:\", rez)",
+      "explanation": "Modulo 26 obezbeđuje da se slova posle Z vrate na A."
+    }
+  },
+  {
+    "id": "py-sred-46",
+    "number": 46,
+    "title": "46. Zbir elemenata glavne dijagonale matrice",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Za 3x3 matricu izračunaj zbir elemenata na glavnoj dijagonali.",
+    "initialCode": "m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\n",
+    "solution": {
+      "code": "m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nzbir = sum(m[i][i] for i in range(len(m)))\nprint(\"Dijagonala:\", zbir)",
+      "explanation": "Elementi glavne dijagonale imaju jednak indeks reda i kolone (i, i)."
+    }
+  },
+  {
+    "id": "py-sred-47",
+    "number": 47,
+    "title": "47. Transponovanje matrice",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Transponuj matricu [[1, 2, 3], [4, 5, 6]] (redovi postaju kolone).",
+    "initialCode": "m = [[1, 2, 3], [4, 5, 6]]\n",
+    "solution": {
+      "code": "m = [[1, 2, 3], [4, 5, 6]]\nt = [list(red) for red in zip(*m)]\nprint(t)",
+      "explanation": "zip(*m) raspakuje redove i grupiše odgovarajuće kolone."
+    }
+  },
+  {
+    "id": "py-sred-48",
+    "number": 48,
+    "title": "48. Presek i unija dva skupa",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Za A = {1, 2, 3, 4} i B = {3, 4, 5, 6} ispiši uniju, presek i razliku A - B.",
+    "initialCode": "A = {1, 2, 3, 4}\nB = {3, 4, 5, 6}\n",
+    "solution": {
+      "code": "A = {1, 2, 3, 4}\nB = {3, 4, 5, 6}\nprint(\"Unija:\", A | B)\nprint(\"Presek:\", A & B)\nprint(\"Razlika:\", A - B)",
+      "explanation": "Skupovni operatori u Python-u su |, & i -."
+    }
+  },
+  {
+    "id": "py-sred-49",
+    "number": 49,
+    "title": "49. Sortiranje učenika po proseku",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Sortiraj listu torki [('Ana', 4.8), ('Marko', 4.2), ('Jovana', 4.95)] opadajuće po proseku.",
+    "initialCode": "ucenici = [(\"Ana\", 4.8), (\"Marko\", 4.2), (\"Jovana\", 4.95)]\n",
+    "solution": {
+      "code": "ucenici = [(\"Ana\", 4.8), (\"Marko\", 4.2), (\"Jovana\", 4.95)]\nprint(sorted(ucenici, key=lambda u: u[1], reverse=True))",
+      "explanation": "key=lambda u: u[1] definiše kriterijum sortiranja."
+    }
+  },
+  {
+    "id": "py-sred-50",
+    "number": 50,
+    "title": "50. Provera Armstrongovog broja",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Proveri da li je 153 Armstrongov broj (1^3 + 5^3 + 3^3 == 153).",
+    "initialCode": "n = 153\n",
+    "solution": {
+      "code": "n = 153\ncifre = str(n)\nje_arm = sum(int(c)**len(cifre) for c in cifre) == n\nprint(f\"{n} je Armstrongov: {je_arm}\")",
+      "explanation": "Svaka cifra se diže na stepen jednak broju cifara."
+    }
+  },
+  {
+    "id": "py-sred-51",
+    "number": 51,
+    "title": "51. Konverzija decimalnog u binarni broj",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pretvori broj 45 u binarni zapis bez korišćenja bin() funkcije.",
+    "initialCode": "n = 45\n",
+    "solution": {
+      "code": "n = 45\nbits = []\nwhile n > 0:\n    bits.append(str(n % 2))\n    n //= 2\nprint(\"\".join(reversed(bits)))",
+      "explanation": "Uzastopnim deljenjem sa 2 čitamo ostatke od poslednjeg ka prvom."
+    }
+  },
+  {
+    "id": "py-sred-52",
+    "number": 52,
+    "title": "52. Rotacija liste udesno za k mesta",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Rotiraj listu [1, 2, 3, 4, 5] udesno za k = 2 mesta -> [4, 5, 1, 2, 3].",
+    "initialCode": "niz = [1, 2, 3, 4, 5]\nk = 2\n",
+    "solution": {
+      "code": "niz = [1, 2, 3, 4, 5]\nk = 2 % len(niz)\nrot = niz[-k:] + niz[:-k]\nprint(rot)",
+      "explanation": "Slicing niz[-k:] + niz[:-k] rotira listu u jednoj liniji."
+    }
+  },
+  {
+    "id": "py-sred-53",
+    "number": 53,
+    "title": "53. Najduža reč u rečenici",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi najdužu reč u rečenici 'Algoritmi i strukture podataka su osnova'.",
+    "initialCode": "s = \"Algoritmi i strukture podataka su osnova\"\n",
+    "solution": {
+      "code": "s = \"Algoritmi i strukture podataka su osnova\"\nnajduza = max(s.split(), key=len)\nprint(\"Najduža:\", najduza, len(najduza))",
+      "explanation": "max() prihvata key=len za poređenje po dužini."
+    }
+  },
+  {
+    "id": "py-sred-54",
+    "number": 54,
+    "title": "54. Spajanje dva rečnika sabiranjem vrednosti",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Spoji dva rečnika lagera {'jabuka': 5, 'kruška': 3} i {'jabuka': 2, 'šljiva': 4}.",
+    "initialCode": "a = {\"jabuka\": 5, \"kruška\": 3}\nb = {\"jabuka\": 2, \"šljiva\": 4}\n",
+    "solution": {
+      "code": "a = {\"jabuka\": 5, \"kruška\": 3}\nb = {\"jabuka\": 2, \"šljiva\": 4}\nrez = dict(a)\nfor k, v in b.items():\n    rez[k] = rez.get(k, 0) + v\nprint(rez)",
+      "explanation": "Prolazimo kroz drugi rečnik i dodajemo na postojeću vrednost."
+    }
+  },
+  {
+    "id": "py-sred-55",
+    "number": 55,
+    "title": "55. Paskalov trougao (5 redova)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Ispiši prvih 5 redova Paskalovog trougla.",
+    "initialCode": "n = 5\n",
+    "solution": {
+      "code": "n = 5\nred = [1]\nfor _ in range(n):\n    print(red)\n    red = [1] + [red[i] + red[i+1] for i in range(len(red)-1)] + [1]",
+      "explanation": "Svaki unutrašnji element je zbir dva elementa iznad njega."
+    }
+  },
+  {
+    "id": "py-sred-56",
+    "number": 56,
+    "title": "56. Validacija jake lozinke",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Proveri da li lozinka 'Skola2026!' ima bar 8 znakova, veliko slovo, malo slovo i cifru.",
+    "initialCode": "lozinka = \"Skola2026!\"\n",
+    "solution": {
+      "code": "lozinka = \"Skola2026!\"\nok = (len(lozinka) >= 8 and any(c.isupper() for c in lozinka) and any(c.islower() for c in lozinka) and any(c.isdigit() for c in lozinka))\nprint(\"Jaka lozinka:\", ok)",
+      "explanation": "Funkcija any() proverava da li bar jedan karakter zadovoljava uslov."
+    }
+  },
+  {
+    "id": "py-sred-57",
+    "number": 57,
+    "title": "57. Grupisanje reči po početnom slovu",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Grupiši ['ana', 'aleksandar', 'bojan', 'branko', 'milan'] u rečnik po prvom slovu.",
+    "initialCode": "imena = [\"ana\", \"aleksandar\", \"bojan\", \"branko\", \"milan\"]\n",
+    "solution": {
+      "code": "imena = [\"ana\", \"aleksandar\", \"bojan\", \"branko\", \"milan\"]\ngrupe = {}\nfor ime in imena:\n    grupe.setdefault(ime[0], []).append(ime)\nprint(grupe)",
+      "explanation": "setdefault() kreira praznu listu ako ključ još ne postoji."
+    }
+  },
+  {
+    "id": "py-sred-58",
+    "number": 58,
+    "title": "58. Ravno raspakivanje ugnježdene liste (flatten)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pretvori [[1, 2], [3, 4, 5], [6]] u [1, 2, 3, 4, 5, 6].",
+    "initialCode": "ug = [[1, 2], [3, 4, 5], [6]]\n",
+    "solution": {
+      "code": "ug = [[1, 2], [3, 4, 5], [6]]\nravno = [x for pod in ug for x in pod]\nprint(ravno)",
+      "explanation": "Dvostruki list comprehension spušta listu za jedan nivo."
+    }
+  },
+  {
+    "id": "py-sred-59",
+    "number": 59,
+    "title": "59. Izračunavanje medijane liste",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Napiši funkciju medijana(niz) i testiraj na [7, 1, 3, 9, 5] i [7, 1, 3, 9].",
+    "initialCode": "def medijana(niz):\n    pass\n",
+    "solution": {
+      "code": "def medijana(niz):\n    s = sorted(niz)\n    m = len(s) // 2\n    return s[m] if len(s) % 2 else (s[m-1] + s[m]) / 2\n\nprint(medijana([7, 1, 3, 9, 5]), medijana([7, 1, 3, 9]))",
+      "explanation": "Kod parne dužine medijana je prosek dva srednja elementa."
+    }
+  },
+  {
+    "id": "py-sred-60",
+    "number": 60,
+    "title": "60. Klasa Pravougaonik",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Napravi klasu Pravougaonik sa metodama povrsina() i obim() i testiraj objekat (6, 4).",
+    "initialCode": "class Pravougaonik:\n    pass\n",
+    "solution": {
+      "code": "class Pravougaonik:\n    def __init__(self, a, b):\n        self.a, self.b = a, b\n    def povrsina(self): return self.a * self.b\n    def obim(self): return 2 * (self.a + self.b)\n\np = Pravougaonik(6, 4)\nprint(\"P =\", p.povrsina(), \"O =\", p.obim())",
+      "explanation": "__init__ je konstruktor koji inicijalizuje atribute objekta."
+    }
+  },
+  {
+    "id": "py-sred-61",
+    "number": 61,
+    "title": "61. Klasa BankovniRacun",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Napravi klasu BankovniRacun sa metodama uplata(iznos) i isplata(iznos) uz proveru stanja.",
+    "initialCode": "class BankovniRacun:\n    pass\n",
+    "solution": {
+      "code": "class BankovniRacun:\n    def __init__(self, stanje=0):\n        self.stanje = stanje\n    def uplata(self, x):\n        self.stanje += x\n    def isplata(self, x):\n        if x <= self.stanje: self.stanje -= x\n        else: print(\"Nedovoljno sredstava\")\n\nr = BankovniRacun(1000)\nr.uplata(500)\nr.isplata(300)\nprint(\"Stanje:\", r.stanje)",
+      "explanation": "Enkapsulacija stanja kroz metode sprečava nedozvoljeni minus."
+    }
+  },
+  {
+    "id": "py-sred-62",
+    "number": 62,
+    "title": "62. Binarna pretraga",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Implementiraj binarnu pretragu u sortiranom nizu [2, 5, 8, 12, 16, 23, 38, 56] za cilj = 23.",
+    "initialCode": "def binarna(niz, cilj):\n    pass\n",
+    "solution": {
+      "code": "def binarna(niz, cilj):\n    l, d = 0, len(niz) - 1\n    while l <= d:\n        s = (l + d) // 2\n        if niz[s] == cilj: return s\n        elif niz[s] < cilj: l = s + 1\n        else: d = s - 1\n    return -1\n\nprint(\"Indeks:\", binarna([2, 5, 8, 12, 16, 23, 38, 56], 23))",
+      "explanation": "Binarna pretraga prepolovljava interval u svakom koraku — O(log n)."
+    }
+  },
+  {
+    "id": "py-sred-63",
+    "number": 63,
+    "title": "63. Bubble Sort (Sortiranje mehurićima)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Implementiraj bubble_sort za niz [64, 34, 25, 12, 22, 11, 90].",
+    "initialCode": "def bubble_sort(a):\n    pass\n",
+    "solution": {
+      "code": "def bubble_sort(a):\n    a = list(a)\n    n = len(a)\n    for i in range(n):\n        for j in range(0, n - i - 1):\n            if a[j] > a[j+1]:\n                a[j], a[j+1] = a[j+1], a[j]\n    return a\n\nprint(bubble_sort([64, 34, 25, 12, 22, 11, 90]))",
+      "explanation": "Poredimo susedne elemente i zamenjujemo ih ako su u pogrešnom redosledu."
+    }
+  },
+  {
+    "id": "py-sred-64",
+    "number": 64,
+    "title": "64. Provera balansiranih zagrada",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Proveri da li su zagrade u stringu '([{}])' pravilno uparene koristeći stek (listu).",
+    "initialCode": "def balansirane(s):\n    pass\n",
+    "solution": {
+      "code": "def balansirane(s):\n    stek = []\n    parovi = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for c in s:\n        if c in \"([{\": stek.append(c)\n        elif c in parovi:\n            if not stek or stek.pop() != parovi[c]: return False\n    return not stek\n\nprint(balansirane(\"([{}])\"), balansirane(\"([)]\"))",
+      "explanation": "Stek (LIFO) garantuje da se poslednja otvorena zagrada prva zatvara."
+    }
+  },
+  {
+    "id": "py-sred-65",
+    "number": 65,
+    "title": "65. RLE kompresija stringa",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Kompresuj string 'aaabbcdddd' u 'a3b2c1d4'.",
+    "initialCode": "s = \"aaabbcdddd\"\n",
+    "solution": {
+      "code": "s = \"aaabbcdddd\"\nrez = []\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]: j += 1\n    rez.append(f\"{s[i]}{j - i}\")\n    i = j\nprint(\"\".join(rez))",
+      "explanation": "Run-Length Encoding broji uzastopna ponavljanja istog znaka."
+    }
+  },
+  {
+    "id": "py-sred-66",
+    "number": 66,
+    "title": "66. Pronalaženje nedostajućeg broja",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "U nizu od 1 do 8 nedostaje jedan broj: [1, 2, 4, 5, 6, 7, 8]. Pronađi ga u O(n).",
+    "initialCode": "niz = [1, 2, 4, 5, 6, 7, 8]\n",
+    "solution": {
+      "code": "niz = [1, 2, 4, 5, 6, 7, 8]\nn = len(niz) + 1\nocekivano = n * (n + 1) // 2\nprint(\"Nedostaje:\", ocekivano - sum(niz))",
+      "explanation": "Razlika očekivanog i stvarnog zbira daje tačno nedostajući broj."
+    }
+  },
+  {
+    "id": "py-sred-67",
+    "number": 67,
+    "title": "67. Two Sum (Par sa zadatim zbirom)",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi indekse dva broja u [2, 7, 11, 15] čiji je zbir 9 koristeći rečnik.",
+    "initialCode": "def two_sum(nums, target):\n    pass\n",
+    "solution": {
+      "code": "def two_sum(nums, target):\n    vidjeno = {}\n    for i, x in enumerate(nums):\n        if target - x in vidjeno:\n            return (vidjeno[target - x], i)\n        vidjeno[x] = i\n\nprint(two_sum([2, 7, 11, 15], 9))",
+      "explanation": "Hash mapa smanjuje složenost sa O(n²) na O(n)."
+    }
+  },
+  {
+    "id": "py-sred-68",
+    "number": 68,
+    "title": "68. Rekurzivni faktorijel i zbir liste",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Napiši rekurzivnu funkciju zbir_liste(a) i testiraj je na [3, 6, 9, 12].",
+    "initialCode": "def zbir_liste(a):\n    pass\n",
+    "solution": {
+      "code": "def zbir_liste(a):\n    if not a: return 0\n    return a[0] + zbir_liste(a[1:])\n\nprint(zbir_liste([3, 6, 9, 12]))",
+      "explanation": "Bazni slučaj je prazna lista (0), a rekurzivni korak glava + zbir repa."
+    }
+  },
+  {
+    "id": "py-sred-69",
+    "number": 69,
+    "title": "69. JSON parsiranje i filtriranje",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Parsiraj JSON listu proizvoda i ispiši samo one jeftinije od 1000 RSD.",
+    "initialCode": "import json\ndata = '[{\"naziv\":\"Miš\",\"cena\":850},{\"naziv\":\"Tastatura\",\"cena\":2400},{\"naziv\":\"Podloga\",\"cena\":450}]'\n",
+    "solution": {
+      "code": "import json\ndata = '[{\"naziv\":\"Miš\",\"cena\":850},{\"naziv\":\"Tastatura\",\"cena\":2400},{\"naziv\":\"Podloga\",\"cena\":450}]'\nstavke = json.loads(data)\nprint([p[\"naziv\"] for p in stavke if p[\"cena\"] < 1000])",
+      "explanation": "json.loads() pretvara JSON string u Python strukturu."
+    }
+  },
+  {
+    "id": "py-sred-70",
+    "number": 70,
+    "title": "70. Eratostenovo sito do 100",
+    "category": "Python",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi sve proste brojeve do 100 algoritmom Eratostenovog sita.",
+    "initialCode": "n = 100\n",
+    "solution": {
+      "code": "n = 100\nsito = [True] * (n + 1)\nsito[0] = sito[1] = False\nfor i in range(2, int(n**0.5) + 1):\n    if sito[i]:\n        for j in range(i*i, n + 1, i):\n            sito[j] = False\nprint([i for i, p in enumerate(sito) if p])",
+      "explanation": "Precrtavanjem umnožaka prostih brojeva dobijamo O(n log log n)."
+    }
+  },
+  {
+    "id": "py-tesko-71",
+    "number": 71,
+    "title": "71. Merge Sort (Sortiranje spajanjem)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Implementiraj rekurzivni Merge Sort za niz [38, 27, 43, 3, 9, 82, 10].",
+    "initialCode": "def merge_sort(a):\n    pass\n",
+    "solution": {
+      "code": "def merge_sort(a):\n    if len(a) <= 1: return a\n    mid = len(a) // 2\n    L, R = merge_sort(a[:mid]), merge_sort(a[mid:])\n    res, i, j = [], 0, 0\n    while i < len(L) and j < len(R):\n        if L[i] <= R[j]: res.append(L[i]); i += 1\n        else: res.append(R[j]); j += 1\n    return res + L[i:] + R[j:]\n\nprint(merge_sort([38, 27, 43, 3, 9, 82, 10]))",
+      "explanation": "Podeli pa vladaj algoritam garantovane složenosti O(n log n)."
+    }
+  },
+  {
+    "id": "py-tesko-72",
+    "number": 72,
+    "title": "72. Quick Sort",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Implementiraj Quick Sort za niz [10, 7, 8, 9, 1, 5].",
+    "initialCode": "def quick_sort(a):\n    pass\n",
+    "solution": {
+      "code": "def quick_sort(a):\n    if len(a) <= 1: return a\n    pivot = a[len(a) // 2]\n    return quick_sort([x for x in a if x < pivot]) + [x for x in a if x == pivot] + quick_sort([x for x in a if x > pivot])\n\nprint(quick_sort([10, 7, 8, 9, 1, 5]))",
+      "explanation": "Delimo niz na manje, jednake i veće od pivota."
+    }
+  },
+  {
+    "id": "py-tesko-73",
+    "number": 73,
+    "title": "73. Dinamičko programiranje: Penjanje uz stepenice",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Na koliko načina se može popeti na 10. stepenik ako u jednom koraku možeš 1 ili 2 stepenika?",
+    "initialCode": "def nacini(n):\n    pass\n",
+    "solution": {
+      "code": "def nacini(n):\n    dp = [1, 1]\n    for _ in range(2, n + 1):\n        dp.append(dp[-1] + dp[-2])\n    return dp[n]\n\nprint(\"Načina za 10 stepenika:\", nacini(10))",
+      "explanation": "dp[i] = dp[i-1] + dp[i-2] — klasičan DP problem."
+    }
+  },
+  {
+    "id": "py-tesko-74",
+    "number": 74,
+    "title": "74. DP: Najmanji broj novčića (Coin Change)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi najmanji broj novčića iz [1, 5, 10, 25] da formiraš iznos 63.",
+    "initialCode": "def min_novcica(novcici, iznos):\n    pass\n",
+    "solution": {
+      "code": "def min_novcica(novcici, iznos):\n    dp = [float(\"inf\")] * (iznos + 1)\n    dp[0] = 0\n    for x in range(1, iznos + 1):\n        for c in novcici:\n            if x >= c:\n                dp[x] = min(dp[x], dp[x - c] + 1)\n    return dp[iznos]\n\nprint(\"Min novčića:\", min_novcica([1, 5, 10, 25], 63))",
+      "explanation": "Dinamičko programiranje gradi optimalno rešenje od 0 do iznosa."
+    }
+  },
+  {
+    "id": "py-tesko-75",
+    "number": 75,
+    "title": "75. DP: 0/1 Problem ranca (Knapsack)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj maksimalnu vrednost koja staje u ranac kapaciteta W=7 za predmete (težina, vrednost): [(1,1),(3,4),(4,5),(5,7)].",
+    "initialCode": "predmeti = [(1, 1), (3, 4), (4, 5), (5, 7)]\nW = 7\n",
+    "solution": {
+      "code": "predmeti = [(1, 1), (3, 4), (4, 5), (5, 7)]\nW = 7\ndp = [0] * (W + 1)\nfor w, v in predmeti:\n    for cap in range(W, w - 1, -1):\n        dp[cap] = max(dp[cap], dp[cap - w] + v)\nprint(\"Max vrednost:\", dp[W])",
+      "explanation": "Iteracija unazad po kapacitetu garantuje da se svaki predmet koristi najviše jednom."
+    }
+  },
+  {
+    "id": "py-tesko-76",
+    "number": 76,
+    "title": "76. BFS pretraga grafa (najkraći put)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi najkraći put od čvora 'A' do 'F' u neusmerenom grafu pomoću BFS.",
+    "initialCode": "from collections import deque\ngraf = {\"A\":[\"B\",\"C\"],\"B\":[\"A\",\"D\",\"E\"],\"C\":[\"A\",\"F\"],\"D\":[\"B\"],\"E\":[\"B\",\"F\"],\"F\":[\"C\",\"E\"]}\n",
+    "solution": {
+      "code": "from collections import deque\ngraf = {\"A\":[\"B\",\"C\"],\"B\":[\"A\",\"D\",\"E\"],\"C\":[\"A\",\"F\"],\"D\":[\"B\"],\"E\":[\"B\",\"F\"],\"F\":[\"C\",\"E\"]}\nq = deque([[\"A\"]])\nvidjeni = {\"A\"}\nwhile q:\n    put = q.popleft()\n    if put[-1] == \"F\":\n        print(\"Najkraći put:\", put)\n        break\n    for s in graf[put[-1]]:\n        if s not in vidjeni:\n            vidjeni.add(s)\n            q.append(put + [s])",
+      "explanation": "BFS (pretraga u širinu) uvek prvo pronalazi put sa najmanjim brojem grana."
+    }
+  },
+  {
+    "id": "py-tesko-77",
+    "number": 77,
+    "title": "77. DFS obilazak grafa",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Ispiši redosled obilaska čvorova grafa počevši od 'A' koristeći DFS.",
+    "initialCode": "graf = {\"A\":[\"B\",\"C\"],\"B\":[\"D\",\"E\"],\"C\":[\"F\"],\"D\":[],\"E\":[],\"F\":[]}\n",
+    "solution": {
+      "code": "graf = {\"A\":[\"B\",\"C\"],\"B\":[\"D\",\"E\"],\"C\":[\"F\"],\"D\":[],\"E\":[],\"F\":[]}\nred = []\ndef dfs(u):\n    red.append(u)\n    for v in graf[u]: dfs(v)\ndfs(\"A\")\nprint(\"DFS:\", red)",
+      "explanation": "DFS ide u dubinu rekurzivno pre nego što se vrati na susedne grane."
+    }
+  },
+  {
+    "id": "py-tesko-78",
+    "number": 78,
+    "title": "78. Dajkstrin algoritam (Dijkstra)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi najkraće rastojanje od 'A' do svih čvorova u težinskom grafu.",
+    "initialCode": "import heapq\ngraf = {\"A\":[(\"B\",4),(\"C\",1)],\"B\":[(\"D\",1)],\"C\":[(\"B\",2),(\"D\",5)],\"D\":[]}\n",
+    "solution": {
+      "code": "import heapq\ngraf = {\"A\":[(\"B\",4),(\"C\",1)],\"B\":[(\"D\",1)],\"C\":[(\"B\",2),(\"D\",5)],\"D\":[]}\ndist = {k: float(\"inf\") for k in graf}\ndist[\"A\"] = 0\npq = [(0, \"A\")]\nwhile pq:\n    d, u = heapq.heappop(pq)\n    if d > dist[u]: continue\n    for v, w in graf[u]:\n        if d + w < dist[v]:\n            dist[v] = d + w\n            heapq.heappush(pq, (dist[v], v))\nprint(dist)",
+      "explanation": "Prioritetni red (heapq) bira najbliži neobrađeni čvor u O((V+E) log V)."
+    }
+  },
+  {
+    "id": "py-tesko-79",
+    "number": 79,
+    "title": "79. Kadane algoritam (Maksimalan podniz)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi najveći zbir uzastopnog podniza u [-2, 1, -3, 4, -1, 2, 1, -5, 4].",
+    "initialCode": "niz = [-2, 1, -3, 4, -1, 2, 1, -5, 4]\n",
+    "solution": {
+      "code": "niz = [-2, 1, -3, 4, -1, 2, 1, -5, 4]\nbest = cur = niz[0]\nfor x in niz[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(\"Max zbir podniza:\", best)",
+      "explanation": "Kadane algoritam rešava problem u linearnom vremenu O(n)."
+    }
+  },
+  {
+    "id": "py-tesko-80",
+    "number": 80,
+    "title": "80. Najduži zajednički podniz (LCS)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj dužinu najdužeg zajedničkog podniza za 'ABCBDAB' i 'BDCAB'.",
+    "initialCode": "a, b = \"ABCBDAB\", \"BDCAB\"\n",
+    "solution": {
+      "code": "a, b = \"ABCBDAB\", \"BDCAB\"\ndp = [[0]*(len(b)+1) for _ in range(len(a)+1)]\nfor i in range(1, len(a)+1):\n    for j in range(1, len(b)+1):\n        dp[i][j] = dp[i-1][j-1]+1 if a[i-1]==b[j-1] else max(dp[i-1][j], dp[i][j-1])\nprint(\"LCS dužina:\", dp[-1][-1])",
+      "explanation": "Klasična 2D tabela dinamičkog programiranja."
+    }
+  },
+  {
+    "id": "py-tesko-81",
+    "number": 81,
+    "title": "81. Problem N kraljica (N=4)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi broj rešenja za postavljanje 4 kraljice na 4x4 šahovsku tablu (backtracking).",
+    "initialCode": "n = 4\n",
+    "solution": {
+      "code": "n = 4\nresenja = 0\ndef bt(r, kol, d1, d2):\n    global resenja\n    if r == n:\n        resenja += 1\n        return\n    for c in range(n):\n        if c not in kol and (r-c) not in d1 and (r+c) not in d2:\n            bt(r+1, kol|{c}, d1|{r-c}, d2|{r+c})\nbt(0, set(), set(), set())\nprint(\"Broj rešenja za 4 kraljice:\", resenja)",
+      "explanation": "Pratimo zauzete kolone i obe dijagonale (r-c i r+c)."
+    }
+  },
+  {
+    "id": "py-tesko-82",
+    "number": 82,
+    "title": "82. Generisanje svih permutacija",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napiši rekurzivnu funkciju koja vraća sve permutacije liste [1, 2, 3].",
+    "initialCode": "def perms(a):\n    pass\n",
+    "solution": {
+      "code": "def perms(a):\n    if len(a) <= 1: return [a]\n    res = []\n    for i, x in enumerate(a):\n        for p in perms(a[:i] + a[i+1:]):\n            res.append([x] + p)\n    return res\n\nprint(perms([1, 2, 3]))",
+      "explanation": "Za svaki element gradimo permutacije preostalih elemenata."
+    }
+  },
+  {
+    "id": "py-tesko-83",
+    "number": 83,
+    "title": "83. Binarno stablo pretrage (BST) — umetanje i inorder",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi BST, ubaci [5, 3, 7, 2, 4, 8] i ispiši sortirano (inorder).",
+    "initialCode": "class Node:\n    def __init__(self, v): self.v, self.l, self.r = v, None, None\n",
+    "solution": {
+      "code": "class Node:\n    def __init__(self, v): self.v, self.l, self.r = v, None, None\ndef insert(root, v):\n    if not root: return Node(v)\n    if v < root.v: root.l = insert(root.l, v)\n    else: root.r = insert(root.r, v)\n    return root\ndef inorder(r):\n    return inorder(r.l) + [r.v] + inorder(r.r) if r else []\nroot = None\nfor x in [5, 3, 7, 2, 4, 8]: root = insert(root, x)\nprint(\"Inorder:\", inorder(root))",
+      "explanation": "Inorder obilazak BST-a uvek daje sortirane vrednosti."
+    }
+  },
+  {
+    "id": "py-tesko-84",
+    "number": 84,
+    "title": "84. LRU Cache pomoću OrderedDict",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Implementiraj jednostavan LRU keš kapaciteta 2 i testiraj put/get operacije.",
+    "initialCode": "from collections import OrderedDict\n",
+    "solution": {
+      "code": "from collections import OrderedDict\nclass LRU:\n    def __init__(self, cap): self.cap, self.d = cap, OrderedDict()\n    def get(self, k):\n        if k not in self.d: return -1\n        self.d.move_to_end(k)\n        return self.d[k]\n    def put(self, k, v):\n        self.d[k] = v\n        self.d.move_to_end(k)\n        if len(self.d) > self.cap: self.d.popitem(last=False)\nc = LRU(2)\nc.put(\"a\", 1); c.put(\"b\", 2); c.get(\"a\"); c.put(\"c\", 3)\nprint(list(c.d.items()))",
+      "explanation": "OrderedDict održava redosled korišćenja u O(1) vremenu."
+    }
+  },
+  {
+    "id": "py-tesko-85",
+    "number": 85,
+    "title": "85. Spajanje preklapajućih intervala",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Spoji preklapajuće intervale [[1,3],[2,6],[8,10],[15,18]].",
+    "initialCode": "intervali = [[1,3],[2,6],[8,10],[15,18]]\n",
+    "solution": {
+      "code": "intervali = sorted([[1,3],[2,6],[8,10],[15,18]])\nres = [intervali[0]]\nfor s, e in intervali[1:]:\n    if s <= res[-1][1]: res[-1][1] = max(res[-1][1], e)\n    else: res.append([s, e])\nprint(res)",
+      "explanation": "Sortiranjem po početku intervala spajamo susede u jednom prolazu."
+    }
+  },
+  {
+    "id": "py-tesko-86",
+    "number": 86,
+    "title": "86. Levenštajnovo rastojanje (Edit Distance)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj minimalan broj izmena za pretvaranje 'kuca' u 'maca'.",
+    "initialCode": "a, b = \"kuca\", \"maca\"\n",
+    "solution": {
+      "code": "a, b = \"kuca\", \"maca\"\ndp = [[0]*(len(b)+1) for _ in range(len(a)+1)]\nfor i in range(len(a)+1): dp[i][0] = i\nfor j in range(len(b)+1): dp[0][j] = j\nfor i in range(1, len(a)+1):\n    for j in range(1, len(b)+1):\n        cost = 0 if a[i-1]==b[j-1] else 1\n        dp[i][j] = min(dp[i-1][j]+1, dp[i][j-1]+1, dp[i-1][j-1]+cost)\nprint(\"Edit distance:\", dp[-1][-1])",
+      "explanation": "Osnova za spell-checker i upoređivanje DNK sekvenci."
+    }
+  },
+  {
+    "id": "py-tesko-87",
+    "number": 87,
+    "title": "87. Trie (Prefiksno stablo) za autocomplete",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi Trie sa rečima ['kod', 'kompajler', 'kolona', 'baza'] i pronađi sve sa prefiksom 'ko'.",
+    "initialCode": "reci = [\"kod\", \"kompajler\", \"kolona\", \"baza\"]\n",
+    "solution": {
+      "code": "reci = [\"kod\", \"kompajler\", \"kolona\", \"baza\"]\ntrie = {}\nfor r in reci:\n    node = trie\n    for c in r: node = node.setdefault(c, {})\n    node[\"#\"] = r\ndef search(pref):\n    node = trie\n    for c in pref:\n        if c not in node: return []\n        node = node[c]\n    res = []\n    def dfs(n):\n        if \"#\" in n: res.append(n[\"#\"])\n        for k, v in n.items():\n            if k != \"#\": dfs(v)\n    dfs(node)\n    return res\nprint(search(\"ko\"))",
+      "explanation": "Trie omogućava pretragu po prefiksu u O(dužina prefiksa)."
+    }
+  },
+  {
+    "id": "py-tesko-88",
+    "number": 88,
+    "title": "88. Topološko sortiranje (Kahn algoritam)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Odredi validan redosled polaganja predmeta sa preduslovima.",
+    "initialCode": "from collections import deque\n",
+    "solution": {
+      "code": "from collections import deque\ngraf = {\"Osnove\":[\"Algoritmi\",\"Veb\"],\"Algoritmi\":[\"AI\"],\"Veb\":[\"Projekat\"],\"AI\":[\"Projekat\"],\"Projekat\":[]}\nin_deg = {u: 0 for u in graf}\nfor u in graf:\n    for v in graf[u]: in_deg[v] += 1\nq = deque([u for u, d in in_deg.items() if d == 0])\nred = []\nwhile q:\n    u = q.popleft(); red.append(u)\n    for v in graf[u]:\n        in_deg[v] -= 1\n        if in_deg[v] == 0: q.append(v)\nprint(\"Redosled:\", red)",
+      "explanation": "Kahn-ov algoritam obrađuje čvorove sa ulaznim stepenom 0."
+    }
+  },
+  {
+    "id": "py-tesko-89",
+    "number": 89,
+    "title": "89. Evaluacija postfiksnog izraza (RPN)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj vrednost obrnutog poljskog zapisa ['3', '4', '+', '2', '*', '7', '/'].",
+    "initialCode": "tokeni = [\"3\", \"4\", \"+\", \"2\", \"*\", \"7\", \"/\"]\n",
+    "solution": {
+      "code": "tokeni = [\"3\", \"4\", \"+\", \"2\", \"*\", \"7\", \"/\"]\nstek = []\nfor t in tokeni:\n    if t in \"+-*/\":\n        b, a = stek.pop(), stek.pop()\n        stek.append(eval(f\"{a}{t}{b}\"))\n    else: stek.append(float(t))\nprint(\"Rezultat:\", stek[0])",
+      "explanation": "Stek prirodno evaluira postfiksne izraze bez zagrada."
+    }
+  },
+  {
+    "id": "py-tesko-90",
+    "number": 90,
+    "title": "90. Najduži podstring bez ponavljanja znakova",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi dužinu najdužeg podstringa bez ponavljanja u 'abcabcbb' (Sliding Window).",
+    "initialCode": "s = \"abcabcbb\"\n",
+    "solution": {
+      "code": "s = \"abcabcbb\"\npos, l, best = {}, 0, 0\nfor r, c in enumerate(s):\n    if c in pos and pos[c] >= l: l = pos[c] + 1\n    pos[c] = r\n    best = max(best, r - l + 1)\nprint(\"Najduži:\", best)",
+      "explanation": "Tehnika kliznog prozora rešava problem u O(n)."
+    }
+  },
+  {
+    "id": "py-tesko-91",
+    "number": 91,
+    "title": "91. Hanojske kule (3 diska)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Ispiši sve poteze za prebacivanje 3 diska sa stuba A na C koristeći B.",
+    "initialCode": "def hanoj(n, a, c, b):\n    pass\n",
+    "solution": {
+      "code": "def hanoj(n, a, c, b):\n    if n == 0: return\n    hanoj(n-1, a, b, c)\n    print(f\"Disk {n}: {a} -> {c}\")\n    hanoj(n-1, b, c, a)\nhanoj(3, \"A\", \"C\", \"B\")",
+      "explanation": "Klasična rekurzija sa 2^n - 1 poteza."
+    }
+  },
+  {
+    "id": "py-tesko-92",
+    "number": 92,
+    "title": "92. Množenje dve matrice",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pomnoži matrice A (2x3) i B (3x2) bez eksternih biblioteka.",
+    "initialCode": "A = [[1,2,3],[4,5,6]]\nB = [[7,8],[9,10],[11,12]]\n",
+    "solution": {
+      "code": "A = [[1,2,3],[4,5,6]]\nB = [[7,8],[9,10],[11,12]]\nC = [[sum(A[i][k]*B[k][j] for k in range(len(B))) for j in range(len(B[0]))] for i in range(len(A))]\nprint(C)",
+      "explanation": "Svaki element C[i][j] je skalarni proizvod i-tog reda A i j-te kolone B."
+    }
+  },
+  {
+    "id": "py-tesko-93",
+    "number": 93,
+    "title": "93. Grupisanje anagrama",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Grupiši ['eat','tea','tan','ate','nat','bat'] u liste anagrama.",
+    "initialCode": "reci = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\n",
+    "solution": {
+      "code": "reci = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]\ng = {}\nfor r in reci:\n    g.setdefault(\"\".join(sorted(r)), []).append(r)\nprint(list(g.values()))",
+      "explanation": "Sortiran string služi kao kanonski ključ za sve anagrame."
+    }
+  },
+  {
+    "id": "py-tesko-94",
+    "number": 94,
+    "title": "94. Union-Find (Disjoint Set) — komponente povezanosti",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Prebroj komponente povezanosti u grafu sa 5 čvorova i granama [(0,1),(1,2),(3,4)].",
+    "initialCode": "n = 5\ngrane = [(0,1),(1,2),(3,4)]\n",
+    "solution": {
+      "code": "n = 5\ngrane = [(0,1),(1,2),(3,4)]\np = list(range(n))\ndef find(x):\n    while p[x] != x: p[x] = p[p[x]]; x = p[x]\n    return x\nfor u, v in grane: p[find(u)] = find(v)\nprint(\"Komponenti:\", len({find(i) for i in range(n)}))",
+      "explanation": "Union-Find sa kompresijom putanje radi skoro u O(1)."
+    }
+  },
+  {
+    "id": "py-tesko-95",
+    "number": 95,
+    "title": "95. Dekorator za merenje vremena izvršavanja",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napiši dekorator @meri_vreme i primeni ga na funkciju koja sabira 100.000 brojeva.",
+    "initialCode": "import time\n",
+    "solution": {
+      "code": "import time\ndef meri_vreme(fn):\n    def wrap(*a, **kw):\n        t0 = time.perf_counter()\n        res = fn(*a, **kw)\n        print(f\"{fn.__name__} trajala {(time.perf_counter()-t0)*1000:.2f} ms\")\n        return res\n    return wrap\n@meri_vreme\ndef zbir(): return sum(range(100000))\nprint(\"Rezultat:\", zbir())",
+      "explanation": "Dekoratori obmotavaju funkcije bez menjanja njihovog tela."
+    }
+  },
+  {
+    "id": "py-tesko-96",
+    "number": 96,
+    "title": "96. Generator prostih brojeva (yield)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napiši generator prosti() pomoću yield i ispiši prvih 15 prostih brojeva.",
+    "initialCode": "def prosti():\n    pass\n",
+    "solution": {
+      "code": "def prosti():\n    n = 2\n    while True:\n        if all(n % d != 0 for d in range(2, int(n**0.5)+1)):\n            yield n\n        n += 1\ng = prosti()\nprint([next(g) for _ in range(15)])",
+      "explanation": "Generatori štede memoriju jer izračunavaju vrednosti lenjo (on-demand)."
+    }
+  },
+  {
+    "id": "py-tesko-97",
+    "number": 97,
+    "title": "97. Minimalna udaljenost u lavirintu (BFS 2D)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi najkraći put od (0,0) do (2,2) u 3x3 mreži gde je 1 zid, a 0 prolaz.",
+    "initialCode": "from collections import deque\nm = [[0,0,0],[1,1,0],[0,0,0]]\n",
+    "solution": {
+      "code": "from collections import deque\nm = [[0,0,0],[1,1,0],[0,0,0]]\nq = deque([(0,0,0)]); vis = {(0,0)}\nwhile q:\n    r, c, d = q.popleft()\n    if (r, c) == (2, 2): print(\"Koraka:\", d); break\n    for dr, dc in [(1,0),(-1,0),(0,1),(0,-1)]:\n        nr, nc = r+dr, c+dc\n        if 0<=nr<3 and 0<=nc<3 and m[nr][nc]==0 and (nr,nc) not in vis:\n            vis.add((nr,nc)); q.append((nr,nc,d+1))",
+      "explanation": "2D BFS je osnova za pathfinding u igrama i robotici."
+    }
+  },
+  {
+    "id": "py-tesko-98",
+    "number": 98,
+    "title": "98. Konverzija rimskog broja u arapski",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napiši funkciju rimski_u_int('MCMXCIV') -> 1994.",
+    "initialCode": "def rimski_u_int(s):\n    pass\n",
+    "solution": {
+      "code": "def rimski_u_int(s):\n    v = {\"I\":1,\"V\":5,\"X\":10,\"L\":50,\"C\":100,\"D\":500,\"M\":1000}\n    tot = 0\n    for i, c in enumerate(s):\n        if i+1 < len(s) and v[c] < v[s[i+1]]: tot -= v[c]\n        else: tot += v[c]\n    return tot\nprint(\"MCMXCIV =\", rimski_u_int(\"MCMXCIV\"))",
+      "explanation": "Ako je manji simbol ispred većeg, oduzima se umesto da se sabira."
+    }
+  },
+  {
+    "id": "py-tesko-99",
+    "number": 99,
+    "title": "99. Najduži rastući podniz (LIS)",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Izračunaj dužinu najdužeg strogo rastućeg podniza u [10, 9, 2, 5, 3, 7, 101, 18].",
+    "initialCode": "niz = [10, 9, 2, 5, 3, 7, 101, 18]\n",
+    "solution": {
+      "code": "niz = [10, 9, 2, 5, 3, 7, 101, 18]\ndp = [1] * len(niz)\nfor i in range(len(niz)):\n    for j in range(i):\n        if niz[j] < niz[i]: dp[i] = max(dp[i], dp[j] + 1)\nprint(\"LIS dužina:\", max(dp))",
+      "explanation": "dp[i] čuva dužinu najdužeg rastućeg podniza koji se završava na indeksu i."
+    }
+  },
+  {
+    "id": "py-tesko-100",
+    "number": 100,
+    "title": "100. Mini-baza učenika sa statistikom i rang-listom",
+    "category": "Python",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi kompletan OOP sistem Razred sa dodavanjem učenika, prosekom razreda i top-3 rang listom.",
+    "initialCode": "class Razred:\n    pass\n",
+    "solution": {
+      "code": "class Razred:\n    def __init__(self, naziv):\n        self.naziv = naziv\n        self.ucenici = {}\n    def dodaj(self, ime, ocene):\n        self.ucenici[ime] = ocene\n    def prosek_ucenika(self, ime):\n        o = self.ucenici[ime]\n        return sum(o) / len(o)\n    def rang_lista(self):\n        return sorted(((ime, round(self.prosek_ucenika(ime), 2)) for ime in self.ucenici), key=lambda x: x[1], reverse=True)\n\nr = Razred(\"IV-1\")\nr.dodaj(\"Ana\", [5,5,5,4]); r.dodaj(\"Marko\", [4,4,5,4]); r.dodaj(\"Jovana\", [5,5,5,5])\nprint(\"Rang lista:\", r.rang_lista())",
+      "explanation": "Spaja OOP, rečnike, sortiranje i obradu podataka u jednu celinu."
+    }
+  }
+]

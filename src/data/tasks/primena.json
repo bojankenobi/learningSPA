@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "prim-lako-1",
+    "number": 1,
+    "title": "1. IKT: Konverzija MB u KB i GB",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pretvori 2048 MB u GB i KB (1 GB = 1024 MB).",
+    "initialCode": "mb = 2048\n",
+    "solution": {
+      "code": "mb = 2048\nprint(\"GB:\", mb / 1024, \"KB:\", mb * 1024)",
+      "explanation": "Binarne jedinice memorije rastu faktorom 1024."
+    }
+  },
+  {
+    "id": "prim-lako-2",
+    "number": 2,
+    "title": "2. IKT: Pretvaranje broja u binarni i heksadekadni",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Ispiši binarni i heksadekadni zapis decimalnog broja 255.",
+    "initialCode": "n = 255\n",
+    "solution": {
+      "code": "n = 255\nprint(\"Bin:\", bin(n)[2:], \"Hex:\", hex(n)[2:].upper())",
+      "explanation": "1 bajt (8 bitova) ima maksimalnu vrednost 255 = FF."
+    }
+  },
+  {
+    "id": "prim-lako-3",
+    "number": 3,
+    "title": "3. Excel SUM i AVERAGE (simulacija kolone)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj SUM i AVERAGE kolone troškova [1200, 850, 450, 1500].",
+    "initialCode": "kolona = [1200, 850, 450, 1500]\n",
+    "solution": {
+      "code": "kolona = [1200, 850, 450, 1500]\nprint(\"SUM:\", sum(kolona), \"AVERAGE:\", sum(kolona)/len(kolona))",
+      "explanation": "Ekvivalent =SUM(A1:A4) i =AVERAGE(A1:A4)."
+    }
+  },
+  {
+    "id": "prim-lako-4",
+    "number": 4,
+    "title": "4. Excel MIN i MAX temperatura",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pronađi najnižu i najvišu dnevnu temperaturu u [14, 19, 22, 17, 25, 16].",
+    "initialCode": "t = [14, 19, 22, 17, 25, 16]\n",
+    "solution": {
+      "code": "t = [14, 19, 22, 17, 25, 16]\nprint(\"MIN:\", min(t), \"MAX:\", max(t))",
+      "explanation": "Ekvivalent =MIN() i =MAX() u Excel/Calc-u."
+    }
+  },
+  {
+    "id": "prim-lako-5",
+    "number": 5,
+    "title": "5. Excel IF funkcija (Položio / Pao)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za poene [45, 72, 38, 90] primeni pravilo >= 50 -> 'Položio', inače 'Pao'.",
+    "initialCode": "poeni = [45, 72, 38, 90]\n",
+    "solution": {
+      "code": "poeni = [45, 72, 38, 90]\nprint([\"Položio\" if p>=50 else \"Pao\" for p in poeni])",
+      "explanation": "Ekvivalent =IF(A1>=50, \"Položio\", \"Pao\")."
+    }
+  },
+  {
+    "id": "prim-lako-6",
+    "number": 6,
+    "title": "6. Excel COUNTIF (Broj odličnih)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Prebroj koliko vrednosti u [5,4,5,3,5,4] je jednako 5.",
+    "initialCode": "ocene = [5, 4, 5, 3, 5, 4]\n",
+    "solution": {
+      "code": "ocene = [5, 4, 5, 3, 5, 4]\nprint(\"COUNTIF(=5):\", sum(1 for x in ocene if x == 5))",
+      "explanation": "Ekvivalent =COUNTIF(A1:A6, 5)."
+    }
+  },
+  {
+    "id": "prim-lako-7",
+    "number": 7,
+    "title": "7. Vreme preuzimanja fajla (Mbps)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj za koliko sekundi se preuzima fajl od 100 MB brzinom 80 Mbps (1 B = 8 b).",
+    "initialCode": "mb, mbps = 100, 80\n",
+    "solution": {
+      "code": "mb, mbps = 100, 80\nsek = (mb * 8) / mbps\nprint(f\"Vreme: {sek:.1f} sekundi\")",
+      "explanation": "Pazi na razliku između bajta (B) i bita (b)!"
+    }
+  },
+  {
+    "id": "prim-lako-8",
+    "number": 8,
+    "title": "8. IKT: Konverzija MB u KB i GB (vežba 2)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pretvori 2048 MB u GB i KB (1 GB = 1024 MB).",
+    "initialCode": "mb = 2048\n",
+    "solution": {
+      "code": "mb = 2048\nprint(\"GB:\", mb / 1024, \"KB:\", mb * 1024)",
+      "explanation": "Binarne jedinice memorije rastu faktorom 1024."
+    }
+  },
+  {
+    "id": "prim-lako-9",
+    "number": 9,
+    "title": "9. IKT: Pretvaranje broja u binarni i heksadekadni (vežba 2)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Ispiši binarni i heksadekadni zapis decimalnog broja 255.",
+    "initialCode": "n = 255\n",
+    "solution": {
+      "code": "n = 255\nprint(\"Bin:\", bin(n)[2:], \"Hex:\", hex(n)[2:].upper())",
+      "explanation": "1 bajt (8 bitova) ima maksimalnu vrednost 255 = FF."
+    }
+  },
+  {
+    "id": "prim-lako-10",
+    "number": 10,
+    "title": "10. Excel SUM i AVERAGE (simulacija kolone) (vežba 2)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj SUM i AVERAGE kolone troškova [1200, 850, 450, 1500].",
+    "initialCode": "kolona = [1200, 850, 450, 1500]\n",
+    "solution": {
+      "code": "kolona = [1200, 850, 450, 1500]\nprint(\"SUM:\", sum(kolona), \"AVERAGE:\", sum(kolona)/len(kolona))",
+      "explanation": "Ekvivalent =SUM(A1:A4) i =AVERAGE(A1:A4)."
+    }
+  },
+  {
+    "id": "prim-lako-11",
+    "number": 11,
+    "title": "11. Excel MIN i MAX temperatura (vežba 2)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pronađi najnižu i najvišu dnevnu temperaturu u [14, 19, 22, 17, 25, 16].",
+    "initialCode": "t = [14, 19, 22, 17, 25, 16]\n",
+    "solution": {
+      "code": "t = [14, 19, 22, 17, 25, 16]\nprint(\"MIN:\", min(t), \"MAX:\", max(t))",
+      "explanation": "Ekvivalent =MIN() i =MAX() u Excel/Calc-u."
+    }
+  },
+  {
+    "id": "prim-lako-12",
+    "number": 12,
+    "title": "12. Excel IF funkcija (Položio / Pao) (vežba 2)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za poene [45, 72, 38, 90] primeni pravilo >= 50 -> 'Položio', inače 'Pao'.",
+    "initialCode": "poeni = [45, 72, 38, 90]\n",
+    "solution": {
+      "code": "poeni = [45, 72, 38, 90]\nprint([\"Položio\" if p>=50 else \"Pao\" for p in poeni])",
+      "explanation": "Ekvivalent =IF(A1>=50, \"Položio\", \"Pao\")."
+    }
+  },
+  {
+    "id": "prim-lako-13",
+    "number": 13,
+    "title": "13. Excel COUNTIF (Broj odličnih) (vežba 2)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Prebroj koliko vrednosti u [5,4,5,3,5,4] je jednako 5.",
+    "initialCode": "ocene = [5, 4, 5, 3, 5, 4]\n",
+    "solution": {
+      "code": "ocene = [5, 4, 5, 3, 5, 4]\nprint(\"COUNTIF(=5):\", sum(1 for x in ocene if x == 5))",
+      "explanation": "Ekvivalent =COUNTIF(A1:A6, 5)."
+    }
+  },
+  {
+    "id": "prim-lako-14",
+    "number": 14,
+    "title": "14. Vreme preuzimanja fajla (Mbps) (vežba 2)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj za koliko sekundi se preuzima fajl od 100 MB brzinom 80 Mbps (1 B = 8 b).",
+    "initialCode": "mb, mbps = 100, 80\n",
+    "solution": {
+      "code": "mb, mbps = 100, 80\nsek = (mb * 8) / mbps\nprint(f\"Vreme: {sek:.1f} sekundi\")",
+      "explanation": "Pazi na razliku između bajta (B) i bita (b)!"
+    }
+  },
+  {
+    "id": "prim-lako-15",
+    "number": 15,
+    "title": "15. IKT: Konverzija MB u KB i GB (vežba 3)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pretvori 2048 MB u GB i KB (1 GB = 1024 MB).",
+    "initialCode": "mb = 2048\n",
+    "solution": {
+      "code": "mb = 2048\nprint(\"GB:\", mb / 1024, \"KB:\", mb * 1024)",
+      "explanation": "Binarne jedinice memorije rastu faktorom 1024."
+    }
+  },
+  {
+    "id": "prim-lako-16",
+    "number": 16,
+    "title": "16. IKT: Pretvaranje broja u binarni i heksadekadni (vežba 3)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Ispiši binarni i heksadekadni zapis decimalnog broja 255.",
+    "initialCode": "n = 255\n",
+    "solution": {
+      "code": "n = 255\nprint(\"Bin:\", bin(n)[2:], \"Hex:\", hex(n)[2:].upper())",
+      "explanation": "1 bajt (8 bitova) ima maksimalnu vrednost 255 = FF."
+    }
+  },
+  {
+    "id": "prim-lako-17",
+    "number": 17,
+    "title": "17. Excel SUM i AVERAGE (simulacija kolone) (vežba 3)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj SUM i AVERAGE kolone troškova [1200, 850, 450, 1500].",
+    "initialCode": "kolona = [1200, 850, 450, 1500]\n",
+    "solution": {
+      "code": "kolona = [1200, 850, 450, 1500]\nprint(\"SUM:\", sum(kolona), \"AVERAGE:\", sum(kolona)/len(kolona))",
+      "explanation": "Ekvivalent =SUM(A1:A4) i =AVERAGE(A1:A4)."
+    }
+  },
+  {
+    "id": "prim-lako-18",
+    "number": 18,
+    "title": "18. Excel MIN i MAX temperatura (vežba 3)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pronađi najnižu i najvišu dnevnu temperaturu u [14, 19, 22, 17, 25, 16].",
+    "initialCode": "t = [14, 19, 22, 17, 25, 16]\n",
+    "solution": {
+      "code": "t = [14, 19, 22, 17, 25, 16]\nprint(\"MIN:\", min(t), \"MAX:\", max(t))",
+      "explanation": "Ekvivalent =MIN() i =MAX() u Excel/Calc-u."
+    }
+  },
+  {
+    "id": "prim-lako-19",
+    "number": 19,
+    "title": "19. Excel IF funkcija (Položio / Pao) (vežba 3)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za poene [45, 72, 38, 90] primeni pravilo >= 50 -> 'Položio', inače 'Pao'.",
+    "initialCode": "poeni = [45, 72, 38, 90]\n",
+    "solution": {
+      "code": "poeni = [45, 72, 38, 90]\nprint([\"Položio\" if p>=50 else \"Pao\" for p in poeni])",
+      "explanation": "Ekvivalent =IF(A1>=50, \"Položio\", \"Pao\")."
+    }
+  },
+  {
+    "id": "prim-lako-20",
+    "number": 20,
+    "title": "20. Excel COUNTIF (Broj odličnih) (vežba 3)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Prebroj koliko vrednosti u [5,4,5,3,5,4] je jednako 5.",
+    "initialCode": "ocene = [5, 4, 5, 3, 5, 4]\n",
+    "solution": {
+      "code": "ocene = [5, 4, 5, 3, 5, 4]\nprint(\"COUNTIF(=5):\", sum(1 for x in ocene if x == 5))",
+      "explanation": "Ekvivalent =COUNTIF(A1:A6, 5)."
+    }
+  },
+  {
+    "id": "prim-lako-21",
+    "number": 21,
+    "title": "21. Vreme preuzimanja fajla (Mbps) (vežba 3)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj za koliko sekundi se preuzima fajl od 100 MB brzinom 80 Mbps (1 B = 8 b).",
+    "initialCode": "mb, mbps = 100, 80\n",
+    "solution": {
+      "code": "mb, mbps = 100, 80\nsek = (mb * 8) / mbps\nprint(f\"Vreme: {sek:.1f} sekundi\")",
+      "explanation": "Pazi na razliku između bajta (B) i bita (b)!"
+    }
+  },
+  {
+    "id": "prim-lako-22",
+    "number": 22,
+    "title": "22. IKT: Konverzija MB u KB i GB (vežba 4)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pretvori 2048 MB u GB i KB (1 GB = 1024 MB).",
+    "initialCode": "mb = 2048\n",
+    "solution": {
+      "code": "mb = 2048\nprint(\"GB:\", mb / 1024, \"KB:\", mb * 1024)",
+      "explanation": "Binarne jedinice memorije rastu faktorom 1024."
+    }
+  },
+  {
+    "id": "prim-lako-23",
+    "number": 23,
+    "title": "23. IKT: Pretvaranje broja u binarni i heksadekadni (vežba 4)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Ispiši binarni i heksadekadni zapis decimalnog broja 255.",
+    "initialCode": "n = 255\n",
+    "solution": {
+      "code": "n = 255\nprint(\"Bin:\", bin(n)[2:], \"Hex:\", hex(n)[2:].upper())",
+      "explanation": "1 bajt (8 bitova) ima maksimalnu vrednost 255 = FF."
+    }
+  },
+  {
+    "id": "prim-lako-24",
+    "number": 24,
+    "title": "24. Excel SUM i AVERAGE (simulacija kolone) (vežba 4)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj SUM i AVERAGE kolone troškova [1200, 850, 450, 1500].",
+    "initialCode": "kolona = [1200, 850, 450, 1500]\n",
+    "solution": {
+      "code": "kolona = [1200, 850, 450, 1500]\nprint(\"SUM:\", sum(kolona), \"AVERAGE:\", sum(kolona)/len(kolona))",
+      "explanation": "Ekvivalent =SUM(A1:A4) i =AVERAGE(A1:A4)."
+    }
+  },
+  {
+    "id": "prim-lako-25",
+    "number": 25,
+    "title": "25. Excel MIN i MAX temperatura (vežba 4)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pronađi najnižu i najvišu dnevnu temperaturu u [14, 19, 22, 17, 25, 16].",
+    "initialCode": "t = [14, 19, 22, 17, 25, 16]\n",
+    "solution": {
+      "code": "t = [14, 19, 22, 17, 25, 16]\nprint(\"MIN:\", min(t), \"MAX:\", max(t))",
+      "explanation": "Ekvivalent =MIN() i =MAX() u Excel/Calc-u."
+    }
+  },
+  {
+    "id": "prim-lako-26",
+    "number": 26,
+    "title": "26. Excel IF funkcija (Položio / Pao) (vežba 4)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za poene [45, 72, 38, 90] primeni pravilo >= 50 -> 'Položio', inače 'Pao'.",
+    "initialCode": "poeni = [45, 72, 38, 90]\n",
+    "solution": {
+      "code": "poeni = [45, 72, 38, 90]\nprint([\"Položio\" if p>=50 else \"Pao\" for p in poeni])",
+      "explanation": "Ekvivalent =IF(A1>=50, \"Položio\", \"Pao\")."
+    }
+  },
+  {
+    "id": "prim-lako-27",
+    "number": 27,
+    "title": "27. Excel COUNTIF (Broj odličnih) (vežba 4)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Prebroj koliko vrednosti u [5,4,5,3,5,4] je jednako 5.",
+    "initialCode": "ocene = [5, 4, 5, 3, 5, 4]\n",
+    "solution": {
+      "code": "ocene = [5, 4, 5, 3, 5, 4]\nprint(\"COUNTIF(=5):\", sum(1 for x in ocene if x == 5))",
+      "explanation": "Ekvivalent =COUNTIF(A1:A6, 5)."
+    }
+  },
+  {
+    "id": "prim-lako-28",
+    "number": 28,
+    "title": "28. Vreme preuzimanja fajla (Mbps) (vežba 4)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj za koliko sekundi se preuzima fajl od 100 MB brzinom 80 Mbps (1 B = 8 b).",
+    "initialCode": "mb, mbps = 100, 80\n",
+    "solution": {
+      "code": "mb, mbps = 100, 80\nsek = (mb * 8) / mbps\nprint(f\"Vreme: {sek:.1f} sekundi\")",
+      "explanation": "Pazi na razliku između bajta (B) i bita (b)!"
+    }
+  },
+  {
+    "id": "prim-lako-29",
+    "number": 29,
+    "title": "29. IKT: Konverzija MB u KB i GB (vežba 5)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pretvori 2048 MB u GB i KB (1 GB = 1024 MB).",
+    "initialCode": "mb = 2048\n",
+    "solution": {
+      "code": "mb = 2048\nprint(\"GB:\", mb / 1024, \"KB:\", mb * 1024)",
+      "explanation": "Binarne jedinice memorije rastu faktorom 1024."
+    }
+  },
+  {
+    "id": "prim-lako-30",
+    "number": 30,
+    "title": "30. IKT: Pretvaranje broja u binarni i heksadekadni (vežba 5)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Ispiši binarni i heksadekadni zapis decimalnog broja 255.",
+    "initialCode": "n = 255\n",
+    "solution": {
+      "code": "n = 255\nprint(\"Bin:\", bin(n)[2:], \"Hex:\", hex(n)[2:].upper())",
+      "explanation": "1 bajt (8 bitova) ima maksimalnu vrednost 255 = FF."
+    }
+  },
+  {
+    "id": "prim-lako-31",
+    "number": 31,
+    "title": "31. Excel SUM i AVERAGE (simulacija kolone) (vežba 5)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj SUM i AVERAGE kolone troškova [1200, 850, 450, 1500].",
+    "initialCode": "kolona = [1200, 850, 450, 1500]\n",
+    "solution": {
+      "code": "kolona = [1200, 850, 450, 1500]\nprint(\"SUM:\", sum(kolona), \"AVERAGE:\", sum(kolona)/len(kolona))",
+      "explanation": "Ekvivalent =SUM(A1:A4) i =AVERAGE(A1:A4)."
+    }
+  },
+  {
+    "id": "prim-lako-32",
+    "number": 32,
+    "title": "32. Excel MIN i MAX temperatura (vežba 5)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Pronađi najnižu i najvišu dnevnu temperaturu u [14, 19, 22, 17, 25, 16].",
+    "initialCode": "t = [14, 19, 22, 17, 25, 16]\n",
+    "solution": {
+      "code": "t = [14, 19, 22, 17, 25, 16]\nprint(\"MIN:\", min(t), \"MAX:\", max(t))",
+      "explanation": "Ekvivalent =MIN() i =MAX() u Excel/Calc-u."
+    }
+  },
+  {
+    "id": "prim-lako-33",
+    "number": 33,
+    "title": "33. Excel IF funkcija (Položio / Pao) (vežba 5)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Za poene [45, 72, 38, 90] primeni pravilo >= 50 -> 'Položio', inače 'Pao'.",
+    "initialCode": "poeni = [45, 72, 38, 90]\n",
+    "solution": {
+      "code": "poeni = [45, 72, 38, 90]\nprint([\"Položio\" if p>=50 else \"Pao\" for p in poeni])",
+      "explanation": "Ekvivalent =IF(A1>=50, \"Položio\", \"Pao\")."
+    }
+  },
+  {
+    "id": "prim-lako-34",
+    "number": 34,
+    "title": "34. Excel COUNTIF (Broj odličnih) (vežba 5)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Prebroj koliko vrednosti u [5,4,5,3,5,4] je jednako 5.",
+    "initialCode": "ocene = [5, 4, 5, 3, 5, 4]\n",
+    "solution": {
+      "code": "ocene = [5, 4, 5, 3, 5, 4]\nprint(\"COUNTIF(=5):\", sum(1 for x in ocene if x == 5))",
+      "explanation": "Ekvivalent =COUNTIF(A1:A6, 5)."
+    }
+  },
+  {
+    "id": "prim-lako-35",
+    "number": 35,
+    "title": "35. Vreme preuzimanja fajla (Mbps) (vežba 5)",
+    "category": "Primena",
+    "difficulty": "Lako",
+    "mode": "python",
+    "description": "Izračunaj za koliko sekundi se preuzima fajl od 100 MB brzinom 80 Mbps (1 B = 8 b).",
+    "initialCode": "mb, mbps = 100, 80\n",
+    "solution": {
+      "code": "mb, mbps = 100, 80\nsek = (mb * 8) / mbps\nprint(f\"Vreme: {sek:.1f} sekundi\")",
+      "explanation": "Pazi na razliku između bajta (B) i bita (b)!"
+    }
+  },
+  {
+    "id": "prim-sred-36",
+    "number": 36,
+    "title": "36. Excel Apsolutna adresa ($B$1 — kurs EUR)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Preračunaj cene u EUR [10, 25, 40] u RSD koristeći fiksni kurs 117.2.",
+    "initialCode": "kurs = 117.2\ncene_eur = [10, 25, 40]\n",
+    "solution": {
+      "code": "kurs = 117.2\ncene_eur = [10, 25, 40]\nprint([round(c * kurs, 2) for c in cene_eur])",
+      "explanation": "Fiksna ćelija $B$1 odgovara konstanti u programu."
+    }
+  },
+  {
+    "id": "prim-sred-37",
+    "number": 37,
+    "title": "37. Excel SUMIF (Zbir po kategoriji)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Saberi samo troškove kategorije 'Hrana' iz tabele (kategorija, iznos).",
+    "initialCode": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\n",
+    "solution": {
+      "code": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\nprint(\"SUMIF Hrana:\", sum(v for k, v in t if k == \"Hrana\"))",
+      "explanation": "Ekvivalent =SUMIF(A1:A4, \"Hrana\", B1:B4)."
+    }
+  },
+  {
+    "id": "prim-sred-38",
+    "number": 38,
+    "title": "38. Excel VLOOKUP (Pretraga šifre proizvoda)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi cenu proizvoda šifre 'P02' u šifarniku.",
+    "initialCode": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\n",
+    "solution": {
+      "code": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\nprint(\"VLOOKUP P02:\", sifarnik.get(\"P02\", \"#N/A\"))",
+      "explanation": "VLOOKUP u tabelama radi kao pretraga u rečniku."
+    }
+  },
+  {
+    "id": "prim-sred-39",
+    "number": 39,
+    "title": "39. Otvoreni podaci: Parsiranje CSV tabele",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz CSV teksta gradova izračunaj ukupan broj stanovnika.",
+    "initialCode": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\n",
+    "solution": {
+      "code": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\nredovi = [r.split(\",\") for r in csv_data.splitlines()[1:]]\nprint(\"Ukupno:\", sum(int(r[1]) for r in redovi))",
+      "explanation": "CSV je najčešći format otvorenih podataka."
+    }
+  },
+  {
+    "id": "prim-sred-40",
+    "number": 40,
+    "title": "40. Otvoreni podaci: JSON analiza kvaliteta vazduha",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz JSON niza merenja PM2.5 pronađi grad sa najčistijim vazduhom.",
+    "initialCode": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\n",
+    "solution": {
+      "code": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\nd = json.loads(j)\nnajcistiji = min(d, key=lambda x: x[\"pm25\"])\nprint(\"Najčistiji:\", najcistiji)",
+      "explanation": "JSON format za moderne otvorene API-je."
+    }
+  },
+  {
+    "id": "prim-sred-41",
+    "number": 41,
+    "title": "41. Bezbednost: Provera jačine lozinke",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Oceni lozinku (Slaba/Srednja/Jaka) po dužini i vrstama karaktera.",
+    "initialCode": "lozinka = \"Gimnazija#2026\"\n",
+    "solution": {
+      "code": "lozinka = \"Gimnazija#2026\"\nscore = (len(lozinka)>=10) + any(c.isupper() for c in lozinka) + any(c.isdigit() for c in lozinka) + any(not c.isalnum() for c in lozinka)\nprint(\"Ocena:\", [\"Slaba\",\"Slaba\",\"Srednja\",\"Dobra\",\"Jaka\"][score])",
+      "explanation": "Digitalna bezbednost u I razredu."
+    }
+  },
+  {
+    "id": "prim-sred-42",
+    "number": 42,
+    "title": "42. Putanje datoteka i ekstenzije",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Razdvoj naziv fajla i ekstenziju za ['referat.docx','tabela.xlsx','podaci.csv'].",
+    "initialCode": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\n",
+    "solution": {
+      "code": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\nfor f in fajlovi:\n    ime, ext = f.rsplit(\".\", 1)\n    print(f\"{ime} -> .{ext}\")",
+      "explanation": "Organizacija datoteka u operativnom sistemu."
+    }
+  },
+  {
+    "id": "prim-sred-43",
+    "number": 43,
+    "title": "43. Excel Apsolutna adresa ($B$1 — kurs EUR) (zadatak 2)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Preračunaj cene u EUR [10, 25, 40] u RSD koristeći fiksni kurs 117.2.",
+    "initialCode": "kurs = 117.2\ncene_eur = [10, 25, 40]\n",
+    "solution": {
+      "code": "kurs = 117.2\ncene_eur = [10, 25, 40]\nprint([round(c * kurs, 2) for c in cene_eur])",
+      "explanation": "Fiksna ćelija $B$1 odgovara konstanti u programu."
+    }
+  },
+  {
+    "id": "prim-sred-44",
+    "number": 44,
+    "title": "44. Excel SUMIF (Zbir po kategoriji) (zadatak 2)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Saberi samo troškove kategorije 'Hrana' iz tabele (kategorija, iznos).",
+    "initialCode": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\n",
+    "solution": {
+      "code": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\nprint(\"SUMIF Hrana:\", sum(v for k, v in t if k == \"Hrana\"))",
+      "explanation": "Ekvivalent =SUMIF(A1:A4, \"Hrana\", B1:B4)."
+    }
+  },
+  {
+    "id": "prim-sred-45",
+    "number": 45,
+    "title": "45. Excel VLOOKUP (Pretraga šifre proizvoda) (zadatak 2)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi cenu proizvoda šifre 'P02' u šifarniku.",
+    "initialCode": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\n",
+    "solution": {
+      "code": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\nprint(\"VLOOKUP P02:\", sifarnik.get(\"P02\", \"#N/A\"))",
+      "explanation": "VLOOKUP u tabelama radi kao pretraga u rečniku."
+    }
+  },
+  {
+    "id": "prim-sred-46",
+    "number": 46,
+    "title": "46. Otvoreni podaci: Parsiranje CSV tabele (zadatak 2)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz CSV teksta gradova izračunaj ukupan broj stanovnika.",
+    "initialCode": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\n",
+    "solution": {
+      "code": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\nredovi = [r.split(\",\") for r in csv_data.splitlines()[1:]]\nprint(\"Ukupno:\", sum(int(r[1]) for r in redovi))",
+      "explanation": "CSV je najčešći format otvorenih podataka."
+    }
+  },
+  {
+    "id": "prim-sred-47",
+    "number": 47,
+    "title": "47. Otvoreni podaci: JSON analiza kvaliteta vazduha (zadatak 2)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz JSON niza merenja PM2.5 pronađi grad sa najčistijim vazduhom.",
+    "initialCode": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\n",
+    "solution": {
+      "code": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\nd = json.loads(j)\nnajcistiji = min(d, key=lambda x: x[\"pm25\"])\nprint(\"Najčistiji:\", najcistiji)",
+      "explanation": "JSON format za moderne otvorene API-je."
+    }
+  },
+  {
+    "id": "prim-sred-48",
+    "number": 48,
+    "title": "48. Bezbednost: Provera jačine lozinke (zadatak 2)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Oceni lozinku (Slaba/Srednja/Jaka) po dužini i vrstama karaktera.",
+    "initialCode": "lozinka = \"Gimnazija#2026\"\n",
+    "solution": {
+      "code": "lozinka = \"Gimnazija#2026\"\nscore = (len(lozinka)>=10) + any(c.isupper() for c in lozinka) + any(c.isdigit() for c in lozinka) + any(not c.isalnum() for c in lozinka)\nprint(\"Ocena:\", [\"Slaba\",\"Slaba\",\"Srednja\",\"Dobra\",\"Jaka\"][score])",
+      "explanation": "Digitalna bezbednost u I razredu."
+    }
+  },
+  {
+    "id": "prim-sred-49",
+    "number": 49,
+    "title": "49. Putanje datoteka i ekstenzije (zadatak 2)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Razdvoj naziv fajla i ekstenziju za ['referat.docx','tabela.xlsx','podaci.csv'].",
+    "initialCode": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\n",
+    "solution": {
+      "code": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\nfor f in fajlovi:\n    ime, ext = f.rsplit(\".\", 1)\n    print(f\"{ime} -> .{ext}\")",
+      "explanation": "Organizacija datoteka u operativnom sistemu."
+    }
+  },
+  {
+    "id": "prim-sred-50",
+    "number": 50,
+    "title": "50. Excel Apsolutna adresa ($B$1 — kurs EUR) (zadatak 3)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Preračunaj cene u EUR [10, 25, 40] u RSD koristeći fiksni kurs 117.2.",
+    "initialCode": "kurs = 117.2\ncene_eur = [10, 25, 40]\n",
+    "solution": {
+      "code": "kurs = 117.2\ncene_eur = [10, 25, 40]\nprint([round(c * kurs, 2) for c in cene_eur])",
+      "explanation": "Fiksna ćelija $B$1 odgovara konstanti u programu."
+    }
+  },
+  {
+    "id": "prim-sred-51",
+    "number": 51,
+    "title": "51. Excel SUMIF (Zbir po kategoriji) (zadatak 3)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Saberi samo troškove kategorije 'Hrana' iz tabele (kategorija, iznos).",
+    "initialCode": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\n",
+    "solution": {
+      "code": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\nprint(\"SUMIF Hrana:\", sum(v for k, v in t if k == \"Hrana\"))",
+      "explanation": "Ekvivalent =SUMIF(A1:A4, \"Hrana\", B1:B4)."
+    }
+  },
+  {
+    "id": "prim-sred-52",
+    "number": 52,
+    "title": "52. Excel VLOOKUP (Pretraga šifre proizvoda) (zadatak 3)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi cenu proizvoda šifre 'P02' u šifarniku.",
+    "initialCode": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\n",
+    "solution": {
+      "code": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\nprint(\"VLOOKUP P02:\", sifarnik.get(\"P02\", \"#N/A\"))",
+      "explanation": "VLOOKUP u tabelama radi kao pretraga u rečniku."
+    }
+  },
+  {
+    "id": "prim-sred-53",
+    "number": 53,
+    "title": "53. Otvoreni podaci: Parsiranje CSV tabele (zadatak 3)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz CSV teksta gradova izračunaj ukupan broj stanovnika.",
+    "initialCode": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\n",
+    "solution": {
+      "code": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\nredovi = [r.split(\",\") for r in csv_data.splitlines()[1:]]\nprint(\"Ukupno:\", sum(int(r[1]) for r in redovi))",
+      "explanation": "CSV je najčešći format otvorenih podataka."
+    }
+  },
+  {
+    "id": "prim-sred-54",
+    "number": 54,
+    "title": "54. Otvoreni podaci: JSON analiza kvaliteta vazduha (zadatak 3)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz JSON niza merenja PM2.5 pronađi grad sa najčistijim vazduhom.",
+    "initialCode": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\n",
+    "solution": {
+      "code": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\nd = json.loads(j)\nnajcistiji = min(d, key=lambda x: x[\"pm25\"])\nprint(\"Najčistiji:\", najcistiji)",
+      "explanation": "JSON format za moderne otvorene API-je."
+    }
+  },
+  {
+    "id": "prim-sred-55",
+    "number": 55,
+    "title": "55. Bezbednost: Provera jačine lozinke (zadatak 3)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Oceni lozinku (Slaba/Srednja/Jaka) po dužini i vrstama karaktera.",
+    "initialCode": "lozinka = \"Gimnazija#2026\"\n",
+    "solution": {
+      "code": "lozinka = \"Gimnazija#2026\"\nscore = (len(lozinka)>=10) + any(c.isupper() for c in lozinka) + any(c.isdigit() for c in lozinka) + any(not c.isalnum() for c in lozinka)\nprint(\"Ocena:\", [\"Slaba\",\"Slaba\",\"Srednja\",\"Dobra\",\"Jaka\"][score])",
+      "explanation": "Digitalna bezbednost u I razredu."
+    }
+  },
+  {
+    "id": "prim-sred-56",
+    "number": 56,
+    "title": "56. Putanje datoteka i ekstenzije (zadatak 3)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Razdvoj naziv fajla i ekstenziju za ['referat.docx','tabela.xlsx','podaci.csv'].",
+    "initialCode": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\n",
+    "solution": {
+      "code": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\nfor f in fajlovi:\n    ime, ext = f.rsplit(\".\", 1)\n    print(f\"{ime} -> .{ext}\")",
+      "explanation": "Organizacija datoteka u operativnom sistemu."
+    }
+  },
+  {
+    "id": "prim-sred-57",
+    "number": 57,
+    "title": "57. Excel Apsolutna adresa ($B$1 — kurs EUR) (zadatak 4)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Preračunaj cene u EUR [10, 25, 40] u RSD koristeći fiksni kurs 117.2.",
+    "initialCode": "kurs = 117.2\ncene_eur = [10, 25, 40]\n",
+    "solution": {
+      "code": "kurs = 117.2\ncene_eur = [10, 25, 40]\nprint([round(c * kurs, 2) for c in cene_eur])",
+      "explanation": "Fiksna ćelija $B$1 odgovara konstanti u programu."
+    }
+  },
+  {
+    "id": "prim-sred-58",
+    "number": 58,
+    "title": "58. Excel SUMIF (Zbir po kategoriji) (zadatak 4)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Saberi samo troškove kategorije 'Hrana' iz tabele (kategorija, iznos).",
+    "initialCode": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\n",
+    "solution": {
+      "code": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\nprint(\"SUMIF Hrana:\", sum(v for k, v in t if k == \"Hrana\"))",
+      "explanation": "Ekvivalent =SUMIF(A1:A4, \"Hrana\", B1:B4)."
+    }
+  },
+  {
+    "id": "prim-sred-59",
+    "number": 59,
+    "title": "59. Excel VLOOKUP (Pretraga šifre proizvoda) (zadatak 4)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi cenu proizvoda šifre 'P02' u šifarniku.",
+    "initialCode": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\n",
+    "solution": {
+      "code": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\nprint(\"VLOOKUP P02:\", sifarnik.get(\"P02\", \"#N/A\"))",
+      "explanation": "VLOOKUP u tabelama radi kao pretraga u rečniku."
+    }
+  },
+  {
+    "id": "prim-sred-60",
+    "number": 60,
+    "title": "60. Otvoreni podaci: Parsiranje CSV tabele (zadatak 4)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz CSV teksta gradova izračunaj ukupan broj stanovnika.",
+    "initialCode": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\n",
+    "solution": {
+      "code": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\nredovi = [r.split(\",\") for r in csv_data.splitlines()[1:]]\nprint(\"Ukupno:\", sum(int(r[1]) for r in redovi))",
+      "explanation": "CSV je najčešći format otvorenih podataka."
+    }
+  },
+  {
+    "id": "prim-sred-61",
+    "number": 61,
+    "title": "61. Otvoreni podaci: JSON analiza kvaliteta vazduha (zadatak 4)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz JSON niza merenja PM2.5 pronađi grad sa najčistijim vazduhom.",
+    "initialCode": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\n",
+    "solution": {
+      "code": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\nd = json.loads(j)\nnajcistiji = min(d, key=lambda x: x[\"pm25\"])\nprint(\"Najčistiji:\", najcistiji)",
+      "explanation": "JSON format za moderne otvorene API-je."
+    }
+  },
+  {
+    "id": "prim-sred-62",
+    "number": 62,
+    "title": "62. Bezbednost: Provera jačine lozinke (zadatak 4)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Oceni lozinku (Slaba/Srednja/Jaka) po dužini i vrstama karaktera.",
+    "initialCode": "lozinka = \"Gimnazija#2026\"\n",
+    "solution": {
+      "code": "lozinka = \"Gimnazija#2026\"\nscore = (len(lozinka)>=10) + any(c.isupper() for c in lozinka) + any(c.isdigit() for c in lozinka) + any(not c.isalnum() for c in lozinka)\nprint(\"Ocena:\", [\"Slaba\",\"Slaba\",\"Srednja\",\"Dobra\",\"Jaka\"][score])",
+      "explanation": "Digitalna bezbednost u I razredu."
+    }
+  },
+  {
+    "id": "prim-sred-63",
+    "number": 63,
+    "title": "63. Putanje datoteka i ekstenzije (zadatak 4)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Razdvoj naziv fajla i ekstenziju za ['referat.docx','tabela.xlsx','podaci.csv'].",
+    "initialCode": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\n",
+    "solution": {
+      "code": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\nfor f in fajlovi:\n    ime, ext = f.rsplit(\".\", 1)\n    print(f\"{ime} -> .{ext}\")",
+      "explanation": "Organizacija datoteka u operativnom sistemu."
+    }
+  },
+  {
+    "id": "prim-sred-64",
+    "number": 64,
+    "title": "64. Excel Apsolutna adresa ($B$1 — kurs EUR) (zadatak 5)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Preračunaj cene u EUR [10, 25, 40] u RSD koristeći fiksni kurs 117.2.",
+    "initialCode": "kurs = 117.2\ncene_eur = [10, 25, 40]\n",
+    "solution": {
+      "code": "kurs = 117.2\ncene_eur = [10, 25, 40]\nprint([round(c * kurs, 2) for c in cene_eur])",
+      "explanation": "Fiksna ćelija $B$1 odgovara konstanti u programu."
+    }
+  },
+  {
+    "id": "prim-sred-65",
+    "number": 65,
+    "title": "65. Excel SUMIF (Zbir po kategoriji) (zadatak 5)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Saberi samo troškove kategorije 'Hrana' iz tabele (kategorija, iznos).",
+    "initialCode": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\n",
+    "solution": {
+      "code": "t = [(\"Hrana\",800),(\"Prevoz\",300),(\"Hrana\",1200),(\"Knjige\",950)]\nprint(\"SUMIF Hrana:\", sum(v for k, v in t if k == \"Hrana\"))",
+      "explanation": "Ekvivalent =SUMIF(A1:A4, \"Hrana\", B1:B4)."
+    }
+  },
+  {
+    "id": "prim-sred-66",
+    "number": 66,
+    "title": "66. Excel VLOOKUP (Pretraga šifre proizvoda) (zadatak 5)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Pronađi cenu proizvoda šifre 'P02' u šifarniku.",
+    "initialCode": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\n",
+    "solution": {
+      "code": "sifarnik = {\"P01\": 450, \"P02\": 1290, \"P03\": 890}\nprint(\"VLOOKUP P02:\", sifarnik.get(\"P02\", \"#N/A\"))",
+      "explanation": "VLOOKUP u tabelama radi kao pretraga u rečniku."
+    }
+  },
+  {
+    "id": "prim-sred-67",
+    "number": 67,
+    "title": "67. Otvoreni podaci: Parsiranje CSV tabele (zadatak 5)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz CSV teksta gradova izračunaj ukupan broj stanovnika.",
+    "initialCode": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\n",
+    "solution": {
+      "code": "csv_data = \"Grad,Stanovnici\\nBeograd,1380000\\nNovi Sad,368000\\nNiš,250000\"\nredovi = [r.split(\",\") for r in csv_data.splitlines()[1:]]\nprint(\"Ukupno:\", sum(int(r[1]) for r in redovi))",
+      "explanation": "CSV je najčešći format otvorenih podataka."
+    }
+  },
+  {
+    "id": "prim-sred-68",
+    "number": 68,
+    "title": "68. Otvoreni podaci: JSON analiza kvaliteta vazduha (zadatak 5)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Iz JSON niza merenja PM2.5 pronađi grad sa najčistijim vazduhom.",
+    "initialCode": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\n",
+    "solution": {
+      "code": "import json\nj = '[{\"grad\":\"Bg\",\"pm25\":32},{\"grad\":\"Zlatibor\",\"pm25\":8},{\"grad\":\"Niš\",\"pm25\":27}]'\nd = json.loads(j)\nnajcistiji = min(d, key=lambda x: x[\"pm25\"])\nprint(\"Najčistiji:\", najcistiji)",
+      "explanation": "JSON format za moderne otvorene API-je."
+    }
+  },
+  {
+    "id": "prim-sred-69",
+    "number": 69,
+    "title": "69. Bezbednost: Provera jačine lozinke (zadatak 5)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Oceni lozinku (Slaba/Srednja/Jaka) po dužini i vrstama karaktera.",
+    "initialCode": "lozinka = \"Gimnazija#2026\"\n",
+    "solution": {
+      "code": "lozinka = \"Gimnazija#2026\"\nscore = (len(lozinka)>=10) + any(c.isupper() for c in lozinka) + any(c.isdigit() for c in lozinka) + any(not c.isalnum() for c in lozinka)\nprint(\"Ocena:\", [\"Slaba\",\"Slaba\",\"Srednja\",\"Dobra\",\"Jaka\"][score])",
+      "explanation": "Digitalna bezbednost u I razredu."
+    }
+  },
+  {
+    "id": "prim-sred-70",
+    "number": 70,
+    "title": "70. Putanje datoteka i ekstenzije (zadatak 5)",
+    "category": "Primena",
+    "difficulty": "Srednje",
+    "mode": "python",
+    "description": "Razdvoj naziv fajla i ekstenziju za ['referat.docx','tabela.xlsx','podaci.csv'].",
+    "initialCode": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\n",
+    "solution": {
+      "code": "fajlovi = [\"referat.docx\", \"tabela.xlsx\", \"podaci.csv\"]\nfor f in fajlovi:\n    ime, ext = f.rsplit(\".\", 1)\n    print(f\"{ime} -> .{ext}\")",
+      "explanation": "Organizacija datoteka u operativnom sistemu."
+    }
+  },
+  {
+    "id": "prim-tesko-71",
+    "number": 71,
+    "title": "71. Pivot tabela u Python-u (Zbir prodaje po gradu i kvartalu)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi Pivot agregaciju prodaje po gradu iz liste transakcija.",
+    "initialCode": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\n",
+    "solution": {
+      "code": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\npivot = {}\nfor grad, q, iznos in prodaja:\n    pivot.setdefault(grad, {})[q] = pivot.get(grad, {}).get(q, 0) + iznos\nprint(pivot)",
+      "explanation": "Pivot tabela sažima velike skupove podataka po dve dimenzije."
+    }
+  },
+  {
+    "id": "prim-tesko-72",
+    "number": 72,
+    "title": "72. Čišćenje prljavih otvorenih podataka (Data Cleaning)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Očisti listu zapisa sa praznim vrednostima i lošim razmacima pa izračunaj tačan prosek.",
+    "initialCode": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\n",
+    "solution": {
+      "code": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\ncisto = []\nfor x in sirovo:\n    try: cisto.append(float(str(x).strip()))\n    except ValueError: pass\nprint(\"Očišćeno:\", cisto, \"Prosek:\", round(sum(cisto)/len(cisto), 2))",
+      "explanation": "Realni otvoreni podaci uvek zahtevaju čišćenje pre analize."
+    }
+  },
+  {
+    "id": "prim-tesko-73",
+    "number": 73,
+    "title": "73. Vizuelizacija podataka (ASCII Stubičasti grafikon)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Nacrtaj tekstualni stubičasti grafikon broja učenika po smeru.",
+    "initialCode": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\n",
+    "solution": {
+      "code": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\nfor k, v in smerovi.items():\n    print(f\"{k:<10} | \" + \"█\" * (v // 2) + f\" ({v})\")",
+      "explanation": "Vizuelizacija čini trendove odmah uočljivim."
+    }
+  },
+  {
+    "id": "prim-tesko-74",
+    "number": 74,
+    "title": "74. Konverzija CSV u JSON (ETL mini-pajplajn)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pretvori CSV izveštaj u strukturisani JSON dokument.",
+    "initialCode": "csv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\n",
+    "solution": {
+      "code": "import json\ncsv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\nlinije = [l.split(\",\") for l in csv_txt.splitlines()]\nhed, redovi = linije[0], linije[1:]\nobj = [dict(zip(hed, r)) for r in redovi]\nprint(json.dumps(obj, ensure_ascii=False, indent=2))",
+      "explanation": "Transformacija formata podataka (ETL)."
+    }
+  },
+  {
+    "id": "prim-tesko-75",
+    "number": 75,
+    "title": "75. Detekcija anomalija (Outlieri u merenjima)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi merenja koja odstupaju više od 2x od proseka u [20, 21, 19, 22, 95, 20].",
+    "initialCode": "m = [20, 21, 19, 22, 95, 20]\n",
+    "solution": {
+      "code": "m = [20, 21, 19, 22, 95, 20]\nmed = sorted(m)[len(m)//2]\nanomalije = [x for x in m if abs(x - med) > med]\nprint(\"Medijana:\", med, \"Anomalije:\", anomalije)",
+      "explanation": "Medijana je otporna na ekstremne vrednosti (outliere)."
+    }
+  },
+  {
+    "id": "prim-tesko-76",
+    "number": 76,
+    "title": "76. Pivot tabela u Python-u (Zbir prodaje po gradu i kvartalu) (projekat 2)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi Pivot agregaciju prodaje po gradu iz liste transakcija.",
+    "initialCode": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\n",
+    "solution": {
+      "code": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\npivot = {}\nfor grad, q, iznos in prodaja:\n    pivot.setdefault(grad, {})[q] = pivot.get(grad, {}).get(q, 0) + iznos\nprint(pivot)",
+      "explanation": "Pivot tabela sažima velike skupove podataka po dve dimenzije."
+    }
+  },
+  {
+    "id": "prim-tesko-77",
+    "number": 77,
+    "title": "77. Čišćenje prljavih otvorenih podataka (Data Cleaning) (projekat 2)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Očisti listu zapisa sa praznim vrednostima i lošim razmacima pa izračunaj tačan prosek.",
+    "initialCode": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\n",
+    "solution": {
+      "code": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\ncisto = []\nfor x in sirovo:\n    try: cisto.append(float(str(x).strip()))\n    except ValueError: pass\nprint(\"Očišćeno:\", cisto, \"Prosek:\", round(sum(cisto)/len(cisto), 2))",
+      "explanation": "Realni otvoreni podaci uvek zahtevaju čišćenje pre analize."
+    }
+  },
+  {
+    "id": "prim-tesko-78",
+    "number": 78,
+    "title": "78. Vizuelizacija podataka (ASCII Stubičasti grafikon) (projekat 2)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Nacrtaj tekstualni stubičasti grafikon broja učenika po smeru.",
+    "initialCode": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\n",
+    "solution": {
+      "code": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\nfor k, v in smerovi.items():\n    print(f\"{k:<10} | \" + \"█\" * (v // 2) + f\" ({v})\")",
+      "explanation": "Vizuelizacija čini trendove odmah uočljivim."
+    }
+  },
+  {
+    "id": "prim-tesko-79",
+    "number": 79,
+    "title": "79. Konverzija CSV u JSON (ETL mini-pajplajn) (projekat 2)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pretvori CSV izveštaj u strukturisani JSON dokument.",
+    "initialCode": "csv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\n",
+    "solution": {
+      "code": "import json\ncsv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\nlinije = [l.split(\",\") for l in csv_txt.splitlines()]\nhed, redovi = linije[0], linije[1:]\nobj = [dict(zip(hed, r)) for r in redovi]\nprint(json.dumps(obj, ensure_ascii=False, indent=2))",
+      "explanation": "Transformacija formata podataka (ETL)."
+    }
+  },
+  {
+    "id": "prim-tesko-80",
+    "number": 80,
+    "title": "80. Detekcija anomalija (Outlieri u merenjima) (projekat 2)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi merenja koja odstupaju više od 2x od proseka u [20, 21, 19, 22, 95, 20].",
+    "initialCode": "m = [20, 21, 19, 22, 95, 20]\n",
+    "solution": {
+      "code": "m = [20, 21, 19, 22, 95, 20]\nmed = sorted(m)[len(m)//2]\nanomalije = [x for x in m if abs(x - med) > med]\nprint(\"Medijana:\", med, \"Anomalije:\", anomalije)",
+      "explanation": "Medijana je otporna na ekstremne vrednosti (outliere)."
+    }
+  },
+  {
+    "id": "prim-tesko-81",
+    "number": 81,
+    "title": "81. Pivot tabela u Python-u (Zbir prodaje po gradu i kvartalu) (projekat 3)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi Pivot agregaciju prodaje po gradu iz liste transakcija.",
+    "initialCode": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\n",
+    "solution": {
+      "code": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\npivot = {}\nfor grad, q, iznos in prodaja:\n    pivot.setdefault(grad, {})[q] = pivot.get(grad, {}).get(q, 0) + iznos\nprint(pivot)",
+      "explanation": "Pivot tabela sažima velike skupove podataka po dve dimenzije."
+    }
+  },
+  {
+    "id": "prim-tesko-82",
+    "number": 82,
+    "title": "82. Čišćenje prljavih otvorenih podataka (Data Cleaning) (projekat 3)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Očisti listu zapisa sa praznim vrednostima i lošim razmacima pa izračunaj tačan prosek.",
+    "initialCode": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\n",
+    "solution": {
+      "code": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\ncisto = []\nfor x in sirovo:\n    try: cisto.append(float(str(x).strip()))\n    except ValueError: pass\nprint(\"Očišćeno:\", cisto, \"Prosek:\", round(sum(cisto)/len(cisto), 2))",
+      "explanation": "Realni otvoreni podaci uvek zahtevaju čišćenje pre analize."
+    }
+  },
+  {
+    "id": "prim-tesko-83",
+    "number": 83,
+    "title": "83. Vizuelizacija podataka (ASCII Stubičasti grafikon) (projekat 3)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Nacrtaj tekstualni stubičasti grafikon broja učenika po smeru.",
+    "initialCode": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\n",
+    "solution": {
+      "code": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\nfor k, v in smerovi.items():\n    print(f\"{k:<10} | \" + \"█\" * (v // 2) + f\" ({v})\")",
+      "explanation": "Vizuelizacija čini trendove odmah uočljivim."
+    }
+  },
+  {
+    "id": "prim-tesko-84",
+    "number": 84,
+    "title": "84. Konverzija CSV u JSON (ETL mini-pajplajn) (projekat 3)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pretvori CSV izveštaj u strukturisani JSON dokument.",
+    "initialCode": "csv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\n",
+    "solution": {
+      "code": "import json\ncsv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\nlinije = [l.split(\",\") for l in csv_txt.splitlines()]\nhed, redovi = linije[0], linije[1:]\nobj = [dict(zip(hed, r)) for r in redovi]\nprint(json.dumps(obj, ensure_ascii=False, indent=2))",
+      "explanation": "Transformacija formata podataka (ETL)."
+    }
+  },
+  {
+    "id": "prim-tesko-85",
+    "number": 85,
+    "title": "85. Detekcija anomalija (Outlieri u merenjima) (projekat 3)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi merenja koja odstupaju više od 2x od proseka u [20, 21, 19, 22, 95, 20].",
+    "initialCode": "m = [20, 21, 19, 22, 95, 20]\n",
+    "solution": {
+      "code": "m = [20, 21, 19, 22, 95, 20]\nmed = sorted(m)[len(m)//2]\nanomalije = [x for x in m if abs(x - med) > med]\nprint(\"Medijana:\", med, \"Anomalije:\", anomalije)",
+      "explanation": "Medijana je otporna na ekstremne vrednosti (outliere)."
+    }
+  },
+  {
+    "id": "prim-tesko-86",
+    "number": 86,
+    "title": "86. Pivot tabela u Python-u (Zbir prodaje po gradu i kvartalu) (projekat 4)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi Pivot agregaciju prodaje po gradu iz liste transakcija.",
+    "initialCode": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\n",
+    "solution": {
+      "code": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\npivot = {}\nfor grad, q, iznos in prodaja:\n    pivot.setdefault(grad, {})[q] = pivot.get(grad, {}).get(q, 0) + iznos\nprint(pivot)",
+      "explanation": "Pivot tabela sažima velike skupove podataka po dve dimenzije."
+    }
+  },
+  {
+    "id": "prim-tesko-87",
+    "number": 87,
+    "title": "87. Čišćenje prljavih otvorenih podataka (Data Cleaning) (projekat 4)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Očisti listu zapisa sa praznim vrednostima i lošim razmacima pa izračunaj tačan prosek.",
+    "initialCode": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\n",
+    "solution": {
+      "code": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\ncisto = []\nfor x in sirovo:\n    try: cisto.append(float(str(x).strip()))\n    except ValueError: pass\nprint(\"Očišćeno:\", cisto, \"Prosek:\", round(sum(cisto)/len(cisto), 2))",
+      "explanation": "Realni otvoreni podaci uvek zahtevaju čišćenje pre analize."
+    }
+  },
+  {
+    "id": "prim-tesko-88",
+    "number": 88,
+    "title": "88. Vizuelizacija podataka (ASCII Stubičasti grafikon) (projekat 4)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Nacrtaj tekstualni stubičasti grafikon broja učenika po smeru.",
+    "initialCode": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\n",
+    "solution": {
+      "code": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\nfor k, v in smerovi.items():\n    print(f\"{k:<10} | \" + \"█\" * (v // 2) + f\" ({v})\")",
+      "explanation": "Vizuelizacija čini trendove odmah uočljivim."
+    }
+  },
+  {
+    "id": "prim-tesko-89",
+    "number": 89,
+    "title": "89. Konverzija CSV u JSON (ETL mini-pajplajn) (projekat 4)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pretvori CSV izveštaj u strukturisani JSON dokument.",
+    "initialCode": "csv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\n",
+    "solution": {
+      "code": "import json\ncsv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\nlinije = [l.split(\",\") for l in csv_txt.splitlines()]\nhed, redovi = linije[0], linije[1:]\nobj = [dict(zip(hed, r)) for r in redovi]\nprint(json.dumps(obj, ensure_ascii=False, indent=2))",
+      "explanation": "Transformacija formata podataka (ETL)."
+    }
+  },
+  {
+    "id": "prim-tesko-90",
+    "number": 90,
+    "title": "90. Detekcija anomalija (Outlieri u merenjima) (projekat 4)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi merenja koja odstupaju više od 2x od proseka u [20, 21, 19, 22, 95, 20].",
+    "initialCode": "m = [20, 21, 19, 22, 95, 20]\n",
+    "solution": {
+      "code": "m = [20, 21, 19, 22, 95, 20]\nmed = sorted(m)[len(m)//2]\nanomalije = [x for x in m if abs(x - med) > med]\nprint(\"Medijana:\", med, \"Anomalije:\", anomalije)",
+      "explanation": "Medijana je otporna na ekstremne vrednosti (outliere)."
+    }
+  },
+  {
+    "id": "prim-tesko-91",
+    "number": 91,
+    "title": "91. Pivot tabela u Python-u (Zbir prodaje po gradu i kvartalu) (projekat 5)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi Pivot agregaciju prodaje po gradu iz liste transakcija.",
+    "initialCode": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\n",
+    "solution": {
+      "code": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\npivot = {}\nfor grad, q, iznos in prodaja:\n    pivot.setdefault(grad, {})[q] = pivot.get(grad, {}).get(q, 0) + iznos\nprint(pivot)",
+      "explanation": "Pivot tabela sažima velike skupove podataka po dve dimenzije."
+    }
+  },
+  {
+    "id": "prim-tesko-92",
+    "number": 92,
+    "title": "92. Čišćenje prljavih otvorenih podataka (Data Cleaning) (projekat 5)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Očisti listu zapisa sa praznim vrednostima i lošim razmacima pa izračunaj tačan prosek.",
+    "initialCode": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\n",
+    "solution": {
+      "code": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\ncisto = []\nfor x in sirovo:\n    try: cisto.append(float(str(x).strip()))\n    except ValueError: pass\nprint(\"Očišćeno:\", cisto, \"Prosek:\", round(sum(cisto)/len(cisto), 2))",
+      "explanation": "Realni otvoreni podaci uvek zahtevaju čišćenje pre analize."
+    }
+  },
+  {
+    "id": "prim-tesko-93",
+    "number": 93,
+    "title": "93. Vizuelizacija podataka (ASCII Stubičasti grafikon) (projekat 5)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Nacrtaj tekstualni stubičasti grafikon broja učenika po smeru.",
+    "initialCode": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\n",
+    "solution": {
+      "code": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\nfor k, v in smerovi.items():\n    print(f\"{k:<10} | \" + \"█\" * (v // 2) + f\" ({v})\")",
+      "explanation": "Vizuelizacija čini trendove odmah uočljivim."
+    }
+  },
+  {
+    "id": "prim-tesko-94",
+    "number": 94,
+    "title": "94. Konverzija CSV u JSON (ETL mini-pajplajn) (projekat 5)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pretvori CSV izveštaj u strukturisani JSON dokument.",
+    "initialCode": "csv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\n",
+    "solution": {
+      "code": "import json\ncsv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\nlinije = [l.split(\",\") for l in csv_txt.splitlines()]\nhed, redovi = linije[0], linije[1:]\nobj = [dict(zip(hed, r)) for r in redovi]\nprint(json.dumps(obj, ensure_ascii=False, indent=2))",
+      "explanation": "Transformacija formata podataka (ETL)."
+    }
+  },
+  {
+    "id": "prim-tesko-95",
+    "number": 95,
+    "title": "95. Detekcija anomalija (Outlieri u merenjima) (projekat 5)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi merenja koja odstupaju više od 2x od proseka u [20, 21, 19, 22, 95, 20].",
+    "initialCode": "m = [20, 21, 19, 22, 95, 20]\n",
+    "solution": {
+      "code": "m = [20, 21, 19, 22, 95, 20]\nmed = sorted(m)[len(m)//2]\nanomalije = [x for x in m if abs(x - med) > med]\nprint(\"Medijana:\", med, \"Anomalije:\", anomalije)",
+      "explanation": "Medijana je otporna na ekstremne vrednosti (outliere)."
+    }
+  },
+  {
+    "id": "prim-tesko-96",
+    "number": 96,
+    "title": "96. Pivot tabela u Python-u (Zbir prodaje po gradu i kvartalu) (projekat 6)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Napravi Pivot agregaciju prodaje po gradu iz liste transakcija.",
+    "initialCode": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\n",
+    "solution": {
+      "code": "prodaja = [(\"Beograd\",\"Q1\",500),(\"Niš\",\"Q1\",300),(\"Beograd\",\"Q2\",700),(\"Niš\",\"Q2\",450)]\npivot = {}\nfor grad, q, iznos in prodaja:\n    pivot.setdefault(grad, {})[q] = pivot.get(grad, {}).get(q, 0) + iznos\nprint(pivot)",
+      "explanation": "Pivot tabela sažima velike skupove podataka po dve dimenzije."
+    }
+  },
+  {
+    "id": "prim-tesko-97",
+    "number": 97,
+    "title": "97. Čišćenje prljavih otvorenih podataka (Data Cleaning) (projekat 6)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Očisti listu zapisa sa praznim vrednostima i lošim razmacima pa izračunaj tačan prosek.",
+    "initialCode": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\n",
+    "solution": {
+      "code": "sirovo = [\" 4.5 \", \"\", \"N/A\", \"5.0\", \" 3.8\", None]\ncisto = []\nfor x in sirovo:\n    try: cisto.append(float(str(x).strip()))\n    except ValueError: pass\nprint(\"Očišćeno:\", cisto, \"Prosek:\", round(sum(cisto)/len(cisto), 2))",
+      "explanation": "Realni otvoreni podaci uvek zahtevaju čišćenje pre analize."
+    }
+  },
+  {
+    "id": "prim-tesko-98",
+    "number": 98,
+    "title": "98. Vizuelizacija podataka (ASCII Stubičasti grafikon) (projekat 6)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Nacrtaj tekstualni stubičasti grafikon broja učenika po smeru.",
+    "initialCode": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\n",
+    "solution": {
+      "code": "smerovi = {\"IT\": 30, \"Prirodni\": 24, \"Društveni\": 18}\nfor k, v in smerovi.items():\n    print(f\"{k:<10} | \" + \"█\" * (v // 2) + f\" ({v})\")",
+      "explanation": "Vizuelizacija čini trendove odmah uočljivim."
+    }
+  },
+  {
+    "id": "prim-tesko-99",
+    "number": 99,
+    "title": "99. Konverzija CSV u JSON (ETL mini-pajplajn) (projekat 6)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pretvori CSV izveštaj u strukturisani JSON dokument.",
+    "initialCode": "csv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\n",
+    "solution": {
+      "code": "import json\ncsv_txt = \"ime,odeljenje,poeni\\nAna,I-1,95\\nMarko,I-2,82\"\nlinije = [l.split(\",\") for l in csv_txt.splitlines()]\nhed, redovi = linije[0], linije[1:]\nobj = [dict(zip(hed, r)) for r in redovi]\nprint(json.dumps(obj, ensure_ascii=False, indent=2))",
+      "explanation": "Transformacija formata podataka (ETL)."
+    }
+  },
+  {
+    "id": "prim-tesko-100",
+    "number": 100,
+    "title": "100. Detekcija anomalija (Outlieri u merenjima) (projekat 6)",
+    "category": "Primena",
+    "difficulty": "Teško",
+    "mode": "python",
+    "description": "Pronađi merenja koja odstupaju više od 2x od proseka u [20, 21, 19, 22, 95, 20].",
+    "initialCode": "m = [20, 21, 19, 22, 95, 20]\n",
+    "solution": {
+      "code": "m = [20, 21, 19, 22, 95, 20]\nmed = sorted(m)[len(m)//2]\nanomalije = [x for x in m if abs(x - med) > med]\nprint(\"Medijana:\", med, \"Anomalije:\", anomalije)",
+      "explanation": "Medijana je otporna na ekstremne vrednosti (outliere)."
+    }
+  }
+]

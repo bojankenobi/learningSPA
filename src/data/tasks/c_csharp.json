@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "ccsharp-lako-1",
+    "number": 1,
+    "title": "1. C: Prvi printf ispis",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši 'Zdravo iz jezika C!' koristeći printf.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ printf(\"Zdravo iz jezika C!\\n\"); return 0; }",
+      "explanation": "stdio.h sadrži printf."
+    }
+  },
+  {
+    "id": "ccsharp-lako-2",
+    "number": 2,
+    "title": "2. C#: Prvi Console.WriteLine",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši 'Zdravo iz C#-a!' u konzoli.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ Console.WriteLine(\"Zdravo iz C#-a!\"); } }",
+      "explanation": "Console.WriteLine ispisuje red."
+    }
+  },
+  {
+    "id": "ccsharp-lako-3",
+    "number": 3,
+    "title": "3. C: Zbir i proizvod dva broja",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Za int a=9, b=6 ispiši zbir i proizvod.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a=9, b=6; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a=9, b=6; printf(\"Zbir=%d, Proizvod=%d\\n\", a+b, a*b); return 0; }",
+      "explanation": "%d je specifikator za int."
+    }
+  },
+  {
+    "id": "ccsharp-lako-4",
+    "number": 4,
+    "title": "4. C#: Interpolacija stringova",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši ime i prosek koristeći $\"...\".",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ string ime=\"Ana\"; double p=4.9; Console.WriteLine($\"{ime}: {p:F2}\"); } }",
+      "explanation": "$ stringovi su najčistiji u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-lako-5",
+    "number": 5,
+    "title": "5. C: Petlja 1..10",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši brojeve 1..10 pomoću for petlje.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ for(int i=1;i<=10;i++) printf(\"%d \", i); printf(\"\\n\"); return 0; }",
+      "explanation": "Klasična C petlja."
+    }
+  },
+  {
+    "id": "ccsharp-lako-6",
+    "number": 6,
+    "title": "6. C#: Parnost broja",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Proveri da li je n = 24 paran.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ int n=24; Console.WriteLine(n%2==0 ? \"Paran\" : \"Neparan\"); } }",
+      "explanation": "Ternarni operator."
+    }
+  },
+  {
+    "id": "ccsharp-lako-7",
+    "number": 7,
+    "title": "7. C: Maksimum niza",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Pronađi maksimum u nizu {4, 19, 7, 23, 11}.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}, m=a[0]; for(int i=1;i<5;i++) if(a[i]>m) m=a[i]; printf(\"Max=%d\\n\", m); return 0; }",
+      "explanation": "Prolazimo kroz sve elemente."
+    }
+  },
+  {
+    "id": "ccsharp-lako-8",
+    "number": 8,
+    "title": "8. C: Prvi printf ispis (vežba 2)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši 'Zdravo iz jezika C!' koristeći printf.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ printf(\"Zdravo iz jezika C!\\n\"); return 0; }",
+      "explanation": "stdio.h sadrži printf."
+    }
+  },
+  {
+    "id": "ccsharp-lako-9",
+    "number": 9,
+    "title": "9. C#: Prvi Console.WriteLine (vežba 2)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši 'Zdravo iz C#-a!' u konzoli.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ Console.WriteLine(\"Zdravo iz C#-a!\"); } }",
+      "explanation": "Console.WriteLine ispisuje red."
+    }
+  },
+  {
+    "id": "ccsharp-lako-10",
+    "number": 10,
+    "title": "10. C: Zbir i proizvod dva broja (vežba 2)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Za int a=9, b=6 ispiši zbir i proizvod.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a=9, b=6; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a=9, b=6; printf(\"Zbir=%d, Proizvod=%d\\n\", a+b, a*b); return 0; }",
+      "explanation": "%d je specifikator za int."
+    }
+  },
+  {
+    "id": "ccsharp-lako-11",
+    "number": 11,
+    "title": "11. C#: Interpolacija stringova (vežba 2)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši ime i prosek koristeći $\"...\".",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ string ime=\"Ana\"; double p=4.9; Console.WriteLine($\"{ime}: {p:F2}\"); } }",
+      "explanation": "$ stringovi su najčistiji u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-lako-12",
+    "number": 12,
+    "title": "12. C: Petlja 1..10 (vežba 2)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši brojeve 1..10 pomoću for petlje.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ for(int i=1;i<=10;i++) printf(\"%d \", i); printf(\"\\n\"); return 0; }",
+      "explanation": "Klasična C petlja."
+    }
+  },
+  {
+    "id": "ccsharp-lako-13",
+    "number": 13,
+    "title": "13. C#: Parnost broja (vežba 2)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Proveri da li je n = 24 paran.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ int n=24; Console.WriteLine(n%2==0 ? \"Paran\" : \"Neparan\"); } }",
+      "explanation": "Ternarni operator."
+    }
+  },
+  {
+    "id": "ccsharp-lako-14",
+    "number": 14,
+    "title": "14. C: Maksimum niza (vežba 2)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Pronađi maksimum u nizu {4, 19, 7, 23, 11}.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}, m=a[0]; for(int i=1;i<5;i++) if(a[i]>m) m=a[i]; printf(\"Max=%d\\n\", m); return 0; }",
+      "explanation": "Prolazimo kroz sve elemente."
+    }
+  },
+  {
+    "id": "ccsharp-lako-15",
+    "number": 15,
+    "title": "15. C: Prvi printf ispis (vežba 3)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši 'Zdravo iz jezika C!' koristeći printf.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ printf(\"Zdravo iz jezika C!\\n\"); return 0; }",
+      "explanation": "stdio.h sadrži printf."
+    }
+  },
+  {
+    "id": "ccsharp-lako-16",
+    "number": 16,
+    "title": "16. C#: Prvi Console.WriteLine (vežba 3)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši 'Zdravo iz C#-a!' u konzoli.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ Console.WriteLine(\"Zdravo iz C#-a!\"); } }",
+      "explanation": "Console.WriteLine ispisuje red."
+    }
+  },
+  {
+    "id": "ccsharp-lako-17",
+    "number": 17,
+    "title": "17. C: Zbir i proizvod dva broja (vežba 3)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Za int a=9, b=6 ispiši zbir i proizvod.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a=9, b=6; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a=9, b=6; printf(\"Zbir=%d, Proizvod=%d\\n\", a+b, a*b); return 0; }",
+      "explanation": "%d je specifikator za int."
+    }
+  },
+  {
+    "id": "ccsharp-lako-18",
+    "number": 18,
+    "title": "18. C#: Interpolacija stringova (vežba 3)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši ime i prosek koristeći $\"...\".",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ string ime=\"Ana\"; double p=4.9; Console.WriteLine($\"{ime}: {p:F2}\"); } }",
+      "explanation": "$ stringovi su najčistiji u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-lako-19",
+    "number": 19,
+    "title": "19. C: Petlja 1..10 (vežba 3)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši brojeve 1..10 pomoću for petlje.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ for(int i=1;i<=10;i++) printf(\"%d \", i); printf(\"\\n\"); return 0; }",
+      "explanation": "Klasična C petlja."
+    }
+  },
+  {
+    "id": "ccsharp-lako-20",
+    "number": 20,
+    "title": "20. C#: Parnost broja (vežba 3)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Proveri da li je n = 24 paran.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ int n=24; Console.WriteLine(n%2==0 ? \"Paran\" : \"Neparan\"); } }",
+      "explanation": "Ternarni operator."
+    }
+  },
+  {
+    "id": "ccsharp-lako-21",
+    "number": 21,
+    "title": "21. C: Maksimum niza (vežba 3)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Pronađi maksimum u nizu {4, 19, 7, 23, 11}.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}, m=a[0]; for(int i=1;i<5;i++) if(a[i]>m) m=a[i]; printf(\"Max=%d\\n\", m); return 0; }",
+      "explanation": "Prolazimo kroz sve elemente."
+    }
+  },
+  {
+    "id": "ccsharp-lako-22",
+    "number": 22,
+    "title": "22. C: Prvi printf ispis (vežba 4)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši 'Zdravo iz jezika C!' koristeći printf.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ printf(\"Zdravo iz jezika C!\\n\"); return 0; }",
+      "explanation": "stdio.h sadrži printf."
+    }
+  },
+  {
+    "id": "ccsharp-lako-23",
+    "number": 23,
+    "title": "23. C#: Prvi Console.WriteLine (vežba 4)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši 'Zdravo iz C#-a!' u konzoli.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ Console.WriteLine(\"Zdravo iz C#-a!\"); } }",
+      "explanation": "Console.WriteLine ispisuje red."
+    }
+  },
+  {
+    "id": "ccsharp-lako-24",
+    "number": 24,
+    "title": "24. C: Zbir i proizvod dva broja (vežba 4)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Za int a=9, b=6 ispiši zbir i proizvod.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a=9, b=6; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a=9, b=6; printf(\"Zbir=%d, Proizvod=%d\\n\", a+b, a*b); return 0; }",
+      "explanation": "%d je specifikator za int."
+    }
+  },
+  {
+    "id": "ccsharp-lako-25",
+    "number": 25,
+    "title": "25. C#: Interpolacija stringova (vežba 4)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši ime i prosek koristeći $\"...\".",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ string ime=\"Ana\"; double p=4.9; Console.WriteLine($\"{ime}: {p:F2}\"); } }",
+      "explanation": "$ stringovi su najčistiji u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-lako-26",
+    "number": 26,
+    "title": "26. C: Petlja 1..10 (vežba 4)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši brojeve 1..10 pomoću for petlje.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ for(int i=1;i<=10;i++) printf(\"%d \", i); printf(\"\\n\"); return 0; }",
+      "explanation": "Klasična C petlja."
+    }
+  },
+  {
+    "id": "ccsharp-lako-27",
+    "number": 27,
+    "title": "27. C#: Parnost broja (vežba 4)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Proveri da li je n = 24 paran.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ int n=24; Console.WriteLine(n%2==0 ? \"Paran\" : \"Neparan\"); } }",
+      "explanation": "Ternarni operator."
+    }
+  },
+  {
+    "id": "ccsharp-lako-28",
+    "number": 28,
+    "title": "28. C: Maksimum niza (vežba 4)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Pronađi maksimum u nizu {4, 19, 7, 23, 11}.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}, m=a[0]; for(int i=1;i<5;i++) if(a[i]>m) m=a[i]; printf(\"Max=%d\\n\", m); return 0; }",
+      "explanation": "Prolazimo kroz sve elemente."
+    }
+  },
+  {
+    "id": "ccsharp-lako-29",
+    "number": 29,
+    "title": "29. C: Prvi printf ispis (vežba 5)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši 'Zdravo iz jezika C!' koristeći printf.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ printf(\"Zdravo iz jezika C!\\n\"); return 0; }",
+      "explanation": "stdio.h sadrži printf."
+    }
+  },
+  {
+    "id": "ccsharp-lako-30",
+    "number": 30,
+    "title": "30. C#: Prvi Console.WriteLine (vežba 5)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši 'Zdravo iz C#-a!' u konzoli.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ Console.WriteLine(\"Zdravo iz C#-a!\"); } }",
+      "explanation": "Console.WriteLine ispisuje red."
+    }
+  },
+  {
+    "id": "ccsharp-lako-31",
+    "number": 31,
+    "title": "31. C: Zbir i proizvod dva broja (vežba 5)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Za int a=9, b=6 ispiši zbir i proizvod.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a=9, b=6; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a=9, b=6; printf(\"Zbir=%d, Proizvod=%d\\n\", a+b, a*b); return 0; }",
+      "explanation": "%d je specifikator za int."
+    }
+  },
+  {
+    "id": "ccsharp-lako-32",
+    "number": 32,
+    "title": "32. C#: Interpolacija stringova (vežba 5)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Ispiši ime i prosek koristeći $\"...\".",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ string ime=\"Ana\"; double p=4.9; Console.WriteLine($\"{ime}: {p:F2}\"); } }",
+      "explanation": "$ stringovi su najčistiji u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-lako-33",
+    "number": 33,
+    "title": "33. C: Petlja 1..10 (vežba 5)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Ispiši brojeve 1..10 pomoću for petlje.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ for(int i=1;i<=10;i++) printf(\"%d \", i); printf(\"\\n\"); return 0; }",
+      "explanation": "Klasična C petlja."
+    }
+  },
+  {
+    "id": "ccsharp-lako-34",
+    "number": 34,
+    "title": "34. C#: Parnost broja (vežba 5)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "csharp",
+    "description": "Proveri da li je n = 24 paran.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Program { static void Main(){ int n=24; Console.WriteLine(n%2==0 ? \"Paran\" : \"Neparan\"); } }",
+      "explanation": "Ternarni operator."
+    }
+  },
+  {
+    "id": "ccsharp-lako-35",
+    "number": 35,
+    "title": "35. C: Maksimum niza (vežba 5)",
+    "category": "C / C#",
+    "difficulty": "Lako",
+    "mode": "c",
+    "description": "Pronađi maksimum u nizu {4, 19, 7, 23, 11}.",
+    "initialCode": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int a[]={4,19,7,23,11}, m=a[0]; for(int i=1;i<5;i++) if(a[i]>m) m=a[i]; printf(\"Max=%d\\n\", m); return 0; }",
+      "explanation": "Prolazimo kroz sve elemente."
+    }
+  },
+  {
+    "id": "c-niz-1",
+    "number": 36,
+    "title": "36. C: Zbir i prosek niza",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Izračunaj zbir i prosečnu ocenu niza {5, 4, 5, 3, 5} na dve decimale.",
+    "initialCode": "#include <stdio.h>\nint main(){ int ocene[]={5,4,5,3,5}; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint main(){ int ocene[]={5,4,5,3,5}, n=5, z=0; for(int i=0;i<n;i++) z+=ocene[i]; printf(\"Zbir: %d, Prosek: %.2f\\n\", z, (double)z/n); return 0; }",
+      "explanation": "(double)z obezbeđuje realno deljenje."
+    }
+  },
+  {
+    "id": "csharp-linq-1",
+    "number": 37,
+    "title": "37. C#: Filtriranje ocena (LINQ)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Koristeći List i LINQ izračunaj prosek ocena i broj petica.",
+    "initialCode": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\nclass Program { static void Main(){ var o = new List<int>{5,4,5,5,3,5}; Console.WriteLine($\"Prosek: {o.Average():F2}, Petica: {o.Count(x=>x==5)}\"); } }",
+      "explanation": "LINQ metode Average() i Count()."
+    }
+  },
+  {
+    "id": "ccsharp-sred-38",
+    "number": 38,
+    "title": "38. C: Pokazivači — zamena dve vrednosti (swap)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Napiši funkciju swap(int *a, int *b) pomoću pokazivača.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nvoid swap(int *a, int *b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=5, y=9; swap(&x,&y); printf(\"x=%d y=%d\\n\", x, y); return 0; }",
+      "explanation": "Pokazivači menjaju originalne promenljive u memoriji."
+    }
+  },
+  {
+    "id": "ccsharp-sred-39",
+    "number": 39,
+    "title": "39. C#: Klasa Ucenik i svojstva",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Napravi klasu Ucenik sa auto-properties Ime i Prosek.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Ucenik { public string Ime {get;set;} public double Prosek {get;set;} }\nclass Program { static void Main(){ var u=new Ucenik{Ime=\"Marko\",Prosek=4.6}; Console.WriteLine($\"{u.Ime} - {u.Prosek}\"); } }",
+      "explanation": "Auto-implemented properties u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-40",
+    "number": 40,
+    "title": "40. C: Struct Tacka i rastojanje",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Definiši struct Tacka i izračunaj kvadrat rastojanja od (0,0).",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\ntypedef struct { int x, y; } Tacka;\nint main(){ Tacka t={3,4}; printf(\"d^2 = %d\\n\", t.x*t.x + t.y*t.y); return 0; }",
+      "explanation": "typedef struct definiše sopstveni složeni tip."
+    }
+  },
+  {
+    "id": "ccsharp-sred-41",
+    "number": 41,
+    "title": "41. C#: Dictionary brojanje reči",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Prebroj reči u nizu koristeći Dictionary<string, int>.",
+    "initialCode": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){ var d=new Dictionary<string,int>(); foreach(var w in new[]{\"c\",\"cs\",\"c\",\"linq\"}) d[w]=d.ContainsKey(w)?d[w]+1:1; foreach(var kv in d) Console.WriteLine($\"{kv.Key}: {kv.Value}\"); } }",
+      "explanation": "Dictionary je hash tabela u .NET-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-42",
+    "number": 42,
+    "title": "42. C: Obrtanje stringa na mestu",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Obrni string 'algoritam' u jeziku C.",
+    "initialCode": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; int n=strlen(s); for(int i=0;i<n/2;i++){ char t=s[i]; s[i]=s[n-1-i]; s[n-1-i]=t; } printf(\"%s\\n\", s); return 0; }",
+      "explanation": "C stringovi su nizovi karaktera završeni sa '\\0'."
+    }
+  },
+  {
+    "id": "ccsharp-sred-43",
+    "number": 43,
+    "title": "43. C: Pokazivači — zamena dve vrednosti (swap) (zadatak 2)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Napiši funkciju swap(int *a, int *b) pomoću pokazivača.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nvoid swap(int *a, int *b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=5, y=9; swap(&x,&y); printf(\"x=%d y=%d\\n\", x, y); return 0; }",
+      "explanation": "Pokazivači menjaju originalne promenljive u memoriji."
+    }
+  },
+  {
+    "id": "ccsharp-sred-44",
+    "number": 44,
+    "title": "44. C#: Klasa Ucenik i svojstva (zadatak 2)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Napravi klasu Ucenik sa auto-properties Ime i Prosek.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Ucenik { public string Ime {get;set;} public double Prosek {get;set;} }\nclass Program { static void Main(){ var u=new Ucenik{Ime=\"Marko\",Prosek=4.6}; Console.WriteLine($\"{u.Ime} - {u.Prosek}\"); } }",
+      "explanation": "Auto-implemented properties u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-45",
+    "number": 45,
+    "title": "45. C: Struct Tacka i rastojanje (zadatak 2)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Definiši struct Tacka i izračunaj kvadrat rastojanja od (0,0).",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\ntypedef struct { int x, y; } Tacka;\nint main(){ Tacka t={3,4}; printf(\"d^2 = %d\\n\", t.x*t.x + t.y*t.y); return 0; }",
+      "explanation": "typedef struct definiše sopstveni složeni tip."
+    }
+  },
+  {
+    "id": "ccsharp-sred-46",
+    "number": 46,
+    "title": "46. C#: Dictionary brojanje reči (zadatak 2)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Prebroj reči u nizu koristeći Dictionary<string, int>.",
+    "initialCode": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){ var d=new Dictionary<string,int>(); foreach(var w in new[]{\"c\",\"cs\",\"c\",\"linq\"}) d[w]=d.ContainsKey(w)?d[w]+1:1; foreach(var kv in d) Console.WriteLine($\"{kv.Key}: {kv.Value}\"); } }",
+      "explanation": "Dictionary je hash tabela u .NET-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-47",
+    "number": 47,
+    "title": "47. C: Obrtanje stringa na mestu (zadatak 2)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Obrni string 'algoritam' u jeziku C.",
+    "initialCode": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; int n=strlen(s); for(int i=0;i<n/2;i++){ char t=s[i]; s[i]=s[n-1-i]; s[n-1-i]=t; } printf(\"%s\\n\", s); return 0; }",
+      "explanation": "C stringovi su nizovi karaktera završeni sa '\\0'."
+    }
+  },
+  {
+    "id": "ccsharp-sred-48",
+    "number": 48,
+    "title": "48. C: Pokazivači — zamena dve vrednosti (swap) (zadatak 3)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Napiši funkciju swap(int *a, int *b) pomoću pokazivača.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nvoid swap(int *a, int *b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=5, y=9; swap(&x,&y); printf(\"x=%d y=%d\\n\", x, y); return 0; }",
+      "explanation": "Pokazivači menjaju originalne promenljive u memoriji."
+    }
+  },
+  {
+    "id": "ccsharp-sred-49",
+    "number": 49,
+    "title": "49. C#: Klasa Ucenik i svojstva (zadatak 3)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Napravi klasu Ucenik sa auto-properties Ime i Prosek.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Ucenik { public string Ime {get;set;} public double Prosek {get;set;} }\nclass Program { static void Main(){ var u=new Ucenik{Ime=\"Marko\",Prosek=4.6}; Console.WriteLine($\"{u.Ime} - {u.Prosek}\"); } }",
+      "explanation": "Auto-implemented properties u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-50",
+    "number": 50,
+    "title": "50. C: Struct Tacka i rastojanje (zadatak 3)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Definiši struct Tacka i izračunaj kvadrat rastojanja od (0,0).",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\ntypedef struct { int x, y; } Tacka;\nint main(){ Tacka t={3,4}; printf(\"d^2 = %d\\n\", t.x*t.x + t.y*t.y); return 0; }",
+      "explanation": "typedef struct definiše sopstveni složeni tip."
+    }
+  },
+  {
+    "id": "ccsharp-sred-51",
+    "number": 51,
+    "title": "51. C#: Dictionary brojanje reči (zadatak 3)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Prebroj reči u nizu koristeći Dictionary<string, int>.",
+    "initialCode": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){ var d=new Dictionary<string,int>(); foreach(var w in new[]{\"c\",\"cs\",\"c\",\"linq\"}) d[w]=d.ContainsKey(w)?d[w]+1:1; foreach(var kv in d) Console.WriteLine($\"{kv.Key}: {kv.Value}\"); } }",
+      "explanation": "Dictionary je hash tabela u .NET-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-52",
+    "number": 52,
+    "title": "52. C: Obrtanje stringa na mestu (zadatak 3)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Obrni string 'algoritam' u jeziku C.",
+    "initialCode": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; int n=strlen(s); for(int i=0;i<n/2;i++){ char t=s[i]; s[i]=s[n-1-i]; s[n-1-i]=t; } printf(\"%s\\n\", s); return 0; }",
+      "explanation": "C stringovi su nizovi karaktera završeni sa '\\0'."
+    }
+  },
+  {
+    "id": "ccsharp-sred-53",
+    "number": 53,
+    "title": "53. C: Pokazivači — zamena dve vrednosti (swap) (zadatak 4)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Napiši funkciju swap(int *a, int *b) pomoću pokazivača.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nvoid swap(int *a, int *b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=5, y=9; swap(&x,&y); printf(\"x=%d y=%d\\n\", x, y); return 0; }",
+      "explanation": "Pokazivači menjaju originalne promenljive u memoriji."
+    }
+  },
+  {
+    "id": "ccsharp-sred-54",
+    "number": 54,
+    "title": "54. C#: Klasa Ucenik i svojstva (zadatak 4)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Napravi klasu Ucenik sa auto-properties Ime i Prosek.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Ucenik { public string Ime {get;set;} public double Prosek {get;set;} }\nclass Program { static void Main(){ var u=new Ucenik{Ime=\"Marko\",Prosek=4.6}; Console.WriteLine($\"{u.Ime} - {u.Prosek}\"); } }",
+      "explanation": "Auto-implemented properties u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-55",
+    "number": 55,
+    "title": "55. C: Struct Tacka i rastojanje (zadatak 4)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Definiši struct Tacka i izračunaj kvadrat rastojanja od (0,0).",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\ntypedef struct { int x, y; } Tacka;\nint main(){ Tacka t={3,4}; printf(\"d^2 = %d\\n\", t.x*t.x + t.y*t.y); return 0; }",
+      "explanation": "typedef struct definiše sopstveni složeni tip."
+    }
+  },
+  {
+    "id": "ccsharp-sred-56",
+    "number": 56,
+    "title": "56. C#: Dictionary brojanje reči (zadatak 4)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Prebroj reči u nizu koristeći Dictionary<string, int>.",
+    "initialCode": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){ var d=new Dictionary<string,int>(); foreach(var w in new[]{\"c\",\"cs\",\"c\",\"linq\"}) d[w]=d.ContainsKey(w)?d[w]+1:1; foreach(var kv in d) Console.WriteLine($\"{kv.Key}: {kv.Value}\"); } }",
+      "explanation": "Dictionary je hash tabela u .NET-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-57",
+    "number": 57,
+    "title": "57. C: Obrtanje stringa na mestu (zadatak 4)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Obrni string 'algoritam' u jeziku C.",
+    "initialCode": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; int n=strlen(s); for(int i=0;i<n/2;i++){ char t=s[i]; s[i]=s[n-1-i]; s[n-1-i]=t; } printf(\"%s\\n\", s); return 0; }",
+      "explanation": "C stringovi su nizovi karaktera završeni sa '\\0'."
+    }
+  },
+  {
+    "id": "ccsharp-sred-58",
+    "number": 58,
+    "title": "58. C: Pokazivači — zamena dve vrednosti (swap) (zadatak 5)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Napiši funkciju swap(int *a, int *b) pomoću pokazivača.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nvoid swap(int *a, int *b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=5, y=9; swap(&x,&y); printf(\"x=%d y=%d\\n\", x, y); return 0; }",
+      "explanation": "Pokazivači menjaju originalne promenljive u memoriji."
+    }
+  },
+  {
+    "id": "ccsharp-sred-59",
+    "number": 59,
+    "title": "59. C#: Klasa Ucenik i svojstva (zadatak 5)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Napravi klasu Ucenik sa auto-properties Ime i Prosek.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Ucenik { public string Ime {get;set;} public double Prosek {get;set;} }\nclass Program { static void Main(){ var u=new Ucenik{Ime=\"Marko\",Prosek=4.6}; Console.WriteLine($\"{u.Ime} - {u.Prosek}\"); } }",
+      "explanation": "Auto-implemented properties u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-60",
+    "number": 60,
+    "title": "60. C: Struct Tacka i rastojanje (zadatak 5)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Definiši struct Tacka i izračunaj kvadrat rastojanja od (0,0).",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\ntypedef struct { int x, y; } Tacka;\nint main(){ Tacka t={3,4}; printf(\"d^2 = %d\\n\", t.x*t.x + t.y*t.y); return 0; }",
+      "explanation": "typedef struct definiše sopstveni složeni tip."
+    }
+  },
+  {
+    "id": "ccsharp-sred-61",
+    "number": 61,
+    "title": "61. C#: Dictionary brojanje reči (zadatak 5)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Prebroj reči u nizu koristeći Dictionary<string, int>.",
+    "initialCode": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){ var d=new Dictionary<string,int>(); foreach(var w in new[]{\"c\",\"cs\",\"c\",\"linq\"}) d[w]=d.ContainsKey(w)?d[w]+1:1; foreach(var kv in d) Console.WriteLine($\"{kv.Key}: {kv.Value}\"); } }",
+      "explanation": "Dictionary je hash tabela u .NET-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-62",
+    "number": 62,
+    "title": "62. C: Obrtanje stringa na mestu (zadatak 5)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Obrni string 'algoritam' u jeziku C.",
+    "initialCode": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; int n=strlen(s); for(int i=0;i<n/2;i++){ char t=s[i]; s[i]=s[n-1-i]; s[n-1-i]=t; } printf(\"%s\\n\", s); return 0; }",
+      "explanation": "C stringovi su nizovi karaktera završeni sa '\\0'."
+    }
+  },
+  {
+    "id": "ccsharp-sred-63",
+    "number": 63,
+    "title": "63. C: Pokazivači — zamena dve vrednosti (swap) (zadatak 6)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Napiši funkciju swap(int *a, int *b) pomoću pokazivača.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nvoid swap(int *a, int *b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=5, y=9; swap(&x,&y); printf(\"x=%d y=%d\\n\", x, y); return 0; }",
+      "explanation": "Pokazivači menjaju originalne promenljive u memoriji."
+    }
+  },
+  {
+    "id": "ccsharp-sred-64",
+    "number": 64,
+    "title": "64. C#: Klasa Ucenik i svojstva (zadatak 6)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Napravi klasu Ucenik sa auto-properties Ime i Prosek.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Ucenik { public string Ime {get;set;} public double Prosek {get;set;} }\nclass Program { static void Main(){ var u=new Ucenik{Ime=\"Marko\",Prosek=4.6}; Console.WriteLine($\"{u.Ime} - {u.Prosek}\"); } }",
+      "explanation": "Auto-implemented properties u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-65",
+    "number": 65,
+    "title": "65. C: Struct Tacka i rastojanje (zadatak 6)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Definiši struct Tacka i izračunaj kvadrat rastojanja od (0,0).",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\ntypedef struct { int x, y; } Tacka;\nint main(){ Tacka t={3,4}; printf(\"d^2 = %d\\n\", t.x*t.x + t.y*t.y); return 0; }",
+      "explanation": "typedef struct definiše sopstveni složeni tip."
+    }
+  },
+  {
+    "id": "ccsharp-sred-66",
+    "number": 66,
+    "title": "66. C#: Dictionary brojanje reči (zadatak 6)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Prebroj reči u nizu koristeći Dictionary<string, int>.",
+    "initialCode": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Collections.Generic;\nclass Program { static void Main(){ var d=new Dictionary<string,int>(); foreach(var w in new[]{\"c\",\"cs\",\"c\",\"linq\"}) d[w]=d.ContainsKey(w)?d[w]+1:1; foreach(var kv in d) Console.WriteLine($\"{kv.Key}: {kv.Value}\"); } }",
+      "explanation": "Dictionary je hash tabela u .NET-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-67",
+    "number": 67,
+    "title": "67. C: Obrtanje stringa na mestu (zadatak 6)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Obrni string 'algoritam' u jeziku C.",
+    "initialCode": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <string.h>\nint main(){ char s[]=\"algoritam\"; int n=strlen(s); for(int i=0;i<n/2;i++){ char t=s[i]; s[i]=s[n-1-i]; s[n-1-i]=t; } printf(\"%s\\n\", s); return 0; }",
+      "explanation": "C stringovi su nizovi karaktera završeni sa '\\0'."
+    }
+  },
+  {
+    "id": "ccsharp-sred-68",
+    "number": 68,
+    "title": "68. C: Pokazivači — zamena dve vrednosti (swap) (zadatak 7)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Napiši funkciju swap(int *a, int *b) pomoću pokazivača.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nvoid swap(int *a, int *b){ int t=*a; *a=*b; *b=t; }\nint main(){ int x=5, y=9; swap(&x,&y); printf(\"x=%d y=%d\\n\", x, y); return 0; }",
+      "explanation": "Pokazivači menjaju originalne promenljive u memoriji."
+    }
+  },
+  {
+    "id": "ccsharp-sred-69",
+    "number": 69,
+    "title": "69. C#: Klasa Ucenik i svojstva (zadatak 7)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "csharp",
+    "description": "Napravi klasu Ucenik sa auto-properties Ime i Prosek.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nclass Ucenik { public string Ime {get;set;} public double Prosek {get;set;} }\nclass Program { static void Main(){ var u=new Ucenik{Ime=\"Marko\",Prosek=4.6}; Console.WriteLine($\"{u.Ime} - {u.Prosek}\"); } }",
+      "explanation": "Auto-implemented properties u C#-u."
+    }
+  },
+  {
+    "id": "ccsharp-sred-70",
+    "number": 70,
+    "title": "70. C: Struct Tacka i rastojanje (zadatak 7)",
+    "category": "C / C#",
+    "difficulty": "Srednje",
+    "mode": "c",
+    "description": "Definiši struct Tacka i izračunaj kvadrat rastojanja od (0,0).",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\ntypedef struct { int x, y; } Tacka;\nint main(){ Tacka t={3,4}; printf(\"d^2 = %d\\n\", t.x*t.x + t.y*t.y); return 0; }",
+      "explanation": "typedef struct definiše sopstveni složeni tip."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-71",
+    "number": 71,
+    "title": "71. C: Dinamička alokacija (malloc/free)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Alociraj niz od 5 brojeva pomoću malloc, popuni kvadratima, ispiši i oslobodi memoriju.",
+    "initialCode": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ int *a=malloc(5*sizeof(int)); for(int i=0;i<5;i++){ a[i]=(i+1)*(i+1); printf(\"%d \", a[i]); } printf(\"\\n\"); free(a); return 0; }",
+      "explanation": "Svaki malloc mora imati odgovarajući free()."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-72",
+    "number": 72,
+    "title": "72. C#: LINQ GroupBy i agregacija",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Grupiši učenike po odeljenju i izračunaj prosek svakog odeljenja pomoću LINQ.",
+    "initialCode": "using System;\nusing System.Linq;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Linq;\nclass Program { static void Main(){ var u=new[]{ new{O=\"IV-1\",P=4.8}, new{O=\"IV-2\",P=4.2}, new{O=\"IV-1\",P=5.0} }; foreach(var g in u.GroupBy(x=>x.O)) Console.WriteLine($\"{g.Key}: {g.Average(x=>x.P):F2}\"); } }",
+      "explanation": "LINQ GroupBy radi identično SQL GROUP BY."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-73",
+    "number": 73,
+    "title": "73. C: Binarna pretraga u C-u",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Implementiraj binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint bs(int *a, int n, int t){ int l=0,r=n-1; while(l<=r){ int m=(l+r)/2; if(a[m]==t) return m; if(a[m]<t) l=m+1; else r=m-1; } return -1; }\nint main(){ int a[]={2,6,11,17,25}; printf(\"Idx: %d\\n\", bs(a,5,17)); return 0; }",
+      "explanation": "Pokazivač int *a prima niz bez kopiranja."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-74",
+    "number": 74,
+    "title": "74. C#: Interfejsi i polimorfizam",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Definiši IObavestenje i klase Email i Sms pa ih pozovi u petlji.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\ninterface IObavestenje { void Posalji(string msg); }\nclass Email : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"Email: \"+m); }\nclass Sms : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"SMS: \"+m); }\nclass Program { static void Main(){ IObavestenje[] list={new Email(), new Sms()}; foreach(var o in list) o.Posalji(\"Test sutra!\"); } }",
+      "explanation": "Polimorfizam preko interfejsa."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-75",
+    "number": 75,
+    "title": "75. C: Rekurzivni Euklidov NZD",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Izračunaj NZD(1071, 462) rekurzivno u jeziku C.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint nzd(int a, int b){ return b==0 ? a : nzd(b, a%b); }\nint main(){ printf(\"NZD = %d\\n\", nzd(1071, 462)); return 0; }",
+      "explanation": "Kratka i brza rekurzija."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-76",
+    "number": 76,
+    "title": "76. C: Dinamička alokacija (malloc/free) (nivo 2)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Alociraj niz od 5 brojeva pomoću malloc, popuni kvadratima, ispiši i oslobodi memoriju.",
+    "initialCode": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ int *a=malloc(5*sizeof(int)); for(int i=0;i<5;i++){ a[i]=(i+1)*(i+1); printf(\"%d \", a[i]); } printf(\"\\n\"); free(a); return 0; }",
+      "explanation": "Svaki malloc mora imati odgovarajući free()."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-77",
+    "number": 77,
+    "title": "77. C#: LINQ GroupBy i agregacija (nivo 2)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Grupiši učenike po odeljenju i izračunaj prosek svakog odeljenja pomoću LINQ.",
+    "initialCode": "using System;\nusing System.Linq;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Linq;\nclass Program { static void Main(){ var u=new[]{ new{O=\"IV-1\",P=4.8}, new{O=\"IV-2\",P=4.2}, new{O=\"IV-1\",P=5.0} }; foreach(var g in u.GroupBy(x=>x.O)) Console.WriteLine($\"{g.Key}: {g.Average(x=>x.P):F2}\"); } }",
+      "explanation": "LINQ GroupBy radi identično SQL GROUP BY."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-78",
+    "number": 78,
+    "title": "78. C: Binarna pretraga u C-u (nivo 2)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Implementiraj binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint bs(int *a, int n, int t){ int l=0,r=n-1; while(l<=r){ int m=(l+r)/2; if(a[m]==t) return m; if(a[m]<t) l=m+1; else r=m-1; } return -1; }\nint main(){ int a[]={2,6,11,17,25}; printf(\"Idx: %d\\n\", bs(a,5,17)); return 0; }",
+      "explanation": "Pokazivač int *a prima niz bez kopiranja."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-79",
+    "number": 79,
+    "title": "79. C#: Interfejsi i polimorfizam (nivo 2)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Definiši IObavestenje i klase Email i Sms pa ih pozovi u petlji.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\ninterface IObavestenje { void Posalji(string msg); }\nclass Email : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"Email: \"+m); }\nclass Sms : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"SMS: \"+m); }\nclass Program { static void Main(){ IObavestenje[] list={new Email(), new Sms()}; foreach(var o in list) o.Posalji(\"Test sutra!\"); } }",
+      "explanation": "Polimorfizam preko interfejsa."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-80",
+    "number": 80,
+    "title": "80. C: Rekurzivni Euklidov NZD (nivo 2)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Izračunaj NZD(1071, 462) rekurzivno u jeziku C.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint nzd(int a, int b){ return b==0 ? a : nzd(b, a%b); }\nint main(){ printf(\"NZD = %d\\n\", nzd(1071, 462)); return 0; }",
+      "explanation": "Kratka i brza rekurzija."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-81",
+    "number": 81,
+    "title": "81. C: Dinamička alokacija (malloc/free) (nivo 3)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Alociraj niz od 5 brojeva pomoću malloc, popuni kvadratima, ispiši i oslobodi memoriju.",
+    "initialCode": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ int *a=malloc(5*sizeof(int)); for(int i=0;i<5;i++){ a[i]=(i+1)*(i+1); printf(\"%d \", a[i]); } printf(\"\\n\"); free(a); return 0; }",
+      "explanation": "Svaki malloc mora imati odgovarajući free()."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-82",
+    "number": 82,
+    "title": "82. C#: LINQ GroupBy i agregacija (nivo 3)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Grupiši učenike po odeljenju i izračunaj prosek svakog odeljenja pomoću LINQ.",
+    "initialCode": "using System;\nusing System.Linq;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Linq;\nclass Program { static void Main(){ var u=new[]{ new{O=\"IV-1\",P=4.8}, new{O=\"IV-2\",P=4.2}, new{O=\"IV-1\",P=5.0} }; foreach(var g in u.GroupBy(x=>x.O)) Console.WriteLine($\"{g.Key}: {g.Average(x=>x.P):F2}\"); } }",
+      "explanation": "LINQ GroupBy radi identično SQL GROUP BY."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-83",
+    "number": 83,
+    "title": "83. C: Binarna pretraga u C-u (nivo 3)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Implementiraj binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint bs(int *a, int n, int t){ int l=0,r=n-1; while(l<=r){ int m=(l+r)/2; if(a[m]==t) return m; if(a[m]<t) l=m+1; else r=m-1; } return -1; }\nint main(){ int a[]={2,6,11,17,25}; printf(\"Idx: %d\\n\", bs(a,5,17)); return 0; }",
+      "explanation": "Pokazivač int *a prima niz bez kopiranja."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-84",
+    "number": 84,
+    "title": "84. C#: Interfejsi i polimorfizam (nivo 3)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Definiši IObavestenje i klase Email i Sms pa ih pozovi u petlji.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\ninterface IObavestenje { void Posalji(string msg); }\nclass Email : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"Email: \"+m); }\nclass Sms : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"SMS: \"+m); }\nclass Program { static void Main(){ IObavestenje[] list={new Email(), new Sms()}; foreach(var o in list) o.Posalji(\"Test sutra!\"); } }",
+      "explanation": "Polimorfizam preko interfejsa."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-85",
+    "number": 85,
+    "title": "85. C: Rekurzivni Euklidov NZD (nivo 3)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Izračunaj NZD(1071, 462) rekurzivno u jeziku C.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint nzd(int a, int b){ return b==0 ? a : nzd(b, a%b); }\nint main(){ printf(\"NZD = %d\\n\", nzd(1071, 462)); return 0; }",
+      "explanation": "Kratka i brza rekurzija."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-86",
+    "number": 86,
+    "title": "86. C: Dinamička alokacija (malloc/free) (nivo 4)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Alociraj niz od 5 brojeva pomoću malloc, popuni kvadratima, ispiši i oslobodi memoriju.",
+    "initialCode": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ int *a=malloc(5*sizeof(int)); for(int i=0;i<5;i++){ a[i]=(i+1)*(i+1); printf(\"%d \", a[i]); } printf(\"\\n\"); free(a); return 0; }",
+      "explanation": "Svaki malloc mora imati odgovarajući free()."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-87",
+    "number": 87,
+    "title": "87. C#: LINQ GroupBy i agregacija (nivo 4)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Grupiši učenike po odeljenju i izračunaj prosek svakog odeljenja pomoću LINQ.",
+    "initialCode": "using System;\nusing System.Linq;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Linq;\nclass Program { static void Main(){ var u=new[]{ new{O=\"IV-1\",P=4.8}, new{O=\"IV-2\",P=4.2}, new{O=\"IV-1\",P=5.0} }; foreach(var g in u.GroupBy(x=>x.O)) Console.WriteLine($\"{g.Key}: {g.Average(x=>x.P):F2}\"); } }",
+      "explanation": "LINQ GroupBy radi identično SQL GROUP BY."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-88",
+    "number": 88,
+    "title": "88. C: Binarna pretraga u C-u (nivo 4)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Implementiraj binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint bs(int *a, int n, int t){ int l=0,r=n-1; while(l<=r){ int m=(l+r)/2; if(a[m]==t) return m; if(a[m]<t) l=m+1; else r=m-1; } return -1; }\nint main(){ int a[]={2,6,11,17,25}; printf(\"Idx: %d\\n\", bs(a,5,17)); return 0; }",
+      "explanation": "Pokazivač int *a prima niz bez kopiranja."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-89",
+    "number": 89,
+    "title": "89. C#: Interfejsi i polimorfizam (nivo 4)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Definiši IObavestenje i klase Email i Sms pa ih pozovi u petlji.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\ninterface IObavestenje { void Posalji(string msg); }\nclass Email : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"Email: \"+m); }\nclass Sms : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"SMS: \"+m); }\nclass Program { static void Main(){ IObavestenje[] list={new Email(), new Sms()}; foreach(var o in list) o.Posalji(\"Test sutra!\"); } }",
+      "explanation": "Polimorfizam preko interfejsa."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-90",
+    "number": 90,
+    "title": "90. C: Rekurzivni Euklidov NZD (nivo 4)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Izračunaj NZD(1071, 462) rekurzivno u jeziku C.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint nzd(int a, int b){ return b==0 ? a : nzd(b, a%b); }\nint main(){ printf(\"NZD = %d\\n\", nzd(1071, 462)); return 0; }",
+      "explanation": "Kratka i brza rekurzija."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-91",
+    "number": 91,
+    "title": "91. C: Dinamička alokacija (malloc/free) (nivo 5)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Alociraj niz od 5 brojeva pomoću malloc, popuni kvadratima, ispiši i oslobodi memoriju.",
+    "initialCode": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ int *a=malloc(5*sizeof(int)); for(int i=0;i<5;i++){ a[i]=(i+1)*(i+1); printf(\"%d \", a[i]); } printf(\"\\n\"); free(a); return 0; }",
+      "explanation": "Svaki malloc mora imati odgovarajući free()."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-92",
+    "number": 92,
+    "title": "92. C#: LINQ GroupBy i agregacija (nivo 5)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Grupiši učenike po odeljenju i izračunaj prosek svakog odeljenja pomoću LINQ.",
+    "initialCode": "using System;\nusing System.Linq;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Linq;\nclass Program { static void Main(){ var u=new[]{ new{O=\"IV-1\",P=4.8}, new{O=\"IV-2\",P=4.2}, new{O=\"IV-1\",P=5.0} }; foreach(var g in u.GroupBy(x=>x.O)) Console.WriteLine($\"{g.Key}: {g.Average(x=>x.P):F2}\"); } }",
+      "explanation": "LINQ GroupBy radi identično SQL GROUP BY."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-93",
+    "number": 93,
+    "title": "93. C: Binarna pretraga u C-u (nivo 5)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Implementiraj binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint bs(int *a, int n, int t){ int l=0,r=n-1; while(l<=r){ int m=(l+r)/2; if(a[m]==t) return m; if(a[m]<t) l=m+1; else r=m-1; } return -1; }\nint main(){ int a[]={2,6,11,17,25}; printf(\"Idx: %d\\n\", bs(a,5,17)); return 0; }",
+      "explanation": "Pokazivač int *a prima niz bez kopiranja."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-94",
+    "number": 94,
+    "title": "94. C#: Interfejsi i polimorfizam (nivo 5)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Definiši IObavestenje i klase Email i Sms pa ih pozovi u petlji.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\ninterface IObavestenje { void Posalji(string msg); }\nclass Email : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"Email: \"+m); }\nclass Sms : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"SMS: \"+m); }\nclass Program { static void Main(){ IObavestenje[] list={new Email(), new Sms()}; foreach(var o in list) o.Posalji(\"Test sutra!\"); } }",
+      "explanation": "Polimorfizam preko interfejsa."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-95",
+    "number": 95,
+    "title": "95. C: Rekurzivni Euklidov NZD (nivo 5)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Izračunaj NZD(1071, 462) rekurzivno u jeziku C.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint nzd(int a, int b){ return b==0 ? a : nzd(b, a%b); }\nint main(){ printf(\"NZD = %d\\n\", nzd(1071, 462)); return 0; }",
+      "explanation": "Kratka i brza rekurzija."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-96",
+    "number": 96,
+    "title": "96. C: Dinamička alokacija (malloc/free) (nivo 6)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Alociraj niz od 5 brojeva pomoću malloc, popuni kvadratima, ispiši i oslobodi memoriju.",
+    "initialCode": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\n#include <stdlib.h>\nint main(){ int *a=malloc(5*sizeof(int)); for(int i=0;i<5;i++){ a[i]=(i+1)*(i+1); printf(\"%d \", a[i]); } printf(\"\\n\"); free(a); return 0; }",
+      "explanation": "Svaki malloc mora imati odgovarajući free()."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-97",
+    "number": 97,
+    "title": "97. C#: LINQ GroupBy i agregacija (nivo 6)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Grupiši učenike po odeljenju i izračunaj prosek svakog odeljenja pomoću LINQ.",
+    "initialCode": "using System;\nusing System.Linq;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\nusing System.Linq;\nclass Program { static void Main(){ var u=new[]{ new{O=\"IV-1\",P=4.8}, new{O=\"IV-2\",P=4.2}, new{O=\"IV-1\",P=5.0} }; foreach(var g in u.GroupBy(x=>x.O)) Console.WriteLine($\"{g.Key}: {g.Average(x=>x.P):F2}\"); } }",
+      "explanation": "LINQ GroupBy radi identično SQL GROUP BY."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-98",
+    "number": 98,
+    "title": "98. C: Binarna pretraga u C-u (nivo 6)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Implementiraj binarnu pretragu nad sortiranim nizom.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint bs(int *a, int n, int t){ int l=0,r=n-1; while(l<=r){ int m=(l+r)/2; if(a[m]==t) return m; if(a[m]<t) l=m+1; else r=m-1; } return -1; }\nint main(){ int a[]={2,6,11,17,25}; printf(\"Idx: %d\\n\", bs(a,5,17)); return 0; }",
+      "explanation": "Pokazivač int *a prima niz bez kopiranja."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-99",
+    "number": 99,
+    "title": "99. C#: Interfejsi i polimorfizam (nivo 6)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "csharp",
+    "description": "Definiši IObavestenje i klase Email i Sms pa ih pozovi u petlji.",
+    "initialCode": "using System;\nclass Program { static void Main(){} }",
+    "solution": {
+      "code": "using System;\ninterface IObavestenje { void Posalji(string msg); }\nclass Email : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"Email: \"+m); }\nclass Sms : IObavestenje { public void Posalji(string m) => Console.WriteLine(\"SMS: \"+m); }\nclass Program { static void Main(){ IObavestenje[] list={new Email(), new Sms()}; foreach(var o in list) o.Posalji(\"Test sutra!\"); } }",
+      "explanation": "Polimorfizam preko interfejsa."
+    }
+  },
+  {
+    "id": "ccsharp-tesko-100",
+    "number": 100,
+    "title": "100. C: Rekurzivni Euklidov NZD (nivo 6)",
+    "category": "C / C#",
+    "difficulty": "Teško",
+    "mode": "c",
+    "description": "Izračunaj NZD(1071, 462) rekurzivno u jeziku C.",
+    "initialCode": "#include <stdio.h>\nint main(){ return 0; }",
+    "solution": {
+      "code": "#include <stdio.h>\nint nzd(int a, int b){ return b==0 ? a : nzd(b, a%b); }\nint main(){ printf(\"NZD = %d\\n\", nzd(1071, 462)); return 0; }",
+      "explanation": "Kratka i brza rekurzija."
+    }
+  }
+]
