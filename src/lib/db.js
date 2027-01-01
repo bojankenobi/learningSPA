@@ -129,6 +129,15 @@ export async function ensureSchema() {
     )
   `;
 
+  await sql`
+    CREATE TABLE IF NOT EXISTS class_permissions (
+      class_name TEXT PRIMARY KEY,
+      allowed_categories JSONB NOT NULL DEFAULT '[]'::jsonb,
+      allowed_lessons JSONB NOT NULL DEFAULT '[]'::jsonb,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    )
+  `;
+
   // Auto-seed initial 22 lessons into NeonDB once if lessons table is empty
   const [{ count }] = await sql`SELECT COUNT(*)::int AS count FROM lessons`;
   if (count === 0) {

@@ -7,6 +7,7 @@ import { getAllLessons } from '@/config/navigation';
 import StudentDossierModal from '@/components/teacher/StudentDossierModal';
 import LessonEditorTab from '@/components/teacher/LessonEditorTab';
 import TestsManagerTab from '@/components/teacher/TestsManagerTab';
+import ClassAccessTab from '@/components/teacher/ClassAccessTab';
 
 export default function ProfesorPanelPage() {
   const totalLessons = getAllLessons().length;
@@ -250,6 +251,18 @@ export default function ProfesorPanelPage() {
         >
           Školski testovi
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('classes')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            activeTab === 'classes'
+              ? 'bg-indigo-600 text-white'
+              : 'bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'
+          }`}
+        >
+          Odeljenja i pristup
+        </button>
       </div>
 
       {/* TAB 1: STUDENTS TABLE */}
@@ -387,6 +400,9 @@ export default function ProfesorPanelPage() {
 
       {/* TAB 4: SCHOOL TESTS MANAGER */}
       {activeTab === 'tests' && <TestsManagerTab />}
+
+      {/* TAB 5: CLASS CURRICULUM ACCESS */}
+      {activeTab === 'classes' && <ClassAccessTab />}
 
       {/* STUDENT DOSSIER MODAL */}
       {dossierStudentId && (

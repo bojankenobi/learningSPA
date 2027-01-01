@@ -93,6 +93,13 @@ CREATE TABLE IF NOT EXISTS test_submissions (
   UNIQUE(test_id, user_id)
 );
 
+CREATE TABLE IF NOT EXISTS class_permissions (
+  class_name TEXT PRIMARY KEY,
+  allowed_categories JSONB NOT NULL DEFAULT '[]'::jsonb,
+  allowed_lessons JSONB NOT NULL DEFAULT '[]'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 CREATE INDEX IF NOT EXISTS idx_lessons_order ON lessons(order_index);
 CREATE INDEX IF NOT EXISTS idx_lesson_progress_user ON lesson_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user ON quiz_attempts(user_id);

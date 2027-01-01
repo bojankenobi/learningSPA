@@ -1,6 +1,7 @@
 // src/app/page.js
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useProgress } from '@/hooks/useProgress';
 import { getAllLessons } from '@/config/navigation';
@@ -113,13 +114,41 @@ const COURSES = [
 
 export default function Home() {
   const { completedLessons } = useProgress();
-  const allLessons = getAllLessons();
+  const [allowedSlugs, setAllowedSlugs] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    const loadAllowed = async () => {
+      try {
+        const res = await fetch('/api/lessons');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && Array.isArray(data.lessons)) {
+          setAllowedSlugs(new Set(data.lessons.map((l) => l.slug)));
+        }
+      } catch {
+        // fallback to full list
+      }
+    };
+    loadAllowed();
+    window.addEventListener('auth-changed', loadAllowed);
+    return () => {
+      active = false;
+      window.removeEventListener('auth-changed', loadAllowed);
+    };
+  }, []);
+
+  const visibleCourses = COURSES.map((c) => {
+    const slugs = allowedSlugs ? c.slugs.filter((s) => allowedSlugs.has(s)) : c.slugs;
+    return { ...c, slugs };
+  }).filter((c) => c.slugs.length > 0);
+
+  const allLessons = getAllLessons().filter((l) => !allowedSlugs || allowedSlugs.has(l.id));
   const totalLessons = allLessons.length;
-  const completedCount = completedLessons.length;
+  const completedCount = allLessons.filter((l) => completedLessons.includes(l.id)).length;
   const overallPct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
 
-  // First uncompleted lesson for smart "Continue learning" CTA
-  const nextLesson = allLessons.find((l) => !completedLessons.includes(l.id)) || allLessons[0];
+  const nextLesson = allLessons.find((l) => !completedLessons.includes(l.id)) || allLessons[0] || { path: '/vezbaonica' };
 
   const getCourseProgress = (slugs) => {
     const done = slugs.filter((s) => completedLessons.includes(s)).length;
@@ -243,7 +272,7 @@ export default function Home() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {COURSES.map((course) => {
+          {visibleCourses.map((course) => {
             const { done, total, pct, nextSlug } = getCourseProgress(course.slugs);
             return (
               <Link

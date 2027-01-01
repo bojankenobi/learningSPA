@@ -7,7 +7,11 @@ import { getLessonBySlug } from '@/lib/lessons';
 export async function GET(_req, { params }) {
   const { slug } = await params;
   try {
-    const lesson = await getLessonBySlug(slug);
+    const user = await getSessionUser();
+    const { lesson, locked } = await getLessonBySlug(slug, user);
+    if (locked) {
+      return NextResponse.json({ error: 'Ova lekcija nije otključana za tvoje odeljenje.' }, { status: 403 });
+    }
     if (!lesson) {
       return NextResponse.json({ error: 'Lekcija nije pronađena.' }, { status: 404 });
     }

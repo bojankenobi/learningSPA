@@ -121,8 +121,53 @@ function NavCategory({ kategorija, pathname, onLinkClick, completedLessons }) {
 export default function Sidebar() {
   const pathname = usePathname();
   const { completedLessons } = useProgress();
-  const totalLessons = getAllLessons().length;
-  const pct = totalLessons > 0 ? Math.round((completedLessons.length / totalLessons) * 100) : 0;
+  const [dynamicNavItems, setDynamicNavItems] = useState(navItems);
+  const [totalLessons, setTotalLessons] = useState(getAllLessons().length);
+
+  useEffect(() => {
+    let active = true;
+    const loadLessons = async () => {
+      try {
+        const res = await fetch('/api/lessons');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!active || !Array.isArray(data.lessons)) return;
+
+        // Group DB lessons by category while preserving static tool links (/vezbaonica, /testovi, /podsetnik)
+        const groups = new Map();
+        data.lessons.forEach((l) => {
+          if (!groups.has(l.category)) {
+            groups.set(l.category, {
+              id: `cat-${l.category}`,
+              title: l.category_title || l.category,
+              category: l.category,
+              subItems: [],
+            });
+          }
+          groups.get(l.category).subItems.push({
+            id: l.slug,
+            title: l.title,
+            path: `/predmeti/${l.slug}`,
+          });
+        });
+
+        const staticLinks = navItems.filter((item) => !item.subItems);
+        setDynamicNavItems([...Array.from(groups.values()), ...staticLinks]);
+        setTotalLessons(data.lessons.length);
+      } catch {
+        // fallback to static navItems
+      }
+    };
+    loadLessons();
+    window.addEventListener('auth-changed', loadLessons);
+    return () => {
+      active = false;
+      window.removeEventListener('auth-changed', loadLessons);
+    };
+  }, []);
+
+  const visibleCompleted = completedLessons.length;
+  const pct = totalLessons > 0 ? Math.min(100, Math.round((visibleCompleted / totalLessons) * 100)) : 0;
 
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isDesktopOpen, setIsDesktopOpen] = useState(true);
@@ -197,7 +242,7 @@ export default function Sidebar() {
 
         {/* Navigation List */}
         <nav className="flex-1 overflow-y-auto px-3 py-4">
-          {navItems.map((kategorija) => (
+          {dynamicNavItems.map((kategorija) => (
             <NavCategory
               key={kategorija.id}
               kategorija={kategorija}

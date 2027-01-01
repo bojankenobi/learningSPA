@@ -20,7 +20,7 @@ export async function GET(req) {
   const includeUnpublished = all && user?.role === 'teacher';
 
   try {
-    const lessons = await getAllLessonsFromDb({ includeUnpublished });
+    const lessons = await getAllLessonsFromDb({ includeUnpublished, user });
     return NextResponse.json({ lessons });
   } catch (err) {
     console.error('Lessons GET error:', err);

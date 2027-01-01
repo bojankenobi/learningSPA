@@ -12,18 +12,40 @@ import CompleteButton from '@/components/CompleteButton';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 
 import { getLessonBySlug, getAllLessonsFromDb } from '@/lib/lessons';
+import { getSessionUser } from '@/lib/auth';
 
 export const dynamic = 'force-dynamic';
 
 export default async function PredmetPage({ params }) {
   const { slug } = await params;
-  const lesson = await getLessonBySlug(slug);
+  const user = await getSessionUser();
+  const { lesson, locked } = await getLessonBySlug(slug, user);
+
+  if (locked) {
+    return (
+      <div className="max-w-lg mx-auto py-20 text-center bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-3xl p-8 animate-fadeIn">
+        <div className="text-3xl mb-3">🔒</div>
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white mb-2">
+          Lekcija nije otključana za tvoje odeljenje
+        </h1>
+        <p className="text-sm text-slate-500 dark:text-zinc-400 mb-6">
+          Profesor trenutno nije dodelio ovu oblast odeljenju <b>{user?.class_name}</b>.
+        </p>
+        <Link
+          href="/"
+          className="inline-flex px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-sm"
+        >
+          ← Nazad na moje lekcije
+        </Link>
+      </div>
+    );
+  }
 
   if (!lesson) {
     notFound();
   }
 
-  const allLessons = await getAllLessonsFromDb();
+  const allLessons = await getAllLessonsFromDb({ user });
   const currentIdx = allLessons.findIndex((l) => l.slug === slug);
   const prev =
     currentIdx > 0
