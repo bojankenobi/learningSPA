@@ -1,5 +1,4 @@
--- NeonDB (PostgreSQL) Schema for IT Škola Hub
--- Run this once in Neon SQL Editor (or call POST /api/admin/init-db as teacher)
+-- NeonDB (PostgreSQL) Schema for IT Škola Hub (Single Source of Truth)
 
 CREATE TABLE IF NOT EXISTS users (
   id SERIAL PRIMARY KEY,
@@ -9,6 +8,21 @@ CREATE TABLE IF NOT EXISTS users (
   role TEXT NOT NULL DEFAULT 'student' CHECK (role IN ('student', 'teacher')),
   class_name TEXT DEFAULT '',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS lessons (
+  slug TEXT PRIMARY KEY,
+  category TEXT NOT NULL,
+  category_title TEXT NOT NULL,
+  title TEXT NOT NULL,
+  order_index INTEGER NOT NULL DEFAULT 100,
+  content_md TEXT NOT NULL DEFAULT '',
+  quizzes JSONB NOT NULL DEFAULT '[]'::jsonb,
+  sql_exercise JSONB,
+  code_exercise JSONB,
+  has_html_preview BOOLEAN NOT NULL DEFAULT FALSE,
+  published BOOLEAN NOT NULL DEFAULT TRUE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS lesson_progress (
@@ -53,8 +67,36 @@ CREATE TABLE IF NOT EXISTS student_logs (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS tests (
+  id SERIAL PRIMARY KEY,
+  title TEXT NOT NULL,
+  description TEXT DEFAULT '',
+  target_class TEXT NOT NULL DEFAULT 'SVA',
+  duration_minutes INTEGER NOT NULL DEFAULT 20,
+  access_pin TEXT DEFAULT '',
+  is_active BOOLEAN NOT NULL DEFAULT FALSE,
+  questions JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS test_submissions (
+  id SERIAL PRIMARY KEY,
+  test_id INTEGER NOT NULL REFERENCES tests(id) ON DELETE CASCADE,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  answers JSONB NOT NULL DEFAULT '[]'::jsonb,
+  score INTEGER NOT NULL DEFAULT 0,
+  max_score INTEGER NOT NULL DEFAULT 0,
+  percentage INTEGER NOT NULL DEFAULT 0,
+  suggested_grade INTEGER NOT NULL DEFAULT 1,
+  submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE(test_id, user_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_lessons_order ON lessons(order_index);
 CREATE INDEX IF NOT EXISTS idx_lesson_progress_user ON lesson_progress(user_id);
 CREATE INDEX IF NOT EXISTS idx_quiz_attempts_user ON quiz_attempts(user_id);
 CREATE INDEX IF NOT EXISTS idx_homework_user ON homework_submissions(user_id);
-CREATE INDEX IF NOT EXISTS idx_homework_status ON homework_submissions(status);
 CREATE INDEX IF NOT EXISTS idx_student_logs_user ON student_logs(user_id);
+CREATE INDEX IF NOT EXISTS idx_test_submissions_test ON test_submissions(test_id);
+CREATE INDEX IF NOT EXISTS idx_test_submissions_user ON test_submissions(user_id);

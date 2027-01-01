@@ -4,6 +4,9 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { getAllLessons } from '@/config/navigation';
+import StudentDossierModal from '@/components/teacher/StudentDossierModal';
+import LessonEditorTab from '@/components/teacher/LessonEditorTab';
+import TestsManagerTab from '@/components/teacher/TestsManagerTab';
 
 export default function ProfesorPanelPage() {
   const totalLessons = getAllLessons().length;
@@ -15,8 +18,8 @@ export default function ProfesorPanelPage() {
   const [selectedClass, setSelectedClass] = useState('SVA');
   const [activeTab, setActiveTab] = useState('students');
   const [selectedHw, setSelectedHw] = useState(null);
+  const [dossierStudentId, setDossierStudentId] = useState(null);
 
-  // Grading form state
   const [points, setPoints] = useState('10');
   const [grade, setGrade] = useState('5');
   const [comment, setComment] = useState('');
@@ -159,13 +162,13 @@ export default function ProfesorPanelPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-zinc-900/80 border border-slate-200 dark:border-zinc-800 rounded-3xl p-6">
         <div>
           <div className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1">
-            Administracija i ocenjivanje
+            Administracija, gradivo i testovi
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Profesorski Panel
+            Profesorski Admin Panel
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-0.5">
-            Pregled napretka po odeljenjima, ocenjivanje domaćih zadataka i izvoz za eDnevnik.
+            Klikni na bilo kog učenika za kompletan dosije, uređuj gradivo u bazi ili pokreći testove na času.
           </p>
         </div>
 
@@ -193,8 +196,8 @@ export default function ProfesorPanelPage() {
         </div>
       </div>
 
-      {/* Tabs */}
-      <div className="flex items-center gap-2">
+      {/* 4 Admin Tabs */}
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setActiveTab('students')}
@@ -204,8 +207,9 @@ export default function ProfesorPanelPage() {
               : 'bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'
           }`}
         >
-          Učenici i statistika ({filteredStudents.length})
+          Učenici & Dosije ({filteredStudents.length})
         </button>
+
         <button
           type="button"
           onClick={() => setActiveTab('homework')}
@@ -222,6 +226,30 @@ export default function ProfesorPanelPage() {
             </span>
           )}
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('lessons')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            activeTab === 'lessons'
+              ? 'bg-indigo-600 text-white'
+              : 'bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'
+          }`}
+        >
+          Gradivo (Editor)
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('tests')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            activeTab === 'tests'
+              ? 'bg-indigo-600 text-white'
+              : 'bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'
+          }`}
+        >
+          Školski testovi
+        </button>
       </div>
 
       {/* TAB 1: STUDENTS TABLE */}
@@ -236,13 +264,14 @@ export default function ProfesorPanelPage() {
                 <th className="py-3.5 px-4">Kvizovi</th>
                 <th className="py-3.5 px-4">Domaći</th>
                 <th className="py-3.5 px-4">Bodovi</th>
-                <th className="py-3.5 px-4">Prosek ocena</th>
+                <th className="py-3.5 px-4">Prosek</th>
+                <th className="py-3.5 px-4 text-right">Rad učenika</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200/70 dark:divide-zinc-800">
               {filteredStudents.length === 0 ? (
                 <tr>
-                  <td colSpan="7" className="py-8 text-center text-xs text-slate-400">
+                  <td colSpan="8" className="py-8 text-center text-xs text-slate-400">
                     Nema registrovanih učenika u ovom prikazu.
                   </td>
                 </tr>
@@ -270,6 +299,15 @@ export default function ProfesorPanelPage() {
                       </td>
                       <td className="py-3 px-4 font-mono text-xs font-bold text-amber-600 dark:text-amber-400">
                         {Number(s.avg_grade) > 0 ? s.avg_grade : '—'}
+                      </td>
+                      <td className="py-3 px-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => setDossierStudentId(s.id)}
+                          className="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-600 hover:text-white text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-colors cursor-pointer"
+                        >
+                          Otvori dosije →
+                        </button>
                       </td>
                     </tr>
                   );
@@ -342,6 +380,20 @@ export default function ProfesorPanelPage() {
             ))
           )}
         </div>
+      )}
+
+      {/* TAB 3: LESSON MARKDOWN CMS */}
+      {activeTab === 'lessons' && <LessonEditorTab />}
+
+      {/* TAB 4: SCHOOL TESTS MANAGER */}
+      {activeTab === 'tests' && <TestsManagerTab />}
+
+      {/* STUDENT DOSSIER MODAL */}
+      {dossierStudentId && (
+        <StudentDossierModal
+          studentId={dossierStudentId}
+          onClose={() => setDossierStudentId(null)}
+        />
       )}
 
       {/* GRADING MODAL */}

@@ -1,10 +1,6 @@
 // src/app/predmeti/[slug]/page.js
-import fs from 'fs';
-import path from 'path';
 import Link from 'next/link';
-import { MDXRemote } from 'next-mdx-remote/rsc';
 import { notFound } from 'next/navigation';
-import rehypeHighlight from 'rehype-highlight';
 
 import TableOfContents from '@/components/TableOfContents';
 import SqlEditor from '@/components/SqlEditor';
@@ -12,49 +8,36 @@ import ZadatakZaVezbu from '@/components/ZadatakZaVezbu';
 import Pagination from '@/components/Pagination';
 import HtmlPreviewer from '@/components/HtmlPreviewer';
 import Quiz from '@/components/Quiz';
-import CodePlayground from '@/components/CodePlayground';
 import CompleteButton from '@/components/CompleteButton';
-import CodeBlockPre from '@/components/CodeBlockPre';
+import MarkdownRenderer from '@/components/MarkdownRenderer';
 
-import { getAdjacentLessons, navItems } from '@/config/navigation';
+import { getLessonBySlug, getAllLessonsFromDb } from '@/lib/lessons';
+
+export const dynamic = 'force-dynamic';
 
 export default async function PredmetPage({ params }) {
   const { slug } = await params;
-  const { prev, next } = getAdjacentLessons(slug);
+  const lesson = await getLessonBySlug(slug);
 
-  const filePath = path.join(process.cwd(), 'sadrzaj', `${slug}.mdx`);
-  let fileContent;
-  try {
-    fileContent = fs.readFileSync(filePath, 'utf8');
-  } catch {
+  if (!lesson) {
     notFound();
   }
 
-  // Find category & lesson title for breadcrumb metadata
-  let categoryTitle = 'Lekcija';
-  let lessonTitle = slug;
-  for (const cat of navItems) {
-    const found = cat.subItems?.find((l) => l.id === slug);
-    if (found) {
-      categoryTitle = cat.title;
-      lessonTitle = found.title;
-      break;
-    }
-  }
+  const allLessons = await getAllLessonsFromDb();
+  const currentIdx = allLessons.findIndex((l) => l.slug === slug);
+  const prev =
+    currentIdx > 0
+      ? { title: allLessons[currentIdx - 1].title, path: `/predmeti/${allLessons[currentIdx - 1].slug}` }
+      : null;
+  const next =
+    currentIdx >= 0 && currentIdx < allLessons.length - 1
+      ? { title: allLessons[currentIdx + 1].title, path: `/predmeti/${allLessons[currentIdx + 1].slug}` }
+      : null;
 
-  const wordCount = fileContent.split(/\s+/).filter(Boolean).length;
+  const wordCount = String(lesson.content_md || '').split(/\s+/).filter(Boolean).length;
   const readingMinutes = Math.max(2, Math.round(wordCount / 180));
 
-  const mdxOptions = { mdxOptions: { rehypePlugins: [rehypeHighlight] } };
-
-  const customComponents = {
-    SqlEditor,
-    ZadatakZaVezbu,
-    HtmlPreviewer,
-    Quiz,
-    CodePlayground,
-    pre: CodeBlockPre,
-  };
+  const quizzes = Array.isArray(lesson.quizzes) ? lesson.quizzes : [];
 
   return (
     <div className="flex flex-col xl:flex-row gap-10 max-w-7xl mx-auto relative animate-fadeIn">
@@ -67,11 +50,11 @@ export default async function PredmetPage({ params }) {
             </Link>
             <span>/</span>
             <span className="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold">
-              {categoryTitle}
+              {lesson.category_title}
             </span>
             <span className="hidden sm:inline">/</span>
             <span className="hidden sm:inline text-slate-700 dark:text-zinc-200 font-semibold">
-              {lessonTitle}
+              {lesson.title}
             </span>
           </div>
 
@@ -83,26 +66,38 @@ export default async function PredmetPage({ params }) {
           </span>
         </div>
 
-        {/* MDX Article */}
-        <article
-          className="prose prose-slate lg:prose-lg max-w-none dark:prose-invert
-                     prose-headings:font-extrabold prose-headings:tracking-tight
-                     prose-headings:text-slate-900 dark:prose-headings:text-white
-                     prose-a:text-indigo-600 dark:prose-a:text-indigo-400 prose-a:no-underline hover:prose-a:underline
-                     prose-code:text-indigo-600 dark:prose-code:text-indigo-300 prose-code:before:content-none prose-code:after:content-none
-                     prose-h2:scroll-mt-24 prose-h3:scroll-mt-24"
-        >
-          <MDXRemote
-            source={fileContent}
-            options={mdxOptions}
-            components={customComponents}
+        {/* Pure Markdown Content from NeonDB */}
+        <MarkdownRenderer content={lesson.content_md} />
+
+        {/* Structured Interactive Blocks */}
+        {lesson.has_html_preview && <HtmlPreviewer />}
+
+        {lesson.sql_exercise?.ocekivaniUpit && (
+          <SqlEditor
+            ocekivaniUpit={lesson.sql_exercise.ocekivaniUpit}
+            porukaUspesno={lesson.sql_exercise.porukaUspesno}
           />
-        </article>
+        )}
 
-        {/* Lesson Completion Toggle */}
+        {lesson.code_exercise?.naslov && (
+          <ZadatakZaVezbu
+            naslov={lesson.code_exercise.naslov}
+            kod={lesson.code_exercise.kod}
+            analiza={lesson.code_exercise.analiza}
+          />
+        )}
+
+        {quizzes.map((q, idx) => (
+          <Quiz
+            key={idx}
+            pitanje={q.pitanje}
+            opcije={q.opcije}
+            tacanOdgovorIndex={String(q.tacanOdgovorIndex ?? 0)}
+          />
+        ))}
+
+        {/* Completion & Pagination */}
         <CompleteButton slug={slug} />
-
-        {/* Next / Previous Lesson */}
         <Pagination prev={prev} next={next} />
       </div>
 

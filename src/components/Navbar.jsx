@@ -52,6 +52,7 @@ export default function Navbar() {
     if (pathname === '/') return 'Početna';
     if (pathname === '/vezbaonica') return 'Laboratorija koda';
     if (pathname === '/podsetnik') return 'Brzi podsetnik';
+    if (pathname === '/testovi') return 'Školski testovi';
     if (pathname === '/moj-profil') return 'Moj profil';
     if (pathname === '/profesor') return 'Profesorski panel';
     if (pathname === '/prijava') return 'Prijava';
