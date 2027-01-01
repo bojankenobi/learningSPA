@@ -32,7 +32,7 @@ export async function POST(req) {
     if (inviteCode) {
       if (inviteCode !== expectedCode) {
         return NextResponse.json(
-          { error: 'Neispravan profesorski kod. Učenici treba da ostave ovo polje prazno.' },
+          { error: 'Neispravan profesorski kod.' },
           { status: 403 }
         );
       }
@@ -48,12 +48,39 @@ export async function POST(req) {
       );
     }
 
+    let approved = true;
+    let isSuperAdmin = false;
+
+    if (role === 'teacher') {
+      // First teacher ever registered becomes Super-Admin (Ivanka) & auto-approved.
+      // Every subsequent teacher waits for Super-Admin approval!
+      const [{ count }] = await sql`SELECT COUNT(*)::int AS count FROM users WHERE role = 'teacher'`;
+      if (count === 0) {
+        isSuperAdmin = true;
+        approved = true;
+      } else {
+        isSuperAdmin = false;
+        approved = false;
+      }
+    }
+
     const passwordHash = hashPassword(password);
     const [created] = await sql`
-      INSERT INTO users (email, password_hash, full_name, role, class_name)
-      VALUES (${email}, ${passwordHash}, ${fullName}, ${role}, ${role === 'teacher' ? 'PROFESOR' : className})
-      RETURNING id, email, full_name, role, class_name
+      INSERT INTO users (email, password_hash, full_name, role, class_name, approved, is_super_admin)
+      VALUES (${email}, ${passwordHash}, ${fullName}, ${role}, ${role === 'teacher' ? 'PROFESOR' : className}, ${approved}, ${isSuperAdmin})
+      RETURNING id, email, full_name, role, class_name, approved, is_super_admin
     `;
+
+    if (!created.approved) {
+      return NextResponse.json(
+        {
+          pendingApproval: true,
+          message:
+            'Zahtev za profesorski nalog je uspešno poslat! Glavni administrator (Ivanka) treba da ga odobri pre prve prijave.',
+        },
+        { status: 201 }
+      );
+    }
 
     await setSessionCookie(created);
     return NextResponse.json({ user: created }, { status: 201 });

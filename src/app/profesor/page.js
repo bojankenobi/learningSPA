@@ -8,6 +8,7 @@ import StudentDossierModal from '@/components/teacher/StudentDossierModal';
 import LessonEditorTab from '@/components/teacher/LessonEditorTab';
 import TestsManagerTab from '@/components/teacher/TestsManagerTab';
 import ClassAccessTab from '@/components/teacher/ClassAccessTab';
+import TeacherApprovalTab from '@/components/teacher/TeacherApprovalTab';
 
 export default function ProfesorPanelPage() {
   const totalLessons = getAllLessons().length;
@@ -263,6 +264,18 @@ export default function ProfesorPanelPage() {
         >
           Odeljenja i pristup
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab('approvals')}
+          className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            activeTab === 'approvals'
+              ? 'bg-indigo-600 text-white'
+              : 'bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-600 dark:text-zinc-300'
+          }`}
+        >
+          Profesori (Admin)
+        </button>
       </div>
 
       {/* TAB 1: STUDENTS TABLE */}
@@ -403,6 +416,9 @@ export default function ProfesorPanelPage() {
 
       {/* TAB 5: CLASS CURRICULUM ACCESS */}
       {activeTab === 'classes' && <ClassAccessTab />}
+
+      {/* TAB 6: SUPER-ADMIN TEACHER APPROVALS */}
+      {activeTab === 'approvals' && <TeacherApprovalTab />}
 
       {/* STUDENT DOSSIER MODAL */}
       {dossierStudentId && (

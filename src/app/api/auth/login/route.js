@@ -23,7 +23,7 @@ export async function POST(req) {
 
     const sql = getDb();
     const [user] = await sql`
-      SELECT id, email, password_hash, full_name, role, class_name
+      SELECT id, email, password_hash, full_name, role, class_name, approved, is_super_admin
       FROM users
       WHERE email = ${email}
     `;
@@ -32,12 +32,20 @@ export async function POST(req) {
       return NextResponse.json({ error: 'Pogrešan email ili lozinka.' }, { status: 401 });
     }
 
+    if (user.approved === false) {
+      return NextResponse.json(
+        { error: 'Tvoj profesorski nalog još uvek čeka odobrenje glavnog administratora.' },
+        { status: 403 }
+      );
+    }
+
     const safeUser = {
       id: user.id,
       email: user.email,
       full_name: user.full_name,
       role: user.role,
       class_name: user.class_name,
+      is_super_admin: Boolean(user.is_super_admin),
     };
 
     await setSessionCookie(safeUser);

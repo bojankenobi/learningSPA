@@ -57,6 +57,7 @@ export async function setSessionCookie(user) {
     full_name: user.full_name,
     role: user.role,
     class_name: user.class_name || '',
+    is_super_admin: Boolean(user.is_super_admin),
   });
   const cookieStore = await cookies();
   cookieStore.set(COOKIE_NAME, token, {

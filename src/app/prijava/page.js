@@ -7,12 +7,10 @@ import { useRouter } from 'next/navigation';
 export default function PrijavaPage() {
   const router = useRouter();
   const [tab, setTab] = useState('login');
-  const [roleType, setRoleType] = useState('student'); // 'student' | 'teacher'
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [fullName, setFullName] = useState('');
   const [className, setClassName] = useState('');
-  const [inviteCode, setInviteCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -26,13 +24,7 @@ export default function PrijavaPage() {
       const payload =
         tab === 'login'
           ? { email, password }
-          : {
-              email,
-              password,
-              fullName,
-              className: roleType === 'teacher' ? 'PROFESOR' : className,
-              inviteCode: roleType === 'teacher' ? inviteCode : '',
-            };
+          : { email, password, fullName, className };
 
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -64,17 +56,16 @@ export default function PrijavaPage() {
             {'</>'}
           </div>
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            {tab === 'login' ? 'Prijava na platformu' : 'Kreiraj nalog'}
+            {tab === 'login' ? 'Prijava na platformu' : 'Kreiraj učenički nalog'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 mt-1">
             {tab === 'login'
-              ? 'Prijava važi i za učenike i za profesore.'
-              : 'Izaberi tip naloga (Učenik ili Profesor) ispod.'}
+              ? 'Pristupi svom dnevniku rada, domaćim zadacima i statistici.'
+              : 'Registruj se da pratiš napredak, radiš testove i predaješ domaće.'}
           </p>
         </div>
 
-        {/* Main Tab Switcher: Prijava / Registracija */}
-        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 mb-5">
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 mb-6">
           <button
             type="button"
             onClick={() => {
@@ -105,47 +96,6 @@ export default function PrijavaPage() {
           </button>
         </div>
 
-        {/* Clear Role Selector on Registration */}
-        {tab === 'register' && (
-          <div className="grid grid-cols-2 gap-2.5 mb-5">
-            <button
-              type="button"
-              onClick={() => {
-                setRoleType('student');
-                setError('');
-              }}
-              className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                roleType === 'student'
-                  ? 'border-indigo-600 bg-indigo-50/70 dark:bg-indigo-950/40'
-                  : 'border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
-              }`}
-            >
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white">Učenik</div>
-              <div className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
-                Lekcije, domaći, testovi
-              </div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setRoleType('teacher');
-                setError('');
-              }}
-              className={`p-3 rounded-xl border-2 text-left transition-all cursor-pointer ${
-                roleType === 'teacher'
-                  ? 'border-amber-500 bg-amber-50/70 dark:bg-amber-950/30'
-                  : 'border-slate-200 dark:border-zinc-800 hover:border-slate-300 dark:hover:border-zinc-700'
-              }`}
-            >
-              <div className="text-xs font-extrabold text-slate-900 dark:text-white">Profesor</div>
-              <div className="text-[11px] text-slate-500 dark:text-zinc-400 mt-0.5">
-                Admin panel i ocenjivanje
-              </div>
-            </button>
-          </div>
-        )}
-
         <form onSubmit={handleSubmit} className="space-y-4">
           {tab === 'register' && (
             <>
@@ -158,40 +108,24 @@ export default function PrijavaPage() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  placeholder={roleType === 'teacher' ? 'npr. Ivanka Pejić' : 'npr. Marko Petrović'}
+                  placeholder="npr. Marko Petrović"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                 />
               </div>
 
-              {roleType === 'student' ? (
-                <div>
-                  <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1.5">
-                    Odeljenje
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={className}
-                    onChange={(e) => setClassName(e.target.value)}
-                    placeholder="npr. III-2"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
-                  />
-                </div>
-              ) : (
-                <div>
-                  <label className="block text-xs font-bold text-amber-700 dark:text-amber-400 mb-1.5">
-                    Tajni profesorski kod (TEACHER_INVITE_CODE)
-                  </label>
-                  <input
-                    type="password"
-                    required
-                    value={inviteCode}
-                    onChange={(e) => setInviteCode(e.target.value)}
-                    placeholder="Unesi profesorsku lozinku / kod..."
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-amber-50/50 dark:bg-zinc-950 border-2 border-amber-400/70 dark:border-amber-500/60 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-amber-500"
-                  />
-                </div>
-              )}
+              <div>
+                <label className="block text-xs font-semibold text-slate-600 dark:text-zinc-300 mb-1.5">
+                  Odeljenje
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={className}
+                  onChange={(e) => setClassName(e.target.value)}
+                  placeholder="npr. III-2"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
+                />
+              </div>
             </>
           )}
 
@@ -204,7 +138,7 @@ export default function PrijavaPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder={roleType === 'teacher' ? 'profesor@skola.rs' : 'ucenik@skola.rs'}
+              placeholder="ucenik@skola.rs"
               className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
             />
           </div>
@@ -233,19 +167,9 @@ export default function PrijavaPage() {
           <button
             type="submit"
             disabled={loading}
-            className={`w-full py-3 rounded-xl disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer ${
-              tab === 'register' && roleType === 'teacher'
-                ? 'bg-amber-600 hover:bg-amber-500'
-                : 'bg-indigo-600 hover:bg-indigo-500'
-            }`}
+            className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-white font-semibold text-sm shadow-sm shadow-indigo-500/20 transition-colors cursor-pointer"
           >
-            {loading
-              ? 'Sačekaj...'
-              : tab === 'login'
-                ? 'Prijavi se'
-                : roleType === 'teacher'
-                  ? 'Kreiraj profesorski nalog'
-                  : 'Kreiraj učenički nalog'}
+            {loading ? 'Sačekaj...' : tab === 'login' ? 'Prijavi se' : 'Kreiraj nalog'}
           </button>
         </form>
       </div>
