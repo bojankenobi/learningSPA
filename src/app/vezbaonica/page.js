@@ -7,7 +7,7 @@ import { codingTasks } from '@/config/tasks';
 import CodePlayground from '@/components/CodePlayground';
 import Link from 'next/link';
 
-const CATEGORIES = ['Sve', 'Veb Razvoj', 'JavaScript', 'Python', 'Java', 'SQL', 'C / C#'];
+const CATEGORIES = ['Sve', 'Veb Razvoj', 'JavaScript', 'PHP', 'Python', 'Java', 'SQL', 'C / C#', 'Paradigme'];
 
 function VezbaonicaSadrzaj() {
   const searchParams = useSearchParams();

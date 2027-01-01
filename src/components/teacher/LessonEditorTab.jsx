@@ -6,9 +6,11 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 
 const CATEGORIES = [
+  { key: 'Primena', title: 'Primena računara (I razred)' },
+  { key: 'Frontend', title: 'Veb Razvoj' },
+  { key: 'Paradigme', title: 'Programske paradigme (IV razred)' },
   { key: 'Java', title: 'OOP (Java)' },
   { key: 'SQL', title: 'Baze Podataka (SQL)' },
-  { key: 'Frontend', title: 'Veb Razvoj' },
   { key: 'Python', title: 'Python i Algoritmi' },
   { key: 'C', title: 'C i C# Osnove' },
   { key: 'Git', title: 'Git i GitHub' },

@@ -14,6 +14,8 @@ const CATEGORY_DOT = {
   Python: 'bg-sky-500',
   C: 'bg-violet-500',
   Git: 'bg-rose-500',
+  Primena: 'bg-teal-500',
+  Paradigme: 'bg-fuchsia-500',
 };
 
 function NavCategory({ kategorija, pathname, onLinkClick, completedLessons }) {

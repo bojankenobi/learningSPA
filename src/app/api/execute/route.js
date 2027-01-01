@@ -7,6 +7,8 @@ const COMPILER_MAP = {
   java: { compiler: 'openjdk-jdk-22+36', label: 'Java 22' },
   c: { compiler: 'gcc-13.2.0-c', label: 'GCC C' },
   csharp: { compiler: 'mono-6.12.0.199', label: 'C# (Mono)' },
+  php: { compiler: 'php-8.3.12', label: 'PHP 8.3' },
+  haskell: { compiler: 'ghc-9.10.1', label: 'Haskell (GHC)' },
 };
 
 export async function POST(req) {

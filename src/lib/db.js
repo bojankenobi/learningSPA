@@ -144,31 +144,28 @@ export async function ensureSchema() {
     )
   `;
 
-  // Auto-seed initial 22 lessons into NeonDB once if lessons table is empty
-  const [{ count }] = await sql`SELECT COUNT(*)::int AS count FROM lessons`;
-  if (count === 0) {
-    for (const lesson of seedLessons) {
-      await sql`
-        INSERT INTO lessons (
-          slug, category, category_title, title, order_index,
-          content_md, quizzes, sql_exercise, code_exercise, has_html_preview, published
-        )
-        VALUES (
-          ${lesson.slug},
-          ${lesson.category},
-          ${lesson.category_title},
-          ${lesson.title},
-          ${lesson.order_index},
-          ${lesson.content_md},
-          ${JSON.stringify(lesson.quizzes || [])}::jsonb,
-          ${lesson.sql_exercise ? JSON.stringify(lesson.sql_exercise) : null}::jsonb,
-          ${lesson.code_exercise ? JSON.stringify(lesson.code_exercise) : null}::jsonb,
-          ${Boolean(lesson.has_html_preview)},
-          ${lesson.published !== false}
-        )
-        ON CONFLICT (slug) DO NOTHING
-      `;
-    }
+  // Ensure all seed lessons exist in NeonDB (ON CONFLICT DO NOTHING preserves any teacher edits!)
+  for (const lesson of seedLessons) {
+    await sql`
+      INSERT INTO lessons (
+        slug, category, category_title, title, order_index,
+        content_md, quizzes, sql_exercise, code_exercise, has_html_preview, published
+      )
+      VALUES (
+        ${lesson.slug},
+        ${lesson.category},
+        ${lesson.category_title},
+        ${lesson.title},
+        ${lesson.order_index},
+        ${lesson.content_md},
+        ${JSON.stringify(lesson.quizzes || [])}::jsonb,
+        ${lesson.sql_exercise ? JSON.stringify(lesson.sql_exercise) : null}::jsonb,
+        ${lesson.code_exercise ? JSON.stringify(lesson.code_exercise) : null}::jsonb,
+        ${Boolean(lesson.has_html_preview)},
+        ${lesson.published !== false}
+      )
+      ON CONFLICT (slug) DO NOTHING
+    `;
   }
 
   schemaInitialized = true;

@@ -387,5 +387,80 @@ export const codingTasks = [
       code: `using System;\nusing System.Collections.Generic;\nusing System.Linq;\nclass Program {\n    static void Main() {\n        var ocene = new List<int> { 5, 4, 5, 5, 3, 5 };\n        Console.WriteLine($"Prosek: {ocene.Average():F2}");\n        Console.WriteLine($"Broj petica: {ocene.Count(x => x == 5)}");\n    }\n}`,
       explanation: `LINQ metode Average() i Count() omogućavaju čist i čitljiv rad sa kolekcijama u C#-u.`
     }
+  },
+
+  // --- MODUL 11: PHP SERVERSKO PROGRAMIRANJE (IV RAZRED) ---
+  {
+    id: 'php-asocijativni-1',
+    title: '26. PHP: Prosek ocena učenika (Asocijativni niz)',
+    category: 'PHP',
+    difficulty: 'Srednje',
+    mode: 'php',
+    description: `Dat je asocijativni niz $ucenici gde je ključ ime učenika, a vrednost njegova ocena iz Veb programiranja.
+      
+      **Zahtevi:**
+      1. Prođi kroz niz pomoću foreach petlje i ispiši svakog učenika i njegovu ocenu.
+      2. Izračunaj i ispiši prosečnu ocenu odeljenja zaokruženu na 2 decimale (number_format).
+      3. Ispiši koliko učenika ima ocenu 5.`,
+    initialCode: `<?php\n$ucenici = [\n    "Ana" => 5,\n    "Marko" => 4,\n    "Milica" => 5,\n    "Petar" => 3,\n    "Jovana" => 5\n];\n\n$zbir = 0;\n$petice = 0;\n\nforeach ($ucenici as $ime => $ocena) {\n    echo "$ime: $ocena\\n";\n    $zbir += $ocena;\n    if ($ocena === 5) {\n        $petice++;\n    }\n}\n\n$prosek = $zbir / count($ucenici);\necho "Prosek odeljenja: " . number_format($prosek, 2) . "\\n";\necho "Broj petica: $petice\\n";\n?>`,
+    solution: {
+      code: `<?php\n$ucenici = ["Ana" => 5, "Marko" => 4, "Milica" => 5, "Petar" => 3, "Jovana" => 5];\n$zbir = 0;\n$petice = 0;\nforeach ($ucenici as $ime => $ocena) {\n    echo "$ime: $ocena\\n";\n    $zbir += $ocena;\n    if ($ocena === 5) $petice++;\n}\necho "Prosek odeljenja: " . number_format($zbir / count($ucenici), 2) . "\\n";\necho "Broj petica: $petice\\n";\n?>`,
+      explanation: `foreach ($niz as $kljuc => $vrednost) je standardni način za prolazak kroz asocijativne nizove u PHP-u.`
+    }
+  },
+
+  // --- MODUL 12: PROGRAMSKE PARADIGME (HASKELL FP & PYTHON AI/ML) ---
+  {
+    id: 'haskell-fp-1',
+    title: '27. Haskell (FP): Zbir kvadrata parnih brojeva',
+    category: 'Paradigme',
+    difficulty: 'Srednje',
+    mode: 'haskell',
+    description: `Koristeći funkcionalne funkcije višeg reda (filter, map, foldl) u jeziku Haskell, izračunaj zbir kvadrata svih parnih brojeva u listi [1..10].
+      
+      **Zahtevi:**
+      1. Filtriraj parne brojeve (even).
+      2. Kvadriraj svaki element (map (^2)).
+      3. Saberi ih pomoću foldl (+) 0 i ispiši rezultat.`,
+    initialCode: `main :: IO ()\nmain = do\n  let brojevi = [1..10]\n  let parni = filter even brojevi\n  let kvadrati = map (^2) parni\n  let zbir = foldl (+) 0 kvadrati\n  putStrLn ("Parni: " ++ show parni)\n  putStrLn ("Kvadrati: " ++ show kvadrati)\n  putStrLn ("Zbir kvadrata parnih: " ++ show zbir)`,
+    solution: {
+      code: `main :: IO ()\nmain = do\n  let brojevi = [1..10]\n  let zbir = foldl (+) 0 (map (^2) (filter even brojevi))\n  putStrLn ("Zbir kvadrata parnih: " ++ show zbir)`,
+      explanation: `U funkcionalnom programiranju umesto petlji sa promenljivim stanjem kombinujemo čiste funkcije višeg reda: filter -> map -> foldl.`
+    }
+  },
+  {
+    id: 'ml-knn-1',
+    title: '28. AI / Mašinsko učenje: kNN klasifikator (Python)',
+    category: 'Paradigme',
+    difficulty: 'Teško',
+    mode: 'python',
+    description: `Implementiraj jednostavan k-Nearest Neighbors (kNN) klasifikator bez eksternih biblioteka!
+      
+      **Zahtevi:**
+      1. Dat je trening skup učenika: (sati_ucenja, prisustvo_%, polozeno: "DA"/"NE").
+      2. Izračunaj Euklidsko rastojanje novog učenika (4, 80) do svake tačke u trening skupu.
+      3. Uzmi k = 3 najbliža suseda i odredi predikciju većinskim glasanjem.`,
+    initialCode: `import math\nfrom collections import Counter\n\ntrening = [\n    (1, 40, "NE"),\n    (2, 55, "NE"),\n    (5, 90, "DA"),\n    (6, 95, "DA"),\n    (3, 75, "DA"),\n    (1, 50, "NE"),\n]\n\ndef knn_predict(podaci, novi, k=3):\n    rastojanja = []\n    for x1, x2, labela in podaci:\n        d = math.sqrt((x1 - novi[0])**2 + (x2 - novi[1])**2)\n        rastojanja.append((d, labela))\n    rastojanja.sort(key=lambda t: t[0])\n    najblizi = [labela for _, labela in rastojanja[:k]]\n    return Counter(najblizi).most_common(1)[0][0]\n\nnovi_ucenik = (4, 80)\nprint("Predikcija (k=3):", knn_predict(trening, novi_ucenik, k=3))`,
+    solution: {
+      code: `import math\nfrom collections import Counter\n\ntrening = [(1, 40, "NE"), (2, 55, "NE"), (5, 90, "DA"), (6, 95, "DA"), (3, 75, "DA"), (1, 50, "NE")]\n\ndef knn_predict(podaci, novi, k=3):\n    rastojanja = sorted(\n        (math.hypot(x1 - novi[0], x2 - novi[1]), lab)\n        for x1, x2, lab in podaci\n    )\n    return Counter(lab for _, lab in rastojanja[:k]).most_common(1)[0][0]\n\nprint("Predikcija (k=3):", knn_predict(trening, (4, 80), k=3))`,
+      explanation: `kNN klasifikuje novu instancu tako što pronađe k najbližih tačaka u prostoru atributa i dodeli najčešću klasu među njima.`
+    }
+  },
+  {
+    id: 'ml-matrica-konfuzije-1',
+    title: '29. AI / Evaluacija: Matrica konfuzije (Accuracy, Precision, Recall)',
+    category: 'Paradigme',
+    difficulty: 'Srednje',
+    mode: 'python',
+    description: `Dat je niz stvarnih klasa (y_true) i predikcija modela (y_pred) za spam filter (1 = Spam, 0 = Nije spam).
+      
+      **Zahtevi:**
+      1. Izračunaj TP, FP, TN i FN.
+      2. Izračunaj i ispiši Accuracy (tačnost), Precision (preciznost) i Recall (odziv).`,
+    initialCode: `y_true = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0]\ny_pred = [1, 0, 1, 0, 0, 1, 1, 0, 1, 0]\n\ntp = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)\nfp = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 1)\ntn = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 0)\nfn = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 0)\n\naccuracy = (tp + tn) / len(y_true)\nprecision = tp / (tp + fp) if (tp + fp) else 0\nrecall = tp / (tp + fn) if (tp + fn) else 0\n\nprint(f"TP={tp}, FP={fp}, TN={tn}, FN={fn}")\nprint(f"Accuracy:  {accuracy:.2%}")\nprint(f"Precision: {precision:.2%}")\nprint(f"Recall:    {recall:.2%}")`,
+    solution: {
+      code: `y_true = [1, 0, 1, 1, 0, 1, 0, 0, 1, 0]\ny_pred = [1, 0, 1, 0, 0, 1, 1, 0, 1, 0]\ntp = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 1)\nfp = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 1)\ntn = sum(1 for t, p in zip(y_true, y_pred) if t == 0 and p == 0)\nfn = sum(1 for t, p in zip(y_true, y_pred) if t == 1 and p == 0)\nprint(f"Accuracy: {(tp+tn)/len(y_true):.2%}, Precision: {tp/(tp+fp):.2%}, Recall: {tp/(tp+fn):.2%}")`,
+      explanation: `Accuracy meri ukupan udeo tačnih predikcija, Precision koliko je pozitivnih predikcija zaista tačno, a Recall koliko je stvarnih pozitivnih primera model uspeo da pronađe.`
+    }
   }
 ];

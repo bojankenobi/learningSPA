@@ -115,6 +115,8 @@ const LANG_META = {
   java: { label: 'Java 22', dot: 'bg-amber-400', text: 'text-amber-200' },
   c: { label: 'C (GCC)', dot: 'bg-violet-400', text: 'text-violet-200' },
   csharp: { label: 'C#', dot: 'bg-fuchsia-400', text: 'text-fuchsia-200' },
+  php: { label: 'PHP 8.3', dot: 'bg-indigo-400', text: 'text-indigo-200' },
+  haskell: { label: 'Haskell (FP)', dot: 'bg-purple-400', text: 'text-purple-200' },
   sql: { label: 'SQL Sandbox', dot: 'bg-emerald-400', text: 'text-emerald-200' },
 };
 
@@ -128,7 +130,7 @@ export default function CodePlayground({
   taskTitle = null,
   onSubmitHomework = null,
 }) {
-  const isSingleLang = ['python', 'java', 'c', 'csharp', 'sql'].includes(mode);
+  const isSingleLang = ['python', 'java', 'c', 'csharp', 'php', 'haskell', 'sql'].includes(mode);
 
   const [html, setHtml] = useState(initialHtml);
   const [css, setCss] = useState(initialCss);

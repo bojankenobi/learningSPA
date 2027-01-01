@@ -4,9 +4,11 @@
 import { useState, useEffect } from 'react';
 
 const ALL_CATEGORIES = [
+  { key: 'Primena', title: 'Primena računara (I razred)' },
+  { key: 'Frontend', title: 'Veb Programiranje (HTML/CSS/JS/PHP)' },
+  { key: 'Paradigme', title: 'Programske paradigme (PROLOG/Haskell/AI)' },
   { key: 'Java', title: 'OOP (Java)' },
   { key: 'SQL', title: 'Baze Podataka (SQL)' },
-  { key: 'Frontend', title: 'Veb Razvoj (HTML/CSS/JS)' },
   { key: 'Python', title: 'Python i Algoritmi' },
   { key: 'C', title: 'C i C# Osnove' },
   { key: 'Git', title: 'Git i GitHub' },

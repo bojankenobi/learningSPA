@@ -151,6 +151,25 @@
     "published": true
   },
   {
+    "slug": "veb-0-mreze",
+    "category": "Frontend",
+    "category_title": "Veb Razvoj",
+    "title": "0. Računarske mreže, OSI model i HTTP protokol",
+    "order_index": 8,
+    "content_md": "# 0. Računarske mreže, OSI model i Internet protokoli\n\nPre nego što napravimo veb aplikaciju, moramo razumeti kako zahtev putuje od **veb-klijenta (browsera)** do **veb-servera** i nazad.\n\n## 1. OSI model (7 slojeva mrežne komunikacije)\n\n1. **Fizički sloj** — kablovi, optika, Wi-Fi radio talasi (bitovi).\n2. **Sloj veze podataka** — MAC adrese, mrežni prekidači (Switch).\n3. **Mrežni sloj** — **IP adrese** (`IPv4` / `IPv6`) i rutiranje paketa (Router).\n4. **Transportni sloj** — **TCP** (pouzdan prenos, koristi se za veb) i **UDP** (brz prenos, video/igre), portovi (`80`, `443`).\n5. **Sloj sesije** — uspostavljanje i održavanje veze.\n6. **Sloj prezentacije** — enkripcija (TLS/SSL), kompresija, formatiranje.\n7. **Sloj aplikacije** — **HTTP/HTTPS**, DNS, SMTP, FTP.\n\n## 2. Kako radi jedan veb zahtev?\n\n1. Upišeš `https://ivankapejic.vercel.app` u browser.\n2. **DNS server** prevodi naziv domena u **IP adresu** servera.\n3. Browser šalje **HTTP/HTTPS GET zahtev** serveru.\n4. Server obrađuje zahtev (statički HTML ili dinamički PHP/Node + baza) i vraća **HTTP odgovor** (npr. `200 OK`, `404 Not Found`, `500 Server Error`) zajedno sa HTML/CSS/JS kodom.",
+    "quizzes": [
+      {
+        "pitanje": "Koji internet servis prevodi čitljiv naziv domena (npr. google.com) u IP adresu?",
+        "opcije": "HTML|DNS|CSS|USB",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
     "slug": "veb-1",
     "category": "Frontend",
     "category_title": "Veb Razvoj",
@@ -290,6 +309,25 @@
     "published": true
   },
   {
+    "slug": "veb-7-php-osnove",
+    "category": "Frontend",
+    "category_title": "Veb Razvoj",
+    "title": "7. Serversko programiranje: PHP osnove, petlje, nizovi i forme",
+    "order_index": 15,
+    "content_md": "# 7. Serversko programiranje: Uvod u PHP\n\nZa razliku od JavaScript-a koji se izvršava u browseru (klijent), **PHP** se izvršava **na veb serveru** (npr. Apache / XAMPP), obrađuje podatke i browseru šalje gotov HTML.\n\n## 1. Sintaksa, promenljive, stringovi i operatori\n\nSvaka promenljiva u PHP-u počinje znakom `$`, a naredbe se završavaju tačka-zarezom `;`:\n\n```php\n<?php\n$ime = \"Ana\";\n$bodovi = 86;\n$prosek = 4.75;\n\n// Spajanje stringova operatorom tačka (.)\necho \"Učenik: \" . $ime . \" — bodovi: $bodovi\n\";\n\nif ($bodovi >= 88) {\n    $ocena = 5;\n} elseif ($bodovi >= 74) {\n    $ocena = 4;\n} else {\n    $ocena = 3;\n}\necho \"Ocena: $ocena\n\";\n?>\n```\n\n## 2. Petlje, funkcije i asocijativni nizovi\n\n```php\n<?php\n$ucenik = [\n    \"ime\" => \"Marko\",\n    \"odeljenje\" => \"IV-2\",\n    \"ocene\" => [5, 4, 5, 5]\n];\n\nfunction prosek($niz) {\n    return round(array_sum($niz) / count($niz), 2);\n}\n\nforeach ($ucenik[\"ocene\"] as $o) {\n    echo \"Ocena: $o\n\";\n}\necho \"Prosek: \" . prosek($ucenik[\"ocene\"]);\n?>\n```\n\n## 3. Superglobalne promenljive i HTML forme (`$_GET`, `$_POST`)\n\n- `$_GET['pojam']` — čita parametre iz URL-a (npr. `pretraga.php?pojam=sql`).\n- `$_POST['email']` — čita podatke poslate iz HTML forme metodom `POST` (bezbednije za registraciju i lozinke!).\n- **Obavezna bezbednost:** uvek koristi `htmlspecialchars($tekst)` pri ispisu korisničkog unosa (zaštita od XSS napada).",
+    "quizzes": [
+      {
+        "pitanje": "Kojim znakom počinje svaka promenljiva u PHP-u?",
+        "opcije": "@|#|$|%",
+        "tacanOdgovorIndex": 2
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
     "slug": "python-2",
     "category": "Python",
     "category_title": "Python i Algoritmi",
@@ -313,6 +351,25 @@
     "published": true
   },
   {
+    "slug": "veb-8-php-mysql-sesije",
+    "category": "Frontend",
+    "category_title": "Veb Razvoj",
+    "title": "8. PHP + MySQL baza, kolačići (Cookies) i sesije",
+    "order_index": 16,
+    "content_md": "# 8. PHP i MySQL, kolačići i sesije (Prijava korisnika)\n\n## 1. Povezivanje PHP-a sa MySQL bazom (PDO / Prepared Statements)\n\nNikada ne lepi korisnički unos direktno u SQL string (opasnost od **SQL Injection** napada) — uvek koristi **pripremljene upite (Prepared Statements)**:\n\n```php\n<?php\n$pdo = new PDO(\"mysql:host=localhost;dbname=skola;charset=utf8mb4\", \"root\", \"\");\n\n// 1. UNOS (INSERT) iz forme\n$stmt = $pdo->prepare(\"INSERT INTO ucenici (ime, email, odeljenje) VALUES (?, ?, ?)\");\n$stmt->execute([$_POST['ime'], $_POST['email'], $_POST['odeljenje']]);\n\n// 2. ČITANJE (SELECT) i prikaz na HTML stranici\n$rows = $pdo->query(\"SELECT ime, odeljenje FROM ucenici ORDER BY ime\")->fetchAll();\nforeach ($rows as $r) {\n    echo \"<li>\" . htmlspecialchars($r['ime']) . \" (\" . htmlspecialchars($r['odeljenje']) . \")</li>\";\n}\n?>\n```\n\n## 2. Kolačići (`$_COOKIE`) vs Sesije (`$_SESSION`)\n\n| Karakteristika | Kolačić (Cookie) | Sesija (Session) |\n| :--- | :--- | :--- |\n| Gde se čuva | U browseru korisnika | Na serveru (browser dobija samo ID) |\n| Bezbednost | Manja (korisnik može da menja) | Veća (koristi se za login!) |\n| Primer upotrebe | Zapamti tamnu temu / jezik | Prijavljeni korisnik (`$_SESSION['user_id']`) |\n\n```php\n<?php\nsession_start();\n$_SESSION['korisnik'] = \"Ana Petrović\";\nsetcookie(\"tema\", \"dark\", time() + 86400 * 30, \"/\");\n?>\n```",
+    "quizzes": [
+      {
+        "pitanje": "Zašto u PHP + MySQL upitima koristimo Prepared Statements (prepare + execute)?",
+        "opcije": "Samo da bi kod bio duži|Radi zaštite od SQL Injection napada|Da bi radile CSS boje|Zato što SELECT ne radi bez njih",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
     "slug": "python-3",
     "category": "Python",
     "category_title": "Python i Algoritmi",
@@ -323,6 +380,25 @@
       {
         "pitanje": "Kako u Python-u pristupaš POSLEDNJEM elementu liste ocene?",
         "opcije": "ocene[last]|ocene[-1]|ocene[len(ocene)]|ocene.end()",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "veb-9-oop-php-wp-aspnet",
+    "category": "Frontend",
+    "category_title": "Veb Razvoj",
+    "title": "9. OOP PHP, WordPress, uvod u ASP.NET i Projektni zadatak",
+    "order_index": 17,
+    "content_md": "# 9. Objektno orijentisani PHP, WordPress i ASP.NET\n\n## 1. Objektno orijentisani PHP\n\n```php\n<?php\nclass Ucenik {\n    public string $ime;\n    private float $prosek;\n\n    public function __construct(string $ime, float $prosek) {\n        $this->ime = $ime;\n        $this->prosek = $prosek;\n    }\n\n    public function info(): string {\n        return \"{$this->ime} (prosek: {$this->prosek})\";\n    }\n}\n\n$u = new Ucenik(\"Jovana\", 4.90);\necho $u->info();\n?>\n```\n\n## 2. Softver otvorenog koda — WordPress (CMS)\n\n**WordPress** je najpopularniji open-source **CMS (Content Management System)** napisan u PHP-u i MySQL-u (pokreće preko 40% interneta).\n- Omogućava kreiranje sajtova, blogova i prodavnica pomoću **tema (Themes)** i **dodataka (Plugins)** bez pisanja kompletnog backend-a od nule.\n\n## 3. Uvod u ASP.NET Core\n\n**ASP.NET Core** je Microsoft-ov moderan open-source framework za serversko veb programiranje u jeziku **C#**. Koristi **MVC (Model–View–Controller)** ili Razor Pages arhitekturu i odličan je za velike poslovne sisteme.\n\n## 4. Vodič za završni projektni zadatak (Dinamički veb-sajt)\n\n1. **Definicija problema:** izaberi realnu temu (npr. školska biblioteka, katalog filmova, dnevnik vežbi).\n2. **Baza podataka:** dizajniraj 2–3 povezane tabele.\n3. **CRUD funkcionalnost:** unos kroz formu (sa JS validacijom), prikaz, pretraga, izmena i brisanje.\n4. **Dokumentacija i prezentacija:** opiši arhitekturu, bazu i podelu posla u timu.",
+    "quizzes": [
+      {
+        "pitanje": "U kom programskom jeziku je napisan WordPress CMS?",
+        "opcije": "C++|PHP|Prolog|Haskell",
         "tacanOdgovorIndex": 1
       }
     ],
@@ -418,6 +494,301 @@
       {
         "pitanje": "Koji fajl govori Git-u koje foldere (poput node_modules i .env) NE sme da pošalje na GitHub?",
         "opcije": ".gitexclude|.gitignore|ignore.json|package.json",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "primena-1-ikt",
+    "category": "Primena",
+    "category_title": "Primena računara (I razred)",
+    "title": "1. IKT u savremenom društvu, mreže i bezbednost",
+    "order_index": 30,
+    "content_md": "# 1. IKT u savremenom društvu, mreže i bezbednost\n\n**Informaciono-komunikacione tehnologije (IKT)** obuhvataju sve uređaje, softver i mreže koje koristimo za prikupljanje, čuvanje, obradu i prenos podataka.\n\n## 1. Podatak vs Informacija\n\n- **Podatak** je sirova, neobrađena činjenica (npr. broj `4.85`, tekst `\"III-2\"`, temperatura `22`).\n- **Informacija** je podatak kome je dato značenje u određenom kontekstu (npr. *„Učenik Marko iz odeljenja III-2 ima prosek 4.85“*).\n\n## 2. Računarske mreže i Internet\n\nRačunarska mreža povezuje dva ili više uređaja radi razmene podataka i deljenja resursa (štampač, fajlovi, internet).\n- **LAN (Local Area Network)** — lokalna mreža (npr. računarski kabinet u školi, kućna Wi-Fi mreža).\n- **WAN (Wide Area Network)** — mreža velikog dometa (povezuje gradove i države; najveća WAN mreža je **Internet**).\n- **Servisi interneta:** WWW (veb), elektronska pošta (E-mail), cloud skladišta (Google Drive, OneDrive), sistemi za e-učenje (LMS).\n\n## 3. Autorska prava, licence i bezbednost na mreži\n\n- **Autorsko pravo (Copyright):** tuđe slike, tekstove i kod ne smemo prisvajati kao svoje. Za slobodno korišćenje tražimo **Creative Commons (CC)** ili **Open Source (MIT, GPL)** licence.\n- **Zaštita privatnosti i bezbednost:**\n  - Koristi jake i različite lozinke + dvofaktorsku autentifikaciju (2FA).\n  - Prepoznaj **phishing** (lažne poruke koje traže lozinku ili podatke sa kartice).\n  - Poštuj **netiketu** (pravila pristojne elektronske komunikacije) i reaguj na digitalno nasilje prijavljivanjem i blokiranjem.\n  - **Ergonomija:** pravilan položaj kičme, ekran u visini očiju, pauza 20-20-20 (svakih 20 min pogled 20 sekundi u daljinu).",
+    "quizzes": [
+      {
+        "pitanje": "Koja je razlika između podatka i informacije?",
+        "opcije": "Nema razlike, to su sinonimi|Podatak je sirova činjenica, a informacija je podatak sa značenjem u kontekstu|Informacija je uvek broj, a podatak tekst|Podatak postoji samo na internetu",
+        "tacanOdgovorIndex": 1
+      },
+      {
+        "pitanje": "Šta označava skraćenica LAN?",
+        "opcije": "Velika svetska mreža|Lokalna računarska mreža|Vrsta antivirusa|Program za obradu teksta",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "primena-2-os",
+    "category": "Primena",
+    "category_title": "Primena računara (I razred)",
+    "title": "2. Operativni sistem, datoteke i zaštita računara",
+    "order_index": 31,
+    "content_md": "# 2. Operativni sistem, datoteke i zaštita računara\n\n**Operativni sistem (OS)** (Windows, Linux, macOS) je osnovni sistemski softver koji upravlja hardverom računara i omogućava pokretanje korisničkih programa.\n\n## 1. Grafički korisnički interfejs (GUI) i podešavanja\n\n- Elementi GUI-ja: radna površina (Desktop), prozori, traka zadataka (Taskbar), meniji, ikonice i dijalozi.\n- **Drajveri (upravljački programi):** mali sistemski programi koji omogućavaju OS-u da komunicira sa hardverom (grafička kartica, štampač, zvučna kartica).\n\n## 2. Sistem datoteka i najčešći tipovi fajlova\n\nPodaci se organizuju hijerarhijski u **fascikle (foldere)** i **datoteke (fajlove)**. Tip fajla prepoznajemo po **ekstenziji**:\n\n| Ekstenzija | Tip fajla |\n| :--- | :--- |\n| `.docx`, `.odt`, `.pdf` | Tekstualni i prenosivi dokumenti |\n| `.xlsx`, `.ods`, `.csv` | Tabelarni podaci |\n| `.pptx`, `.odp` | Slajd prezentacije |\n| `.png`, `.jpg`, `.webp`, `.svg` | Slike i vektorska grafika |\n| `.zip`, `.rar`, `.7z` | Kompresovane arhive |\n| `.exe`, `.msi` | Izvršni / instalacioni programi (Windows) |\n\n## 3. Zaštita računara i podataka\n\n1. **Redovno ažuriranje OS-a** zatvara bezbednosne propuste.\n2. **Antivirus i Firewall** štite od zlonamernog softvera (virusi, trojanci, ransomware).\n3. **Backup (rezervna kopija):** pravilo **3-2-1** — čuvaj važne radove na bar 2 različita mesta (npr. računar + Cloud/USB).",
+    "quizzes": [
+      {
+        "pitanje": "Čemu služi drajver (upravljački program) u operativnom sistemu?",
+        "opcije": "Za crtanje grafikona|Omogućava operativnom sistemu komunikaciju sa određenim hardverskim uređajem|Za pravljenje prezentacija|Za brisanje virusa",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "primena-3-dokumenti",
+    "category": "Primena",
+    "category_title": "Primena računara (I razred)",
+    "title": "3. Digitalni dokumenti (Word/Writer) i prezentacije",
+    "order_index": 32,
+    "content_md": "# 3. Kreiranje digitalnih dokumenata i slajd prezentacija\n\n## 1. Tekst-editori vs Tekst-procesori vs Jezici za obeležavanje\n\n- **Tekst-editori** (Notepad, VS Code): rade sa čistim neformatiranim tekstom (idealni za programiranje).\n- **Tekst-procesori** (MS Word, LibreOffice Writer, Google Docs): bogato formatiranje (WYSIWYG).\n- **Jezici za obeležavanje** (HTML, Markdown, LaTeX): struktura se opisuje tekstualnim oznakama.\n\n## 2. Zlatna pravila profesionalnog dokumenta\n\n1. **Koristi stilove (`Heading 1`, `Heading 2`, `Normal`)** umesto ručnog povećavanja fonta i boldovanja — tako jednim klikom generišeš **automatski sadržaj (Table of Contents)**!\n2. **Razlikuj nivoe formatiranja:** karakter (font, veličina, boja), pasus (poravnanje, prored, uvlačenje) i stranica (margine, orijentacija, zaglavlje/podnožje i numeracija).\n3. **Nikad ne koristi Enter 10 puta za novu stranu** — koristi `Ctrl + Enter` (*Page Break*).\n4. **Izvoz u PDF:** kada šalješ seminarski rad ili CV, uvek izvezi u `.pdf` da se raspored ne bi pomerio na drugom računaru.\n\n## 3. Pravila dobre prezentacije (PowerPoint / Impress)\n\n- **Master slajd (Slide Master):** definiši font, logo i boje na jednom mestu za celu prezentaciju.\n- **Pravilo 6×6:** najviše ~6 stavki po slajdu i ~6 reči po stavci — slajd je podsetnik, a ne knjiga!\n- **Kontrast i čitljivost:** tamna slova na svetloj podlozi (ili obrnuto), font min. 24pt, umerene animacije i hiperveze/akciona dugmad za interaktivnost.",
+    "quizzes": [
+      {
+        "pitanje": "Zašto je važno koristiti ugrađene stilove naslova (Heading 1, Heading 2) u tekst-procesoru?",
+        "opcije": "Samo da bi tekst bio plave boje|Omogućavaju konzistentan izgled i automatsko generisanje sadržaja dokumenta|Bez njih dokument ne može da se sačuva|Povećavaju veličinu fajla",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "primena-4-tabele",
+    "category": "Primena",
+    "category_title": "Primena računara (I razred)",
+    "title": "4. Tabelarna izračunavanja (Excel / Calc): Formule, adrese i Pivot",
+    "order_index": 33,
+    "content_md": "# 4. Programi za tabelarna izračunavanja (Excel / LibreOffice Calc)\n\nTabelarni programi organizuju podatke u **radne listove (sheets)** sastavljene od **kolona (`A, B, C...`)**, **redova (`1, 2, 3...`)** i **ćelija (`B4`)**.\n\n## 1. Relativno i apsolutno adresiranje\n\n- **Relativna adresa (`A2`):** menja se automatski kada kopiraš formulu u susedne ćelije.\n- **Apsolutna adresa (`$A$2`):** znak `$` „zaključava“ kolonu i/ili red, pa adresa ostaje ista pri kopiranju (npr. kurs evra ili stopa PDV-a u ćeliji `$F$1`).\n\n```excel\n=B2 * $F$1\n```\n\n## 2. Najvažnije funkcije za čas i kontrolni\n\n| Formula | Šta radi |\n| :--- | :--- |\n| `=SUM(B2:B20)` | Zbir opsega |\n| `=AVERAGE(B2:B20)` | Prosečna vrednost |\n| `=MIN(B2:B20)` / `=MAX(B2:B20)` | Najmanja / najveća vrednost |\n| `=COUNT(B2:B20)` / `=COUNTIF(C2:C20, \"Odličan\")` | Brojanje ćelija / brojanje po uslovu |\n| `=IF(B2>=4.5, \"Odličan\", \"Ostalo\")` | Uslovno grananje |\n| `=VLOOKUP(A2, Cenovnik!$A$2:$C$50, 3, FALSE)` | Pretraga vrednosti iz druge tabele |\n\n## 3. Sortiranje, filtriranje, grafikoni i Pivot tabele\n\n- **Uslovno formatiranje (Conditional Formatting):** automatski boji ćelije (npr. ocene `1` u crveno, `5` u zeleno).\n- **Grafikoni:** stubičasti (poređenje kategorija), linijski (promena kroz vreme), kružni/pita (udeo u 100%).\n- **Pivot tabela (Izvedena tabela):** moćan alat za brzo grupisanje i sumiranje hiljada redova bez pisanja ručnih formula (npr. prosečna ocena po odeljenju i predmetu).",
+    "quizzes": [
+      {
+        "pitanje": "Kako u Excel/Calc formuli zaključavamo ćeliju F1 da se ne menja pri kopiranju formule nadole?",
+        "opcije": "#F#1|$F$1|@F@1|LOCK(F1)",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "primena-5-otvoreni-podaci",
+    "category": "Primena",
+    "category_title": "Primena računara (I razred)",
+    "title": "5. Otvoreni podaci, formati (CSV/JSON) i vizuelizacija",
+    "order_index": 34,
+    "content_md": "# 5. Primena obrade podataka i Otvoreni podaci\n\n**Otvoreni podaci (Open Data)** su podaci koje javne institucije (država, gradovi, ministarstva) objavljuju slobodno za preuzimanje, analizu i ponovnu upotrebu — u Srbiji je centralni portal **`data.gov.rs`**.\n\n## 1. Mašinski čitljivi formati otvorenih podataka\n\nDa bi računar mogao lako da obradi podatke, izbegavamo skenirani PDF i koristimo strukturirane formate:\n- **CSV (Comma-Separated Values):** običan tekst gde su kolone odvojene zarezom ili tačka-zarezom (otvara se u Excel-u i Python-u).\n- **JSON (JavaScript Object Notation):** hijerarhijski format `ključ: vrednost`, standard za veb API-je.\n- **XML:** format sa prilagođenim tagovima (`<ucenik><ime>Ana</ime></ucenik>`).\n\n```csv\nodeljenje,predmet,prosek\nIII-1,Programiranje,4.62\nIII-2,Programiranje,4.78\n```\n\n## 2. Građanska prava, privatnost i Veliki podaci (Big Data)\n\n- Otvoreni podaci **nikad ne smeju sadržati lične podatke građana** (JMBG, adrese, medicinske kartone) — podaci moraju biti **anonimizovani** (Zakon o zaštiti podataka o ličnosti / GDPR).\n- **Vizuelizacija i infografik:** kombinacija kratkog teksta, ikonica i jasnih grafikona koja složene skupove podataka pretvara u priču razumljivu za 10 sekundi.",
+    "quizzes": [
+      {
+        "pitanje": "Koji format je NAJPOGODNIJI za mašinsku obradu otvorenih tabelarnih podataka?",
+        "opcije": "Skenirana fotografija tabele (.jpg)|CSV ili JSON fajl|Zvučni zapis (.mp3)|Neformatiran tekst u pesmi",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-1-pregled",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "1. Pregled programskih paradigmi (Imperativno vs Deklarativno)",
+    "order_index": 40,
+    "content_md": "# 1. Pregled programskih paradigmi\n\n**Programska paradigma** je fundamentalni stil i način razmišljanja o tome kako modelujemo problem i pišemo računarski program.\n\n## 1. Dve velike porodice: Imperativno vs Deklarativno\n\n- **Imperativno programiranje (*KAKO* doći do rezultata):** dajemo računaru precizan niz koraka koji menjaju stanje memorije (promenljive, petlje, dodele).\n  - *Proceduralna paradigma:* C, Pascal\n  - *Objektno-orijentisana (OOP):* Java, C#, C++\n- **Deklarativno programiranje (*ŠTA* želimo kao rezultat):** opisujemo logička pravila, relacije ili matematičke funkcije, a sistem sam pronalazi način izračunavanja.\n  - *Logička paradigma:* **PROLOG**\n  - *Funkcionalna paradigma:* **Haskell**, Lisp, OCaml\n  - *Upitni jezici:* **SQL**\n- **Programiranje zasnovano na podacima (Mašinsko učenje):** umesto da ručno pišemo pravila, dajemo algoritmu podatke i primere iz kojih sam uči pravilo (model)!\n\n## 2. Multiparadigmatski jezici\n\nModerni jezici poput **Python-a**, **JavaScript-a** i **C#-a** kombinuju više paradigmi — možeš pisati proceduralno, objektno (klase) i funkcionalno (`map`, `filter`, lambda izrazi) u istom projektu.",
+    "quizzes": [
+      {
+        "pitanje": "Koja je ključna razlika između imperativnog i deklarativnog programiranja?",
+        "opcije": "Imperativno opisuje KAKO korak po korak, a deklarativno ŠTA želimo kao rezultat|Deklarativno radi samo na telefonu|Imperativno ne koristi promenljive|Nema razlike",
+        "tacanOdgovorIndex": 0
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-2-logika",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "2. Logičke osnove: Predikatska logika, Hornove klauzule i rezolucija",
+    "order_index": 41,
+    "content_md": "# 2. Logičke osnove logičkog programiranja\n\nLogičko programiranje zasniva se na **predikatskoj logici prvog reda** — matematičkom jeziku za zapisivanje činjenica i izvođenje novih zaključaka.\n\n## 1. Predikati, kvantifikatori i valjane formule\n\n- **Predikat** opisuje svojstvo ili relaciju: `roditelj(marko, ana)`, `covek(sokrat)`.\n- **Univerzalni kvantifikator ($\forall x$):** „za svako $x$“ — npr. *svaki čovek je smrtan*: $\forall x (\text{covek}(x) \\Rightarrow \text{smrtan}(x))$.\n- **Egzistencijalni kvantifikator ($\\exists x$):** „postoji $x$“.\n- **Valjana formula (tautologija):** formula koja je tačna za svaku interpretaciju.\n\n## 2. Hornove klauzule i metod rezolucije\n\n**Hornova klauzula** je disjunkcija literala sa **najviše jednim pozitivnim literalom**:\n$$B \\lor \neg A_1 \\lor \neg A_2 \\dots \\lor \neg A_n \\quad \\equiv \\quad (A_1 \\land A_2 \\dots \\land A_n) \\Rightarrow B$$\n\n- **Činjenica:** samo pozitivan literal (`covek(sokrat).`).\n- **Pravilo:** glava i telo (`smrtan(X) :- covek(X).`).\n- **Cilj (upit):** samo negirani literali (`?- smrtan(sokrat).`).\n\n**Metod rezolucije (dokaz svođenjem na kontradikciju):**\nDa bismo dokazali da formula sledi iz baze znanja, **negiramo cilj**, prevedemo sve u klauzalnu formu i primenjujemo pravilo rezolucije i **unifikacije** dok ne dobijemo **praznu klauzulu ($\\square$)** — što potvrđuje da je cilj tačan!",
+    "quizzes": [
+      {
+        "pitanje": "Koliko najviše pozitivnih literala sadrži Hornova klauzula?",
+        "opcije": "Nijedan|Najviše jedan|Tačno dva|Beskonačno",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-3-prolog-osnove",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "3. PROLOG osnove: Činjenice, pravila, unifikacija i bektreking",
+    "order_index": 42,
+    "content_md": "# 3. PROLOG: Sintaksa, baza znanja, unifikacija i bektreking\n\n**PROLOG (PROgramming in LOGic)** je najpoznatiji logički programski jezik. Program u Prologu je **baza znanja** sastavljena od **činjenica** i **pravila**, kojoj postavljamo **ciljeve (upite)**.\n\n## 1. Sintaksa: konstante, promenljive i termi\n\n- **Atomi (konstante):** počinju **malim slovom** (`ana`, `marko`, `beograd`).\n- **Promenljive:** počinju **VELIKIM slovom** ili donjom crtom (`X`, `Osoba`, `_`).\n- **Složeni termi:** funktor i argumenti (`roditelj(marko, ana)`).\n- Svaka klauzula se završava **tačkom (`.`)**!\n\n```prolog\n% ČINJENICE (Baza znanja)\nroditelj(petar, marko).\nroditelj(marko, ana).\nroditelj(marko, jovan).\nmusko(petar).\nmusko(marko).\n\n% PRAVILA (:- se čita \"ako je\", zarez , znači \"I\")\notac(X, Y) :- roditelj(X, Y), musko(X).\ndeda(X, Z) :- roditelj(X, Y), roditelj(Y, Z), musko(X).\n\n% UPITI (Ciljevi)\n% ?- deda(petar, Ko).\n% Odgovori: Ko = ana ; Ko = jovan.\n```\n\n## 2. Unifikacija, bektreking i stablo izračunavanja\n\n- **Unifikacija:** Prolog pokušava da izjednači cilj sa glavom klauzule pronalaženjem zamena za promenljive (npr. `X = petar`, `Y = marko`).\n- **Bektreking (Backtracking):** kada jedna grana ne uspe (ili kada tražimo još rešenja znakom `;`), Prolog se vraća na poslednju tačku izbora i isprobava sledeću klauzulu odozgo nadole — čime formira **stablo izračunavanja odgovora**.",
+    "quizzes": [
+      {
+        "pitanje": "Kako se u jeziku PROLOG razlikuje promenljiva od konstante (atoma)?",
+        "opcije": "Promenljiva počinje znakom $|Promenljiva počinje VELIKIM slovom ili _, a atom malim slovom|Nema razlike|Promenljiva je uvek u navodnicima",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-4-prolog-liste-rez",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "4. PROLOG: Rekurzija, aritmetika (is), liste i rez (!)",
+    "order_index": 43,
+    "content_md": "# 4. PROLOG: Aritmetika, rekurzija, liste i operator reza (`!`)\n\n## 1. Aritmetika (operator `is`) i rekurzija\n\nU Prologu `X = 2 + 3` **ne sabira** brojeve (samo unifikuje izraz `2+3`)! Za pravo izračunavanje koristi se operator **`is`**:\n\n```prolog\n% Faktorijel: faktorijel(N, Rezultat)\nfaktorijel(0, 1).\nfaktorijel(N, R) :-\n    N > 0,\n    N1 is N - 1,\n    faktorijel(N1, R1),\n    R is N * R1.\n```\n\n## 2. Rad sa listama (`[Glava | Rep]`)\n\nLista se u Prologu rastavlja na prvi element (**glavu `H`**) i ostatak liste (**rep `T`**):\n\n```prolog\n% Da li je X član liste?\nclan(X, [X | _]).\nclan(X, [_ | T]) :- clan(X, T).\n\n% Dužina liste\nduzina([], 0).\nduzina([_ | T], N) :- duzina(T, N1), N is N1 + 1.\n```\n\n## 3. Rez (`!`) — Zeleni i crveni rez\n\nOperator **`!`** (cut / rez) **sprečava bektreking** unazad preko tačke gde je postavljen.\n- **Zeleni rez:** samo ubrzava program (odseca grane koje svakako ne bi dale rešenje), **ne menja** logičko značenje programa.\n- **Crveni rez:** **menja** skup odgovora programa (ako ga obrišeš, dobiješ pogrešne dodatne odgovore).\n\n```prolog\n% Primer maksimuma sa rezom\nmaks(X, Y, X) :- X >= Y, !.\nmaks(_, Y, Y).\n```\n\n## 4. Logičke zagonetke i kombinatorni problemi\n\nProlog briljira u problemima bojenja mape, N-dama i logičkim zagonetkama (Ajnštajnova zagonetka): dovoljno je opisati dozvoljene boje i pravilo da susedne države imaju različitu boju (`A \\= B`), a Prolog bektrekingom pronalazi sva rešenja!",
+    "quizzes": [
+      {
+        "pitanje": "Čemu služi operator is u jeziku PROLOG?",
+        "opcije": "Za poređenje stringova|Za aritmetičko izračunavanje desne strane i vezivanje rezultata za promenljivu levo|Za zaustavljanje programa|Za spajanje dve liste",
+        "tacanOdgovorIndex": 1
+      },
+      {
+        "pitanje": "Kakva je razlika između zelenog i crvenog reza (!) u Prologu?",
+        "opcije": "Zeleni rez samo poboljšava efikasnost bez promene skupa rešenja, dok crveni menja značenje programa|Crveni rez služi samo za greške|Zeleni rez radi samo sa brojevima|Nema razlike",
+        "tacanOdgovorIndex": 0
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-5-fp-osnove",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "5. Funkcionalno programiranje: Čiste funkcije, tipovi i Karijeve funkcije",
+    "order_index": 44,
+    "content_md": "# 5. Funkcionalno programiranje: Osnovni principi i Haskell\n\n**Funkcionalno programiranje (FP)** posmatra računanje kao izračunavanje matematičkih funkcija bez menjanja stanja i bez bočnih efekata.\n\n## 1. Ključne karakteristike FP paradigme\n\n- **Čiste funkcije (bez bočnih efekata):** za isti ulaz funkcija **uvek** vraća isti izlaz i ne menja ništa izvan sebe (ne menja globalne promenljive, fajlove, ekran).\n- **Referencijalna transparentnost:** svaki poziv funkcije možemo zameniti njegovom vrednošću bez promene ponašanja programa.\n- **Imutabilnost (nepromenljivost):** podaci se ne menjaju na mestu — umesto toga pravimo nove vrednosti.\n- **Lenjo izračunavanje (Lazy evaluation):** u Haskell-u se izraz izračunava tek kad je zaista potreban (omogućava rad sa beskonačnim listama poput `[1..]`).\n- **Kompozicija funkcija:** složeni problemi se grade spajanjem malih funkcija (`(f . g) x = f (g x)`).\n\n## 2. Sistem tipova, Karijeve funkcije i izrazi (Haskell)\n\nU Haskell-u svaka funkcija prima jedan argument i vraća novu funkciju — to su **Karijeve funkcije (Currying)**:\n\n```haskell\n-- Tip funkcije: prima dva Int-a, vraća Int\nsaberi :: Int -> Int -> Int\nsaberi x y = x + y\n\n-- Parcijalna primena!\nuvecajZa10 :: Int -> Int\nuvecajZa10 = saberi 10\n\n-- if-then-else, where, let-in i lambda izraz\nocenaTekst :: Int -> String\nocenaTekst b =\n    if b >= 88 then \"Odličan\"\n    else if b >= 60 then \"Dobar\"\n    else \"Nedovoljan\"\n\nkvadriraj = \\x -> x * x\n```",
+    "quizzes": [
+      {
+        "pitanje": "Šta znači da je funkcija 'čista' u funkcionalnom programiranju?",
+        "opcije": "Nema komentare u kodu|Za iste argumente uvek vraća isti rezultat i nema bočnih efekata|Mora imati bar 3 petlje|Radi samo sa celim brojevima",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-6-fp-liste-hof",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "6. Haskell: Uparivanje šablona, liste, map/filter/fold i rekurzija",
+    "order_index": 45,
+    "content_md": "# 6. Liste, funkcije višeg reda (`map`, `filter`, `fold`) i rekurzija\n\n## 1. Uparivanje šablona (Pattern Matching) i rekurzija\n\nUmesto `for` i `while` petlji, u funkcionalnom programiranju koristimo **rekurziju** i **uparivanje šablona**:\n\n```haskell\nfaktorijel :: Integer -> Integer\nfaktorijel 0 = 1\nfaktorijel n = n * faktorijel (n - 1)\n\nduzina :: [a] -> Int\nduzina []     = 0\nduzina (_:xs) = 1 + duzina xs\n```\n\n## 2. Funkcije višeg reda (Higher-Order Functions)\n\nFunkcija višeg reda prima drugu funkciju kao argument ili je vraća kao rezultat:\n- **`map f lista`** — primenjuje funkciju `f` na svaki element liste.\n- **`filter p lista`** — zadržava samo elemente koji ispunjavaju uslov `p`.\n- **`foldl` / `foldr`** — svodi celu listu na jednu vrednost (npr. zbir ili proizvod).\n\n```haskell\nmain :: IO ()\nmain = do\n    let brojevi = [1, 2, 3, 4, 5, 6]\n    let parni   = filter even brojevi           -- [2, 4, 6]\n    let kvadrati = map (\\x -> x * x) parni      -- [4, 16, 36]\n    let zbir    = foldl (+) 0 kvadrati          -- 56\n    print kvadrati\n    print zbir\n```\n\n> Probaj ovaj Haskell kod uživo u **Laboratoriji koda** (`/vezbaonica`)!",
+    "quizzes": [
+      {
+        "pitanje": "Šta radi funkcija višeg reda filter u funkcionalnom programiranju?",
+        "opcije": "Sortira listu opadajuće|Vraća novu listu sa elementima koji zadovoljavaju zadati predikat (uslov)|Briše celu memoriju|Menja svaki element bez izbacivanja",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-7-fp-tipovi-monade",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "7. Algebarski tipovi, generici, funktori i monade (I/O)",
+    "order_index": 46,
+    "content_md": "# 7. Korisnički (algebarski) tipovi, generici, funktori i monade\n\n## 1. Algebarski i rekurzivni tipovi podataka\n\nU Haskell-u ključnom rečju `data` definišemo sopstvene tipove (uključujući i **generičke / parametarski polimorfne** tipove):\n\n```haskell\n-- Algebarski tip (Sum type)\ndata Oblik = Krug Double | Pravougaonik Double Double\n\npovrsina :: Oblik -> Double\npovrsina (Krug r)           = pi * r * r\npovrsina (Pravougaonik a b) = a * b\n\n-- Generički tip Maybe (bezbedna zamena za null!)\nbezbednoDeli :: Double -> Double -> Maybe Double\nbezbednoDeli _ 0 = Nothing\nbezbednoDeli a b = Just (a / b)\n```\n\n## 2. Izolovanje bočnih efekata: Funktori i Monade (`IO`, `Maybe`)\n\nKako čist funkcionalni jezik uopšte može da čita sa tastature ili ispisuje na ekran ako su bočni efekti zabranjeni?\n- **Funktor (`fmap`):** omogućava da primeniš običnu funkciju na vrednost „upakovanu“ u kontekst (npr. `fmap (+1) (Just 5)` daje `Just 6`, a na `Nothing` ostaje `Nothing`).\n- **Monada (`>>=`, `do` notacija):** bezbedno ulančava operacije sa kontekstom ili ulazom/izlazom (`IO`), držeći bočne efekte strogo odvojenim od čiste logike programa!\n\n## 3. FP u savremenim jezicima\n\nSve ove ideje danas svakodnevno koristiš u JavaScript-u (`.map()`, `.filter()`, `.reduce()`, `Promise`) i Python-u (list comprehensions, `lambda`, `map/filter`).",
+    "quizzes": [
+      {
+        "pitanje": "Čemu u Haskell-u služi generički tip Maybe a (Just x | Nothing)?",
+        "opcije": "Za crtanje 3D grafike|Za bezbedno predstavljanje vrednosti koja može da nedostaje (bez null grešaka)|Za definisanje for petlje|Za spajanje SQL tabela",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-8-ai-ml-uvod",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "8. Savremena AI i Mašinsko učenje: Podaci, klasifikacija i regresija",
+    "order_index": 47,
+    "content_md": "# 8. Savremena veštačka inteligencija i Mašinsko učenje\n\n**Mašinsko učenje (Machine Learning — ML)** predstavlja paradigmu **programiranja zasnovanog na podacima**: umesto da programer ručno piše hiljade `if` pravila, algoritam dobija podatke i sam uči pravilo (model).\n\n## 1. Zašto je došlo do proboja savremene AI?\n\nTri faktora su pokrenula revoluciju poslednje decenije:\n1. **Ogromne količine podataka (Big Data)** na internetu.\n2. **Snažan hardver (GPU / TPU)** za paralelna matrična izračunavanja.\n3. **Napredni algoritmi** (duboke neuralne mreže, Transformer arhitektura).\n\n## 2. Prikupljanje, organizacija i labeliranje podataka\n\nKvalitet modela zavisi direktno od kvaliteta podataka (*„Garbage in, garbage out“*):\n- Skup podataka delimo na **trening skup** (npr. 80%, na kome model uči) i **test skup** (20%, na kome proveravamo koliko dobro generalizuje na nove primere).\n- **Labeliranje:** dodeljivanje tačne oznake svakom primeru (npr. na slici je „mačka“ ili „pas“, mejl je „spam“ ili „nije spam“).\n\n## 3. Glavne klase problema mašinskog učenja\n\n| Tip učenja | Problem | Primer |\n| :--- | :--- | :--- |\n| **Nadgledano (Supervised)** | **Klasifikacija** (predviđa kategoriju) | Da li je mejl spam ili ne? Prepoznavanje rukopisa |\n| **Nadgledano (Supervised)** | **Regresija** (predviđa broj) | Predviđanje cene stana ili temperature sutra |\n| **Nenadgledano (Unsupervised)** | **Klasterizacija** (grupisanje bez labela) | Segmentacija kupaca sličnih navika |",
+    "quizzes": [
+      {
+        "pitanje": "Koji tip problema mašinskog učenja je predviđanje da li je email 'spam' ili 'nije spam'?",
+        "opcije": "Regresija|Klasifikacija|Klasterizacija|Sortiranje",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-9-ml-knn-metrike",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "9. Neuralne mreže, Matrica konfuzije i kNN algoritam u Python-u",
+    "order_index": 48,
+    "content_md": "# 9. Duboko učenje, merenje kvaliteta modela i algoritam kNN\n\n## 1. Klasično ML vs Duboko učenje (Deep Learning)\n\n- **Klasično ML** (kNN, stabla odlučivanja, linearna regresija): čovek ručno bira obeležja (*features*) — radi sjajno na tabelarnim podacima.\n- **Duboko učenje (Neuralne mreže):** slojevi veštačkih neurona (**perceptrona**) sami automatski uče obeležja iz sirovih slika, zvuka i teksta (detekcija lica, prevođenje, LLM modeli).\n\n## 2. Merenje kvaliteta modela — Matrica konfuzije\n\nSamo procenat tačnosti (*Accuracy*) nekad vara (npr. ako 99% mejlova nije spam, glup model koji uvek kaže „nije spam“ ima 99% tačnosti!). Zato koristimo **Matricu konfuzije**:\n- **TP (True Positive):** tačno prepoznat pozitivan slučaj.\n- **FP (False Positive — lažni pozitiv):** lažna uzbuna.\n- **TN (True Negative):** tačno prepoznat negativan slučaj.\n- **FN (False Negative — lažni negativ):** propušten stvaran slučaj (najopasnije npr. u medicini!).\n- **Preciznost (Precision)** = $TP / (TP + FP)$\n- **Odziv / Ponovljivost (Recall)** = $TP / (TP + FN)$\n\n## 3. Algoritam k najbližih suseda (kNN) u Python-u\n\nIdeja kNN-a je genijalno jednostavna: za novi primer pronađi **$k$ najbližih poznatih primera** (Euklidsko rastojanje) i dodeli mu klasu koju ima **većina suseda**!\n\n```python\nimport math\n\n# (sati_ucenja, prisustvo_%) -> \"Položio\" ili \"Pao\"\npodaci = [\n    (2, 50, \"Pao\"), (3, 55, \"Pao\"), (1, 40, \"Pao\"),\n    (7, 90, \"Položio\"), (8, 85, \"Položio\"), (6, 80, \"Položio\"),\n]\n\ndef knn_predvidi(sati, prisustvo, k=3):\n    rastojanja = []\n    for s, p, labela in podaci:\n        d = math.hypot(s - sati, (p - prisustvo) / 10)\n        rastojanja.append((d, labela))\n    rastojanja.sort()\n    susedi = [labela for _, labela in rastojanja[:k]]\n    return max(set(susedi), key=susedi.count)\n\nprint(\"Učenik (6h, 82%):\", knn_predvidi(6, 82, k=3))\nprint(\"Učenik (2h, 48%):\", knn_predvidi(2, 48, k=3))\n```",
+    "quizzes": [
+      {
+        "pitanje": "Šta označava False Negative (lažni negativ) u matrici konfuzije?",
+        "opcije": "Model je tačno predvideo pozitivan slučaj|Model je predvideo negativno, a stvarni slučaj je bio pozitivan|Model je predvideo pozitivno, a stvarni slučaj je bio negativan|Model se ugasio",
+        "tacanOdgovorIndex": 1
+      }
+    ],
+    "sql_exercise": null,
+    "code_exercise": null,
+    "has_html_preview": false,
+    "published": true
+  },
+  {
+    "slug": "paradigme-10-ai-etika",
+    "category": "Paradigme",
+    "category_title": "Programske paradigme (IV razred)",
+    "title": "10. Primena gotovih AI modela, ograničenja i etika",
+    "order_index": 49,
+    "content_md": "# 10. Praktična upotreba, ograničenja i etički problemi AI-ja\n\n## 1. Upotreba gotovih (pre-trained) modela u praksi\n\nU realnim aplikacijama retko treniramo model od nule — koristimo gotove modele (npr. **MediaPipe / TensorFlow.js** za detekciju lica u browseru, **Hugging Face / Gemini API** za klasifikaciju teksta i analizu sentimenta).\n\n## 2. Praktična ograničenja mašinskog učenja\n\n- **Preprilagođavanje (Overfitting):** model „nabuba“ trening podatke napamet, ali greši na novim podacima.\n- **Pristrasnost podataka (Bias):** ako su podaci za trening neuravnoteženi ili pristrasni, i AI će donositi nepravedne odluke.\n- **„Crna kutija“ (Black box):** kod dubokih mreža često je teško objasniti *zašto* je model doneo baš tu odluku.\n- **Halucinacije:** generativni AI modeli ponekad samouvereno izmisle netačnu činjenicu — zato čovek uvek mora da proverava rezultat!\n\n## 3. Etički izazovi savremene AI\n\n1. **Privatnost i nadzor** (masovno prepoznavanje lica bez pristanka).\n2. **Deepfake i dezinformacije** (lažni video/audio snimci).\n3. **Autorska prava i odgovornost** (ko je kriv kada autonomno vozilo ili medicinski AI pogreši?).\n4. **Uticaj na tržište rada i obrazovanje** — AI je alat koji treba da **pojača** tvoje znanje i kritičko razmišljanje, a ne da ga zameni.",
+    "quizzes": [
+      {
+        "pitanje": "Šta je 'overfitting' (preprilagođavanje) kod modela mašinskog učenja?",
+        "opcije": "Model je previše brz|Model odlično pamti trening podatke, ali loše radi na novim nepoznatim podacima|Model nema dovoljno memorije|Model radi samo na slikama",
         "tacanOdgovorIndex": 1
       }
     ],
